@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Giải thích bài Lichtenwalter, Lussier và Chawla (KDD 2010): mất cân bằng lớp, PropFlow và khung học có giám sát HPLP cho dự đoán liên kết." />
+  <title>Giải thích bài báo — HPLP và PropFlow (Lichtenwalter 2010)</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ptmxh-paper-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body>
+  <a class="skip" href="#main-content">Tới nội dung</a>
+  <div class="progress" aria-hidden="true"></div>
+  <button class="fab theme-toggle" type="button" aria-label="Chuyển giao diện sáng hoặc tối"><span aria-hidden="true">☾</span></button>
+  <button class="fab to-top" type="button" aria-label="Lên đầu trang"><span aria-hidden="true">↑</span></button>
+
+  <div class="page">
+  <header>
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Quay lại</a>
+    <p class="eyebrow">Phân tích mạng xã hội · Giải thích bài báo 2/4</p>
+    <h1>Góc nhìn và phương pháp mới cho dự đoán liên kết</h1>
+    <p><em>New Perspectives and Methods in Link Prediction</em></p>
+    <dl class="byline">
+      <div><dt>Tác giả</dt><dd>Ryan N. Lichtenwalter, Jake T. Lussier, Nitesh V. Chawla</dd></div>
+      <div><dt>Nơi đăng</dt><dd>KDD 2010, Washington DC, tr. 243–252</dd></div>
+      <div><dt>Độ dài</dt><dd>10 trang · bài hội nghị</dd></div>
+      <div><dt>File gốc</dt><dd>lichtenwalter2010new.pdf</dd></div>
+    </dl>
+
+    <div class="tldr">
+      <strong>Tóm tắt trong 30 giây</strong>
+      <ul>
+        <li>Trong mạng thưa, số cạnh <b>có thể</b> hình thành lớn hơn rất nhiều số cạnh <b>thật sự</b> hình thành. Tỉ lệ mất cân bằng tăng theo cỡ Ω(|V|).</li>
+        <li>Độ đo không giám sát không đổi được theo từng mạng, không ghép được với nhau để giảm phương sai, và không xử lý được mất cân bằng.</li>
+        <li><b>PropFlow</b> là xác suất một bước đi ngắn, có trọng số, không quay lại, đi từ nút này sang nút kia. Trên mạng điện thoại nó hơn các độ đo nền hơn 15% AUC và hơn PageRank có gốc hơn 8,75% AUC.</li>
+        <li>Khung <b>HPLP</b> học rừng ngẫu nhiên theo từng khoảng cách, chỉ lấy mẫu bớt lớp âm lúc huấn luyện, giữ nguyên phân bố lúc kiểm tra. AUC cao hơn độ đo không giám sát tốt nhất tới hơn 30%.</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="toc">
+    <nav aria-label="Mục lục">
+      <strong>Mục lục</strong>
+      <ol>
+        <li><a href="#vi-sao">Vì sao cần một khung khác</a></li>
+        <li><a href="#du-lieu">Hai mạng và cách chấm</a></li>
+        <li><a href="#propflow">PropFlow</a></li>
+        <li><a href="#giam-sat">Vì sao học có giám sát</a></li>
+        <li><a href="#mat-can">Khoảng cách và mất cân bằng</a></li>
+        <li><a href="#hplp">Khung HPLP</a></li>
+        <li><a href="#ket-qua">Kết quả</a></li>
+        <li><a href="#danh-gia">Kết luận và hạn chế</a></li>
+        <li><a href="#thuat-ngu">Bảng thuật ngữ</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <section id="vi-sao">
+      <h2>Vì sao cần một khung khác</h2>
+      <p>Bài mở bằng các chỗ dùng của dự đoán liên kết: tập trung điều tra trên mạng độc hại, gợi ý người trong mạng xã hội, tìm quan hệ sinh học đắt tiền nếu làm thí nghiệm, và tìm cạnh bất thường. Mỗi môi trường ánh xạ được thành mạng thì cũng ánh xạ được thành một câu hỏi dự đoán liên kết.</p>
+      <p>Phần lớn tài liệu trước đó, trong đó có Liben-Nowell và Kleinberg, chấm bằng một điểm số không cần nhãn rồi xếp hạng. Bài này không phải công trình đầu tiên học có giám sát, nhưng chỉ ra ba lỗi của các lần thử trước. Hasan và cộng sự (2005) lấy mẫu bớt tập kiểm tra cho đến khi cân bằng. Wang, Satuluri và Parthasarathy (2007) cũng chỉ đưa một mẫu lớp âm vào tập kiểm tra. Đổi phân bố của dữ liệu dùng để chấm làm kết quả không còn đọc được: bài toán lúc kiểm tra không còn là bài toán thật. Hai công trình đó còn dùng thuộc tính ngữ nghĩa gần như chỉ có trong mạng trích dẫn. Và họ chưa xét kỹ khoảng cách địa trắc cùng kiểu mất cân bằng riêng của bài toán này.</p>
+      <div class="eli5">
+        <p>Nếu lúc thi người ta bỏ bớt gần hết các cặp “không có cạnh” cho đề dễ, thì điểm cao không nói được mô hình sẽ ra sao trên mạng thật, nơi hầu hết cặp không bao giờ nối.</p>
+      </div>
+    </section>
+
+    <section id="du-lieu">
+      <h2>Hai mạng và cách chấm</h2>
+      <h3>Điện thoại và condmat</h3>
+      <p><strong>phone</strong> xây từ 712 triệu cuộc gọi của một nhà mạng lớn ngoài Mỹ. Nút là người gọi. Cạnh có hướng, có trọng số bằng số cuộc gọi. Trừ mục 4.1, đặc trưng lấy từ 5 tuần đầu (5,5 triệu nút, 19,7 triệu cạnh) và nhãn lấy từ tuần thứ sáu (4,4 triệu nút, 8,5 triệu cạnh).</p>
+      <p><strong>condmat</strong> xây từ 19.464 sự kiện đồng tác giả vật chất ngưng tụ, 1995–2000, dữ liệu của Newman. Cạnh vô hướng, trọng số là số lần cộng tác. Đặc trưng từ 1995–1999 (13,9 nghìn nút, 80,6 nghìn cạnh), nhãn là năm 2000 (8,5 nghìn nút, 41,0 nghìn cạnh).</p>
+      <div class="table-wrap">
+        <table class="grid">
+          <caption>Bảng 1. Thống kê trên toàn bộ 6 tuần của phone và toàn bộ 1995–2000 của condmat.</caption>
+          <thead>
+            <tr><th>Đại lượng</th><th class="c">phone</th><th class="c">condmat</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Hệ số assortativity</td><td class="c">0,293</td><td class="c">0,177</td></tr>
+            <tr><td>Hệ số gom cụm trung bình</td><td class="c">0,187</td><td class="c">0,642</td></tr>
+            <tr><td>Bậc trung bình / trung vị</td><td class="c">3,88 / 3</td><td class="c">6,42 / 4</td></tr>
+            <tr><td>Số thành phần liên thông mạnh</td><td class="c">1.023.044</td><td class="c">652</td></tr>
+            <tr><td>Thành phần lớn nhất</td><td class="c">4.293.751</td><td class="c">15.081</td></tr>
+            <tr><td>Đường kính thành phần lớn nhất</td><td class="c">25</td><td class="c">19</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Hai mạng khác tính chất. phone thưa, ít cụm, đồ thị có hướng. condmat đặc hơn và gom cụm mạnh (0,642), đồ thị vô hướng. Bài dùng đúng sự khác nhau này để cho thấy một độ đo thắng trên mạng này có thể thua trên mạng kia.</p>
+
+      <h3>Chấm bằng ROC và AUC</h3>
+      <p>Precision trên top-N, hay “số lần hơn ngẫu nhiên” như bài 2003, phụ thuộc một ngưỡng chọn khá tùy ý. Bài này vẽ đường cong ROC: với mọi ngưỡng, tỉ lệ dương thật (TP) ứng với tỉ lệ dương giả (FP). Đường ngẫu nhiên là y = x. AUC là diện tích dưới đường cong, đọc được là xác suất một cặp dương ngẫu nhiên được xếp trên một cặp âm ngẫu nhiên. AUC là thước phù hợp khi lớp mất cân bằng, vì nó không cần chốt một ngưỡng.</p>
+      <p>Một đường cong <em>áp đảo</em> đường khác khi mọi điểm trên bao lồi của nó tốt hơn mọi điểm của đường kia. Áp đảo trên ROC thường đi cùng việc tốt hơn trên nhiều thước khác. Bài vẫn vẽ ROC chứ không chỉ báo một số AUC, vì AUC có thể giấu chuyện một mô hình chỉ thắng ở vùng FP rất cao, vô dụng khi ta chỉ được phép gợi ý ít cặp.</p>
+    </section>
+
+    <section id="propflow">
+      <h2>PropFlow</h2>
+      <h3>Các độ đo nền</h3>
+      <p>Nhóm láng giềng: số láng giềng chung (với mạng có hướng, bài dùng láng giềng đi ra), Jaccard, Adamic/Adar, gắn kết ưu tiên bằng tích bậc. Trên phone, gắn kết ưu tiên rất kém dù thử bậc vào, bậc ra hay tổng. Bài báo cáo theo bậc ra.</p>
+      <p>Nhóm đường đi: Katz không trọng số, ổn định hơn bản có trọng số trên các mạng này. β = 0,005 và chỉ xét đường dài tối đa 5 vì chi phí.</p>
+
+      <h3>Độ đo mới</h3>
+      <p>PropFlow là xác suất một bước đi ngẫu nhiên hạn chế, bắt đầu ở v<sub>i</sub>, kết thúc ở v<sub>j</sub> trong không quá ℓ bước. Bước đi dừng khi chạm v<sub>j</sub> hoặc khi gặp lại bất kỳ nút nào, kể cả v<sub>i</sub>. Xác suất chọn cạnh tỉ lệ với trọng số. Điểm s<sub>ij</sub> là ước lượng khả năng có cạnh mới.</p>
+      <p>Nó gần PageRank có gốc, nhưng cục bộ hơn và không bị nhiễu cấu trúc ở xa nguồn. Không cần bước nhảy về hay chờ hội tụ: một lần duyệt theo bề rộng, cắt ở độ cao ℓ. Vì vậy tính nhanh hơn, và dùng được cho mạng có hoặc không trọng số, có hoặc không hướng. Thuật toán 1 mô tả bản có hướng, có trọng số: từ nguồn, phát “dòng” hiện có của một nút cho các láng giềng theo tỉ lệ trọng số, rồi xếp các láng giềng chưa thăm vào hàng đợi của tầng sau.</p>
+      <div class="eli5">
+        <p>Tưởng tượng một người ở đầu mối điện thoại chuyển một tin đi ra. Ở mỗi máy, tin được chia cho các máy bên cạnh theo số cuộc gọi. Tin không đi vòng lại máy đã qua, và không đi quá ℓ bước. Lượng tin tới được một máy khác chính là điểm PropFlow. Nếu để đi tin qua trung gian mãi vẫn đắt hơn việc gọi thẳng, thì cạnh mới đáng xuất hiện.</p>
+      </div>
+      <p>Trên phone, PropFlow hơn các độ đo nền hơn 15% AUC và hơn PageRank có gốc hơn 8,75% AUC. Bài giải thích vì cơ chế hình thành cuộc gọi mới giống một dòng lan truyền. Trên condmat không có hình ảnh tương ứng rõ, và PropFlow kém hiệu quả hơn. Cùng một độ đo, hai mạng, hai kết quả: đây là luận điểm xuyên suốt bài.</p>
+    </section>
+
+    <section id="giam-sat">
+      <h2>Vì sao học có giám sát</h2>
+      <h3>Cắt thời gian thành đặc trưng và nhãn</h3>
+      <p>Một số mạng quan sát được nguyên trạng tại một thời điểm, như web hay lưới điện. Mạng điện thoại và mạng đồng tác giả thì chỉ lộ ra qua sự kiện. Dù kiểu nào, mạng đổi theo thời gian nên có nhãn từ quá khứ.</p>
+      <p>Chọn hai độ dài τ<sub>x</sub> và τ<sub>y</sub> kề nhau. Từ mạng G<sub>x</sub> của giai đoạn đầu, tính đặc trưng cho mỗi cặp (v<sub>i</sub>, v<sub>j</sub>). Từ mạng G<sub>y</sub> của giai đoạn sau, nhãn là có cạnh hay không. Số mẫu là |V<sub>x</sub>|<sup>2</sup> − |E<sub>x</sub>|.</p>
+      <p>Tăng τ<sub>x</sub> làm đặc trưng bão hòa, tức gần với mạng tĩnh không quan sát được. Hình 1, trên láng giềng bậc hai của phone, AUC của mọi độ đo tăng mạnh từ 2 tuần lên 5 tuần và tiếp tục lên 8 tuần. Tăng τ<sub>y</sub> thì tăng số mẫu dương. Phần còn lại của bài vẫn dùng τ<sub>x</sub> = 5 tuần và τ<sub>y</sub> = 1 tuần, vì mạng chưa bão hòa giống dữ liệu thật hơn là lấy cửa sổ dài nhất có thể.</p>
+
+      <h3>Một công thức không đi được mọi mạng</h3>
+      <p>Độ đo không giám sát không có nhãn để tự chỉnh. Hình 2 vẽ, với từng mức điểm gắn kết ưu tiên, phần trăm các cặp ở mức đó thật sự có cạnh, tách theo khoảng cách n = 2, 3, 4.</p>
+      <ul>
+        <li>Trên phone, dự đoán bị <strong>đảo</strong>: điểm thấp lại có nhiều cạnh dương hơn điểm cao.</li>
+        <li>Trên condmat, điểm cao đi cùng tỉ lệ cạnh cao hơn, tức độ đo có ích.</li>
+        <li>Cả hai mạng, khi n tăng từ 2 lên 4, gắn kết ưu tiên hợp lý hơn: ở xa, cơ chế cục bộ như “bạn của bạn” yếu đi, còn bậc thì vẫn có nghĩa như một tín hiệu toàn cục.</li>
+      </ul>
+
+      <h3>Không dựng được tập hợp từ một độ đo cố định</h3>
+      <p>Cây quyết định giảm phương sai bằng bagging hoặc rừng ngẫu nhiên, vì mỗi cây thấy một mẫu dữ liệu hơi khác. Điểm của một độ đo không giám sát thì cố định với mỗi cặp, không có gì để “học lại”.</p>
+      <p>Bài vẫn thử một phép tương tự: rút ngẫu nhiên p% cạnh, tính láng giềng chung, lặp 10 lần, rồi gộp bằng max, trung bình, trung vị, min hoặc mode. Hình 3 cho thấy AUC tốt nhất ở p = 100%, tức lúc không lấy mẫu và không có tập hợp. Đường ROC của p = 100 áp đảo mọi p nhỏ hơn. Lấy mẫu mạng để dựng tập hợp chỉ vứt thông tin. Bài dẫn Stumpf, Wiuf và May: mẫu của mạng lệch phân bố thường không còn cùng tính chất với mạng gốc.</p>
+    </section>
+
+    <section id="mat-can">
+      <h2>Khoảng cách và mất cân bằng</h2>
+      <h3>Cận dưới trên mạng thưa</h3>
+      <p>Định nghĩa của bài: G = (V, E) thưa nếu |E| = k|V| với hằng số k rất nhỏ so với |V|. Định lý 1 nói rằng nếu số nút mới không vượt quá số nút cũ, thì tỉ lệ lớp của dự đoán liên kết là Ω(1/|V|): cứ một mẫu dương thì có cỡ |V| mẫu âm.</p>
+      <p>Chứng minh đi thẳng từ định nghĩa. Số cặp có thể nối cỡ |V|<sup>2</sup>. Số cạnh đang có chỉ cỡ |V|, nên số cặp chưa nối cũng cỡ |V|<sup>2</sup>. Thêm không quá |V| nút thì tổng số nút vẫn cỡ |V|; mạng vẫn thưa nên số cạnh mới cũng chỉ cỡ |V|. Mẫu dương cỡ |V|, mẫu âm cỡ |V|<sup>2</sup>. Tỉ lệ dương trên âm vì vậy cỡ 1/|V| và nhỏ dần khi mạng lớn ra.</p>
+      <div class="eli5">
+        <p>Dù mô hình tốt hơn ngẫu nhiên hàng nghìn lần, số cảnh báo sai vẫn tỉ lệ với số nút nhân số cảnh báo đúng. Và mẫu dương thường lại là những cặp người ta quan tâm.</p>
+      </div>
+      <p>Giả thiết “số nút tăng không quá gấp đôi” có thể nới thành bất kỳ hệ số tăng g nào còn nhỏ so với |V|. Bài không xét mạng đặc, nơi |E| không còn tỉ lệ thuận với |V|.</p>
+
+      <h3>Từng vành khoảng cách là một bài toán</h3>
+      <p>Láng giềng bậc n của v<sub>i</sub> là các nút đúng cách n bước. n tăng thì số cặp tiềm năng tăng siêu tuyến, trong khi cạnh thật vẫn thích hình thành ở gần. Hình 4:</p>
+      <ul>
+        <li>phone: mất cân bằng 131:1 ở n = 2, 32.880:1 ở n = 4, 606.926:1 ở n = 6. Đường kính thành phần lớn là 25, nên vành n ≤ 6 vẫn chỉ là một phần mạng.</li>
+        <li>condmat: 179:1 ở n = 2 và 6.247:1 ở n = 4. Mạng nhỏ, vành n ≤ 6 của nhiều nút đã chạm gần hết đồ thị. Đường kính thành phần lớn là 19.</li>
+      </ul>
+      <p>Số mẫu cũng phình ra. phone: 81,4 triệu mẫu ở n = 2 và 2,2 tỷ ở n = 4. condmat: 431,6 nghìn ở n = 2 và 8,1 triệu ở n = 4.</p>
+      <p>Vì vậy bài đề nghị học <strong>riêng một mô hình cho mỗi vành</strong>. Làm vậy tránh bài toán chung với mất cân bằng cỡ |V|:1, và tránh chuyện các độ đo láng giềng cho ra số 0 với mọi cặp cách nhau từ 3 bước trở lên trên đồ thị vô hướng: hai nút vô hướng không thể có bạn chung nếu khoảng cách lớn hơn 2. Trên đồ thị có hướng, bạn chung theo cung đi ra vẫn có thể tồn tại ở khoảng cách lớn, nên phone vẫn tính được các độ đo đó, nhưng chúng yếu dần.</p>
+      <div class="warn">
+        <ul>
+          <li>Một câu ở mục 7 nói các độ đo láng giềng “vô nghĩa với n ≥ 3 trên mạng có hướng như condmat”. Mục 2 lại định nghĩa condmat là vô hướng và phone là có hướng. Hình 6 khớp với cách đọc ở mục 2: condmat bỏ Adamic/Adar, láng giềng chung và Jaccard khỏi đường cong n = 3 và n = 4, còn phone vẫn vẽ chúng. Câu “có hướng như condmat” nên hiểu là một chỗ viết nhầm; lập luận đúng là về đồ thị vô hướng.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="hplp">
+      <h2>Khung HPLP</h2>
+      <p>HPLP là high-performance link prediction. Hai phần ba mẫu có nhãn để học, một phần ba để kiểm tra. Khi cần kiểm định, bài dùng 10-fold và không đụng vào phân bố của fold kiểm tra. Bộ phân loại giới hạn trong WEKA vì chi phí: J48 (C4.5, tham số -A -U), naive Bayes mặc định, và bagging 10 túi với rừng ngẫu nhiên 10 cây.</p>
+
+      <h3>Đặc trưng</h3>
+      <p>Mọi mạng đều có bậc và “thể tích” vào/ra, tức tổng trọng số. Bài cố tình có hai bộ:</p>
+      <div class="table-wrap">
+        <table class="grid small">
+          <caption>Bảng 2, rút gọn. Dấu có nghĩa là đặc trưng nằm trong bộ đó.</caption>
+          <thead>
+            <tr><th>Đặc trưng</th><th>Tham số</th><th class="c">HPLP</th><th class="c">HPLP+</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Bậc vào, thể tích vào của i và của j</td><td>không</td><td class="c">có</td><td class="c">có</td></tr>
+            <tr><td>Bậc ra, thể tích ra của i và của j</td><td>không</td><td class="c">có</td><td class="c">có</td></tr>
+            <tr><td>Láng giềng chung</td><td>không</td><td class="c">có</td><td class="c">có</td></tr>
+            <tr><td>Luồng cực đại</td><td>ℓ = 5</td><td class="c">có</td><td class="c">có</td></tr>
+            <tr><td>Số đường đi ngắn nhất</td><td>ℓ = 5</td><td class="c">có</td><td class="c">có</td></tr>
+            <tr><td>PropFlow</td><td>ℓ = 5</td><td class="c">có</td><td class="c">có</td></tr>
+            <tr><td>Adamic/Adar, Jaccard</td><td>không</td><td class="c">không</td><td class="c">có</td></tr>
+            <tr><td>Katz</td><td>ℓ = 5, β = 0,005</td><td class="c">không</td><td class="c">có</td></tr>
+            <tr><td>Gắn kết ưu tiên</td><td>không</td><td class="c">không</td><td class="c">có</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>HPLP không dùng các độ đo cổ điển làm đặc trưng, để chứng minh khung vẫn thắng khi không “nhét đáp án” của chúng vào. HPLP+ thì nhét thêm. Với condmat vô hướng, các đại lượng vào/ra đổi thành bản vô hướng. Khung nhận thêm thuộc tính nút nếu có, nhưng thí nghiệm không cần chúng.</p>
+
+      <h3>Tập hợp mô hình</h3>
+      <p>Rừng ngẫu nhiên hợp với dữ liệu này vì đặc trưng mạnh và yếu trộn lẫn: cây đơn lẻ dễ học nhầm đặc trưng yếu, còn rừng thì hạn chế việc đó. Sau khi lấy mẫu bớt cho cân bằng, trung bình AUC tăng 4,04% khi đi từ một cây lên 10 cây bagging, rồi thêm 3,91% khi 10 cây đó là rừng ngẫu nhiên. Tổng 8,11%. Một trăm cây bagging không có rừng, hoặc một trăm cây rừng không bagging, đều không đạt mức đó. Mỗi cây trong thí nghiệm vẫn dùng chung một mẫu lớp âm; bài nói nếu mỗi cây rút một mẫu âm riêng thì có thể tốt hơn nữa.</p>
+
+      <h3>Xử lý mất cân bằng lúc học, không lúc thi</h3>
+      <p>SMOTE có chi phí cỡ bình phương số mẫu dương, ổn với condmat (dương cỡ vài nghìn) và không ổn với phone (dương cỡ chục đến trăm nghìn). Bài cũng cho rằng phone thiếu định nghĩa lớp dương ít hơn là bị lệch mạnh về dự đoán “không có cạnh”. Lấy mẫu quá mức chỉ làm tập học to ra.</p>
+      <p>Nếu gộp mọi n ≥ 2 rồi lấy mẫu đều, các cặp âm ở n = 2 sẽ bị thiếu mặt, méo biên quyết định của vành gần. Học riêng từng vành thì cách lấy mẫu cũng riêng.</p>
+      <p>Hình 5, một cây C4.5, trục hoành là phần trăm mẫu học thuộc lớp dương. phone khá ổn nhưng AUC giảm nhẹ đúng lúc cân bằng 50/50. condmat cao hơn khi còn nhiều mẫu âm hơn, trong dải đã thử. Dù vậy mục 7 vẫn lấy mẫu về cân bằng để các mạng so được với nhau. Cây Hellinger, vốn chịu lệch và nên học trên phân bố gốc, chạy không nổi nếu không lấy mẫu vì tập quá lớn, còn lấy mẫu thì lại không đúng chế độ của nó.</p>
+    </section>
+
+    <section id="ket-qua">
+      <h2>Kết quả</h2>
+      <p>Mô hình báo cáo là rừng ngẫu nhiên đã bagging. Tập học cân bằng; tập kiểm tra giữ nguyên tỉ lệ thật. Hình 6 là ROC, Hình 7 là AUC theo n = 2, 3, 4.</p>
+      <ul>
+        <li>Cơ chế sinh cạnh khác nhau giữa hai mạng và giữa các khoảng cách. Trên condmat, nhà nghiên cứu nhìn thấy người nổi tiếng dù họ ở xa trên đồ thị, nên gắn kết ưu tiên mạnh và càng mạnh khi n tăng. Trên phone, ít lý do để một người biết người ở xa, và gắn kết ưu tiên yếu.</li>
+        <li>Độ đo cục bộ xuống cấp khi n tăng. Trên phone, nhóm láng giềng ở n = 4 tệ hơn n = 3, và n = 3 tệ hơn n = 2. PropFlow xuống chậm hơn nhóm láng giềng trên phone, nhưng chỉ trung bình trên condmat. Ở vùng FP rất thấp của phone, láng giềng chung vẫn có TP cao hơn một chút, rồi PropFlow vượt lên. PropFlow vì vậy không áp đảo mọi độ đo trên toàn ROC.</li>
+        <li>HPLP áp đảo các độ đo khác trong không gian ROC ở mọi trường hợp đã vẽ, trừ phone với n = 2: ở đó PropFlow cắt HPLP tại FP = 0,99, tức ở vùng hầu như không dùng làm ngưỡng vận hành.</li>
+        <li>Khi mất cân bằng tăng, các đường ROC tiến về đường chéo. Vành xa khó hơn vành gần.</li>
+        <li>HPLP cao hơn độ đo không giám sát tốt nhất tới 30% AUC. Chênh lệch trung bình giữa HPLP và HPLP+ dưới 1% AUC: thêm Adamic/Adar, Jaccard, Katz và gắn kết ưu tiên gần như không đổi kết quả khi đã có bậc, láng giềng chung, luồng, số đường ngắn nhất và PropFlow.</li>
+        <li>Trên phone, một bộ chỉ gồm PropFlow cộng các đặc trưng nền như bậc còn thắng bộ gồm mọi độ đo không giám sát khác gộp lại, cùng các đặc trưng nền đó.</li>
+        <li>Một cây C4.5 hơn naive Bayes hơn 2,3% AUC, tức các đặc trưng có phụ thuộc lẫn nhau mà naive Bayes bỏ qua. Dù vậy, chỉ riêng naive Bayes trong HPLP cũng đã hơn mạnh độ đo không giám sát tốt nhất.</li>
+      </ul>
+      <p>Kiểm định t bắt cặp hai phía trên AUC của 10-fold: với mọi n, HPLP hơn các độ đo không giám sát ở độ tin cậy trên 99%, HPLP+ trên 99,99%.</p>
+      <p class="note">Bài không in bảng số AUC từng điểm của Hình 7. Các mức “hơn 15%”, “hơn 8,75%”, “tới 30%” và “dưới 1%” là những con số tác giả viết trong lời văn, đọc từ thí nghiệm chứ không phải ước lượng từ trục hình.</p>
+    </section>
+
+    <section id="danh-gia">
+      <h2>Kết luận và hạn chế</h2>
+      <h3>Khuyến nghị của tác giả</h3>
+      <ul>
+        <li>Với mạng chỉ thấy qua sự kiện, τ<sub>x</sub> nên dài nhất có thể để cấu trúc bão hòa. τ<sub>y</sub> nên đúng bằng cửa sổ cần dự đoán ngoài đời, để tỉ lệ lớp lúc kiểm tra giống lúc dùng.</li>
+        <li>Với web hoặc lưới điện, ảnh chụp đã là cả mạng, hai tham số này không đặt ra.</li>
+        <li>Tỉ lệ lấy mẫu tối ưu phụ thuộc bài toán. Cân bằng 50/50 không phải lúc nào cũng tốt; nên thử tỉ lệ khác nếu đủ tài nguyên. Mạng nhỏ có thể dùng bộ phân loại chịu lệch, như cây Hellinger, trong một tập hợp.</li>
+        <li>Nếu cơ chế cục bộ là chính, hãy tách từng vành khoảng cách. Vừa đúng cơ chế, vừa đỡ tính các cặp xa khó có mặt trong top.</li>
+        <li>Khi không có nhãn để học, đừng lấy một độ đo rồi dùng cho mọi mạng. Nếu chờ một dòng lan truyền cục bộ, hãy thử PropFlow.</li>
+        <li>Tính đặc trưng song song được. Thời gian của một độ đo đường đi đơn lẻ có thể còn lớn hơn cả phần huấn luyện.</li>
+      </ul>
+      <p>Mã và dữ liệu condmat được công bố tại <code>http://www.nd.edu/~rlichten/linkpred</code>. Dữ liệu phone không công bố được vì thỏa thuận bảo mật. Bài cảm ơn Newman về condmat và Barabási về phone.</p>
+      <h3>Hạn chế cần biết khi trích dẫn</h3>
+      <div class="warn">
+        <ul>
+          <li>Chỉ hai mạng. Kết luận “không có độ đo không giám sát nào ổn trên mọi miền” dựa trên sự tương phản của đúng hai miền này, cùng các hình trong bài Liben-Nowell mà tác giả dẫn lại.</li>
+          <li>Kết quả chính dùng τ<sub>x</sub> = 5 tuần dù Hình 1 cho thấy 8 tuần còn tốt hơn. Con số 30% vì vậy là cận dưới của cửa sổ dài hơn, theo chính lập luận của bài, chứ không phải trần.</li>
+          <li>Báo cáo cuối vẫn lấy mẫu về cân bằng, trong khi Hình 5 nói tỉ lệ đó chưa tối ưu, nhất là với condmat.</li>
+          <li>Các cây trong một tập hợp dùng chung một mẫu âm, nên mức giảm phương sai chưa phải mức bài cho là có thể đạt.</li>
+          <li>Không thử thuộc tính nút, nên chưa đo phần việc còn lại sau khi đã có cấu trúc.</li>
+          <li>Điện thoại không tái lập được. Đường kính, tỉ lệ mất cân bằng và số mẫu ở n lớn là của mạng không công khai.</li>
+          <li>Chỗ viết “mạng có hướng như condmat” ở mục 7 lệch với định nghĩa ở mục 2. Khi trích, nên bám Hình 6 và mục 2.</li>
+        </ul>
+      </div>
+      <p>Đọc cùng thư mục: các độ đo nền là của <a href="liben-nowell2003.html">Liben-Nowell 2003</a>. Wang 2015 sẽ xếp PropFlow vào nhóm bước đi ngẫu nhiên và xếp HPLP, VCP, LPmade vào nhóm Notre Dame. Slide SEAL sẽ coi chính các độ đo này là heuristic làm tay, rồi học chúng từ đồ thị con.</p>
+    </section>
+
+    <section id="thuat-ngu">
+      <h2>Bảng thuật ngữ</h2>
+      <dl class="terms">
+        <dt>AUC</dt><dd>Diện tích dưới đường ROC. Xác suất một cặp có cạnh được chấm cao hơn một cặp không có cạnh.</dd>
+        <dt>PropFlow</dt><dd>Xác suất bước đi ngắn, theo trọng số, không quay lại nút, từ nguồn tới đích.</dd>
+        <dt>HPLP</dt><dd>Khung học có giám sát của bài: đặc trưng cấu trúc, rừng ngẫu nhiên, từng vành khoảng cách, lấy mẫu lớp âm chỉ lúc học.</dd>
+        <dt>τ<sub>x</sub>, τ<sub>y</sub></dt><dd>Độ dài giai đoạn rút đặc trưng và giai đoạn lấy nhãn.</dd>
+        <dt>Vành bậc n</dt><dd>Các nút đúng cách n bước so với một nút cho trước.</dd>
+        <dt>Undersampling</dt><dd>Bỏ bớt mẫu lớp đa số trong tập học. Bài không làm việc này với tập kiểm tra.</dd>
+        <dt>SMOTE</dt><dd>Sinh thêm mẫu dương tổng hợp. Quá đắt trên phone.</dd>
+        <dt>Volume</dt><dd>Thể tích một nút: tổng trọng số các cạnh vào hoặc ra, không chỉ đếm số cạnh.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nguồn: R. N. Lichtenwalter, J. T. Lussier, N. V. Chawla, “New Perspectives and Methods in Link Prediction”, <em>KDD 2010</em>, Washington DC, tr. 243–252. ACM 978-1-4503-0055-1/10/07. Trang giải thích viết lại bằng lời; các mức phần trăm AUC là số tác giả nêu trong bài, không đọc từ trục hình.</p>
+    <div class="next-prev"><a href="liben-nowell2003.html">← Bài trước: Liben-Nowell 2003</a><a href="wang2015.html">Bài tiếp: Wang 2015 →</a></div>
+  </footer>
+  </div>
+
+  <script src="paper.js"></script>
+</body>
+</html>

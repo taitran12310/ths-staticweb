@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Giải thích 11 slide NeurIPS 2018 của Zhang và Chen: hạn chế của heuristic dự đoán liên kết, khung SEAL và lý thuyết heuristic tắt dần." />
+  <title>Giải thích bài báo — SEAL, dự đoán liên kết bằng GNN (Zhang 2018)</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ptmxh-paper-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body>
+  <a class="skip" href="#main-content">Tới nội dung</a>
+  <div class="progress" aria-hidden="true"></div>
+  <button class="fab theme-toggle" type="button" aria-label="Chuyển giao diện sáng hoặc tối"><span aria-hidden="true">☾</span></button>
+  <button class="fab to-top" type="button" aria-label="Lên đầu trang"><span aria-hidden="true">↑</span></button>
+
+  <div class="page">
+  <header>
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Quay lại</a>
+    <p class="eyebrow">Phân tích mạng xã hội · Giải thích bài báo 4/4</p>
+    <h1>Dự đoán liên kết bằng mạng nơ-ron đồ thị</h1>
+    <p><em>Link Prediction Based on Graph Neural Networks</em></p>
+    <dl class="byline">
+      <div><dt>Tác giả</dt><dd>Muhan Zhang, Yixin Chen</dd></div>
+      <div><dt>Nơi đăng</dt><dd>NeurIPS 2018 · poster số 121</dd></div>
+      <div><dt>Độ dài</dt><dd>11 slide · không phải bài đầy đủ</dd></div>
+      <div><dt>File gốc</dt><dd>Paper-Link_Prediction based on GNN.pdf</dd></div>
+    </dl>
+
+    <div class="tldr">
+      <strong>Tóm tắt trong 30 giây</strong>
+      <ul>
+        <li>File này là <b>slide poster</b>, 11 trang ngang. Không có mục thí nghiệm, không có bảng số.</li>
+        <li>Các độ đo quen thuộc được xếp thành bậc một (láng giềng chung, gắn kết ưu tiên), bậc hai (Adamic/Adar) và bậc cao (Katz, PageRank có gốc).</li>
+        <li><b>SEAL</b> cắt một đồ thị con bao quanh cặp nút, đưa vào mạng nơ-ron đồ thị để tự học đặc trưng cấu trúc, rồi trả về có cạnh hoặc không.</li>
+        <li>Lý thuyết heuristic tắt dần theo γ: Katz, PageRank có gốc, SimRank cùng một dạng; chúng xấp xỉ được từ đồ thị con cục bộ, và sai số giảm theo hàm mũ khi đồ thị con lớn ra.</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="toc">
+    <nav aria-label="Mục lục">
+      <strong>Mục lục</strong>
+      <ol>
+        <li><a href="#file">File này là gì</a></li>
+        <li><a href="#bai-toan">Bài toán trên slide</a></li>
+        <li><a href="#heuristic">Ba bậc heuristic</a></li>
+        <li><a href="#han-che">Vì sao heuristic không đủ</a></li>
+        <li><a href="#seal">Khung SEAL</a></li>
+        <li><a href="#ly-thuyet">Lý thuyết tắt dần</a></li>
+        <li><a href="#danh-gia">Đọc slide này cùng ba bài kia</a></li>
+        <li><a href="#thuat-ngu">Bảng thuật ngữ</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <section id="file">
+      <h2>File này là gì</h2>
+      <p>PDF có 11 trang, khổ ngang 960×540, tạo từ PowerPoint ngày 30/11/2018. Trang đầu ghi tên bài, hai tác giả và NeurIPS 2018. Trang cuối ghi poster số 121, thứ Năm, 10:45–12:45, phòng 210 và 230 AB. Đây là bộ slide trình bày poster, không phải bản bài báo có phần thí nghiệm.</p>
+      <div class="warn">
+        <ul>
+          <li>Slide khẳng định SEAL đạt mức tốt nhất mới nhờ mạng nơ-ron đồ thị, nhưng không đưa bộ dữ liệu, không đưa AUC, không đưa tên kiến trúc mạng hay cách gán nhãn nút. Trang này không bịa các con số đó.</li>
+          <li>Ký hiệu trên slide dùng chữ Hy Lạp. Khi tách chữ từ PDF, γ và Γ dễ thành ký tự lạ. Các công thức dưới đây viết lại theo lời trên slide: tập láng giềng, hệ số tắt, xác suất bước đi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="bai-toan">
+      <h2>Bài toán trên slide</h2>
+      <p>Cho một mạng chưa đầy đủ, hãy dự đoán hai nút có khả năng có cạnh hay không. Slide liệt kê bốn ứng dụng, kèm hình minh họa mạng xã hội và mạng sinh học lấy từ internet:</p>
+      <ul>
+        <li>gợi ý bạn trong mạng xã hội;</li>
+        <li>gợi ý sản phẩm trong thương mại điện tử;</li>
+        <li>dự đoán tương tác trong mạng sinh học;</li>
+        <li>hoàn thiện đồ thị tri thức.</li>
+      </ul>
+      <p>Cách phát biểu này rộng hơn bài Liben-Nowell. Bài năm 2003 hỏi cạnh nào sẽ <em>xuất hiện trong tương lai</em> trên một mạng đồng tác giả. Slide năm 2018 gộp cả cạnh còn thiếu trong mạng hiện tại, và gộp cả đồ thị không phải mạng người.</p>
+    </section>
+
+    <section id="heuristic">
+      <h2>Ba bậc heuristic</h2>
+      <p>Heuristic ở đây là một hàm cho mỗi cặp nút một điểm độ gần. Slide nêu bốn ưu điểm khiến người ta dùng chúng lâu: chất lượng tốt, tính dễ, giải thích được, và không cần huấn luyện. Γ(x) là tập láng giềng của x.</p>
+
+      <h3>Bậc một: chỉ cần láng giềng cách một bước</h3>
+      <p class="formula">CN(x, y) = |Γ(x) ∩ Γ(y)| <small>Láng giềng chung. Nhiều bạn chung thì dễ có cạnh. Tính từ vành 1 bước.</small></p>
+      <p class="formula">PA(x, y) = |Γ(x)| · |Γ(y)| <small>Gắn kết ưu tiên. x thích nối vào y nếu y phổ biến. Cũng chỉ đụng bậc, tức vành 1 bước. Slide vẽ x nối tới một y có nhiều cạnh hơn.</small></p>
+
+      <h3>Bậc hai: đụng tới láng giềng của láng giềng</h3>
+      <p class="formula">AA(x, y) = Σ 1 / log|Γ(z)|, z thuộc giao hai tập láng giềng <small>Adamic/Adar. Vẫn là bạn chung, nhưng bạn chung càng đông bạn thì đóng góp càng nhỏ. Slide vẽ hai bạn chung a và b với trọng số 1/log 6 và 1/log 2: người ít bạn nặng hơn.</small></p>
+      <p>Slide kết một câu then chốt: mọi heuristic bậc một và bậc hai đều tính được từ <strong>đồ thị con cục bộ quanh cạnh</strong>. Không cần mở cả mạng.</p>
+
+      <h3>Bậc cao: phải nhìn cả mạng</h3>
+      <p class="formula">Katz(x, y) = Σ<sub>ℓ</sub> β<sup>ℓ</sup> · (số bước đi dài ℓ từ x tới y) <small>Cộng mọi bước đi, bước dài ℓ bị nhân β<sup>ℓ</sup>. β &lt; 1. Bước càng dài, đóng góp càng nhỏ. Để liệt kê các bước đi này phải duyệt cả mạng.</small></p>
+      <p>PageRank có gốc. Gọi π<sub>x</sub> là phân bố dừng của một người đi từ x: ở mỗi bước, với xác suất α người đó sang một láng giềng ngẫu nhiên của chỗ đang đứng, với xác suất 1 − α người đó quay về x. Slide lấy thành phần y của π<sub>x</sub> làm điểm của cạnh (x, y). Đây là heuristic bậc cao vì phải biết cả mạng và lặp đến khi phân bố hội tụ.</p>
+      <div class="eli5">
+        <p>Chú ý chữ α trên slide này không trùng chữ α của Liben-Nowell. Ở bài 2003, α là xác suất <em>nhảy về gốc</em>. Trên slide, α là xác suất <em>đi tiếp sang láng giềng</em>, còn 1 − α mới là xác suất quay về x. Cùng một cơ chế, hai quy ước đặt tên. Khi đối chiếu công thức với Wang 2015 cũng vậy: bài tổng quan dùng ε cho xác suất đi tiếp.</p>
+      </div>
+    </section>
+
+    <section id="han-che">
+      <h2>Vì sao heuristic không đủ</h2>
+      <p>Slide nêu ba hạn chế, đúng với những gì hai bài đầu đã cho thấy bằng thí nghiệm:</p>
+      <ul>
+        <li>Đặc trưng cấu trúc được làm bằng tay, không tổng quát.</li>
+        <li>Mỗi công thức giả định một cơ chế sinh cạnh. Láng giềng chung giả định “bạn của bạn”. Gắn kết ưu tiên giả định “nối vào người nổi”.</li>
+        <li>Mỗi công thức chỉ hợp một số mạng. Bài 2003 đã thấy gắn kết ưu tiên tốt bất thường trên hep-ph và kém trên các mạng kia. Bài 2010 thấy nó bị đảo trên mạng điện thoại và có ích trên condmat.</li>
+      </ul>
+      <p>SEAL được giới thiệu bằng ba mục tiêu:</p>
+      <ol>
+        <li>Tự học đặc trưng cấu trúc tổng quát, thay vì chọn trước một công thức.</li>
+        <li>Không giả định tính chất của mạng.</li>
+        <li>Đạt mức dự đoán tốt nhất mới, bằng một mạng nơ-ron đồ thị.</li>
+      </ol>
+      <p>Mục 3 là tuyên bố. File slide không kèm thí nghiệm để kiểm tra tuyên bố đó.</p>
+    </section>
+
+    <section id="seal">
+      <h2>Khung SEAL</h2>
+      <p>Sơ đồ trên slide đọc từ trái sang phải, một lần cho cặp có cạnh và một lần cho cặp không có cạnh.</p>
+      <ol>
+        <li><strong>Cắt đồ thị con bao quanh.</strong> Với cặp đang hỏi, lấy vùng nút quanh hai đầu mối. Slide vẽ một cặp A–B với dấu hỏi, và một cặp C–D với dấu hỏi.</li>
+        <li><strong>Học đặc trưng cấu trúc.</strong> Mạng nơ-ron đồ thị đọc đồ thị con đó. Slide liệt kê những gì vùng này chứa, như các heuristic cũ đang đo: với ví dụ có cạnh, láng giềng chung = 3, Jaccard = 0,6, gắn kết ưu tiên = 16, Katz ≈ 0,03. Với ví dụ không có cạnh: láng giềng chung = 0, Jaccard = 0, gắn kết ưu tiên = 8, Katz ≈ 0,001.</li>
+        <li><strong>Phân loại.</strong> Đầu ra là 1 (có cạnh) hoặc 0 (không có cạnh).</li>
+      </ol>
+      <div class="eli5">
+        <p>Các con số 3, 0,6, 16, 0,03 trên slide là lời chú thích của hình minh họa, cho thấy đồ thị con đã chứa đủ thông tin mà CN, Jaccard, PA và Katz đang tính. Chúng không phải kết quả trên một bộ dữ liệu có tên.</p>
+      </div>
+      <p>Câu kết của slide: hãy học các heuristic, đừng dùng sẵn heuristic viết chết. Mọi heuristic bậc một và bậc hai đều học được từ đồ thị con cục bộ, vì chúng vốn chỉ cần vành 1 hoặc 2 bước. Câu hỏi slide để ngỏ sang trang sau là: còn heuristic bậc cao, thứ phải duyệt cả mạng, thì sao?</p>
+    </section>
+
+    <section id="ly-thuyet">
+      <h2>Lý thuyết tắt dần</h2>
+      <p>Trang cuối đặt tên “γ-decaying heuristic theory”. Ba kết quả, viết gần nguyên ý của slide:</p>
+      <ol>
+        <li>Một họ rộng các heuristic bậc cao gộp được vào cùng một khung tắt dần theo γ, gồm Katz, PageRank có gốc, SimRank. Về bản chất chúng cùng dạng.</li>
+        <li>Với giả thiết vừa phải, mọi heuristic trong họ này xấp xỉ tốt từ đồ thị con bao quanh cục bộ. Không cần cả mạng để học chúng.</li>
+        <li>Sai số xấp xỉ giảm theo hàm mũ khi đồ thị con lớn ra. Một đồ thị con nhỏ là đủ.</li>
+      </ol>
+      <div class="eli5">
+        <p>Katz đã là một chuỗi β + β<sup>2</sup> + β<sup>3</sup> + … với β &lt; 1. Phần đuôi, tức các bước đi dài hơn kích thước vùng ta cắt, bị chặn bởi một cấp số nhân. Cắt rộng thêm một bước thì phần bị bỏ rơi nhân thêm một hệ số nhỏ hơn 1, nên sai số rơi rất nhanh. Slide nói PageRank có gốc và SimRank viết lại được về cùng dạng chuỗi tắt đó. Vì vậy mạng nơ-ron chỉ cần thấy một vùng quanh cặp nút, chứ không cần một vector của toàn mạng, mà vẫn có cơ hội học những gì các công thức bậc cao đang đo.</p>
+      </div>
+      <p>Slide không viết giả thiết “vừa phải” là gì, không viết bậc của hàm mũ, và không chứng minh. Ba gạch đầu dòng là toàn bộ lý thuyết có trong file. Phần chứng minh nằm ở bài báo đầy đủ và ở poster, không nằm trong PDF này.</p>
+      <p>Đọc nối với sơ đồ SEAL: nếu lý thuyết đúng, thì việc cắt đồ thị con không chỉ đủ cho CN và Adamic/Adar. Nó còn đủ, với sai số nhỏ dần theo kích thước vùng cắt, cho cả Katz và PageRank có gốc. Đó là lý do một mạng nơ-ron đồ thị trên vùng cục bộ có thể thay một danh sách công thức.</p>
+    </section>
+
+    <section id="danh-gia">
+      <h2>Đọc slide này cùng ba bài kia</h2>
+      <p>Slide đứng ở cuối chuỗi tài liệu của buổi, và nó trả lời đúng chỗ hai bài đầu dừng lại.</p>
+      <ul>
+        <li><a href="liben-nowell2003.html">Liben-Nowell 2003</a> định nghĩa các heuristic và thấy không có công thức nào thắng mọi mạng arXiv. Slide lấy chính các công thức đó làm ví dụ bậc một, bậc hai, bậc cao.</li>
+        <li><a href="lichtenwalter2010.html">Lichtenwalter 2010</a> đã ngừng tin một công thức, chuyển sang học có giám sát. Nhưng đặc trưng vẫn là các công thức ấy, tính sẵn rồi đưa vào rừng ngẫu nhiên. SEAL lùi thêm một bước: không tính CN hay Katz thành số, mà đưa đồ thị con cho mạng nơ-ron tự đọc.</li>
+        <li><a href="wang2015.html">Wang 2015</a> lập bản đồ đến khoảng 2014. Học sâu trên đồ thị chưa có mặt trong bản đồ đó. Slide 2018 là hướng đi sau thời điểm bài tổng quan khép lại.</li>
+      </ul>
+      <h3>Những gì slide không nói</h3>
+      <div class="warn">
+        <ul>
+          <li>Không nói đồ thị con lấy bao nhiêu bước, nút trong đồ thị con được đánh số thế nào, mạng nơ-ron là kiến trúc nào, huấn luyện ra sao, và mất cân bằng lớp được xử lý thế nào. Bài 2010 cho thấy đây là phần quyết định chất lượng, không phải chi tiết phụ.</li>
+          <li>Không so với HPLP hay với một bộ phân loại dùng đúng các heuristic làm đặc trưng. Tuyên bố “tốt nhất mới” vì vậy không đối chiếu được từ riêng file này.</li>
+          <li>Lý thuyết nói heuristic tắt dần <em>xấp xỉ được</em> từ đồ thị con. Điều đó biện minh cho việc học cục bộ. Nó không tự động chứng minh mạng nơ-ron sẽ học đúng hàm đó.</li>
+          <li>Ứng dụng trên slide gồm cả đồ thị tri thức và mạng sinh học. Mọi hình vẽ đều là mạng vô hướng một loại cạnh. Chưa thấy mạng có hướng, nhiều loại quan hệ, hay cạnh biến mất, tức các biến thể mà Wang dành cả mục 4 để khảo sát.</li>
+        </ul>
+      </div>
+      <p>Dùng slide này để nắm ý tưởng và để có ngôn ngữ nói về ba bậc heuristic. Khi cần số liệu hoặc cần cài đặt, phải đọc bài NeurIPS đầy đủ, không dừng ở PDF trong thư mục.</p>
+    </section>
+
+    <section id="thuat-ngu">
+      <h2>Bảng thuật ngữ</h2>
+      <dl class="terms">
+        <dt>Heuristic</dt><dd>Công thức chấm độ gần của một cặp nút, làm bằng tay, không cần học.</dd>
+        <dt>Bậc một, bậc hai, bậc cao</dt><dd>Cần vành 1 bước, cần vành 2 bước, hoặc cần thông tin toàn mạng.</dd>
+        <dt>Enclosing subgraph</dt><dd>Đồ thị con bao quanh cặp nút đang xét. Slide không chốt bán kính.</dd>
+        <dt>GNN</dt><dd>Mạng nơ-ron đồ thị: mô hình học trên nút và cạnh, ở đây dùng để đọc đồ thị con.</dd>
+        <dt>SEAL</dt><dd>Khung của bài: cắt đồ thị con, học đặc trưng cấu trúc, phân loại có cạnh hay không.</dd>
+        <dt>γ-decaying</dt><dd>Họ heuristic viết được thành chuỗi giảm theo hệ số γ &lt; 1 theo độ dài bước đi.</dd>
+        <dt>Sai số hàm mũ</dt><dd>Mỗi bước nới đồ thị con, phần thông tin bị bỏ rơi nhân thêm một hệ số nhỏ hơn 1.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nguồn: M. Zhang, Y. Chen, “Link Prediction Based on Graph Neural Networks”, poster NeurIPS 2018, slide trong file PDF 11 trang. Trang giải thích bám nội dung slide; các công thức được viết lại từ lời mô tả trên slide vì ký hiệu toán trong PDF không tách chữ sạch.</p>
+    <div class="next-prev"><a href="wang2015.html">← Bài trước: Wang 2015</a><a href="index.html">Danh sách bài →</a></div>
+  </footer>
+  </div>
+
+  <script src="paper.js"></script>
+</body>
+</html>

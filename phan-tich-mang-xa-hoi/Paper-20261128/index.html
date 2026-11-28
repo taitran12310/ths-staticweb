@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Giải thích dễ hiểu bốn tài liệu về dự đoán liên kết: Liben-Nowell 2003, Lichtenwalter 2010, Wang 2015 và slide SEAL của Zhang & Chen 2018." />
+  <title>Giải thích bài báo — Dự đoán liên kết (28/11/2026)</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ptmxh-paper-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body>
+  <a class="skip" href="#main-content">Tới nội dung</a>
+  <div class="progress" aria-hidden="true"></div>
+  <button class="fab theme-toggle" type="button" aria-label="Chuyển giao diện sáng hoặc tối"><span aria-hidden="true">☾</span></button>
+  <button class="fab to-top" type="button" aria-label="Lên đầu trang"><span aria-hidden="true">↑</span></button>
+
+  <div class="page">
+  <header>
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Quay lại</a>
+    <p class="eyebrow">Phân tích mạng xã hội · Tài liệu 28/11/2026</p>
+    <h1>Giải thích bài báo về dự đoán liên kết</h1>
+    <p>Bốn file trong thư mục <code>TaiLieu_20261128</code>, mỗi file một trang. Các trang viết lại bằng lời dễ hiểu và giữ đủ thông tin có trong tài liệu: định nghĩa bài toán, công thức, cách thí nghiệm, kết quả và hạn chế.</p>
+  </header>
+
+  <main id="main-content">
+    <section id="danh-sach">
+      <h2>Đọc theo thứ tự gợi ý</h2>
+      <ol class="paper-list">
+        <li><a href="liben-nowell2003.html">
+          <span class="k">Bài 1 · CIKM 2003 · 4 trang · Paper_Link prediction for social network.pdf</span>
+          <h3>Bài toán dự đoán liên kết cho mạng xã hội</h3>
+          <p>Liben-Nowell, Kleinberg. Định nghĩa bài toán trên mạng đồng tác giả arXiv, rồi so một loạt độ đo “độ gần” của hai nút: láng giềng chung, Jaccard, Adamic/Adar, gắn kết ưu tiên, Katz, thời gian chạm, PageRank có gốc, SimRank. Kết luận: chỉ cấu trúc mạng cũng dự đoán được cộng tác mới, và độ đo tinh hơn thường thắng khoảng cách ngắn nhất.</p>
+        </a></li>
+        <li><a href="lichtenwalter2010.html">
+          <span class="k">Bài 2 · KDD 2010 · 10 trang · lichtenwalter2010new.pdf</span>
+          <h3>Góc nhìn và phương pháp mới cho dự đoán liên kết</h3>
+          <p>Lichtenwalter, Lussier, Chawla. Vì sao không nên chấm bằng một ngưỡng cố định, vì sao mạng thưa mất cân bằng cực nặng, và vì sao nên học có giám sát riêng cho từng khoảng cách. Bài đưa ra PropFlow và khung HPLP, hơn các độ đo không giám sát khoảng 30% AUC trên hai mạng thử.</p>
+        </a></li>
+        <li><a href="wang2015.html">
+          <span class="k">Bài 3 · Science China Information Sciences 2015 · 38 trang · 04-Link prediction state-of-the-art.pdf</span>
+          <h3>Dự đoán liên kết trong mạng xã hội: hiện trạng</h3>
+          <p>Wang, Xu, Wu, Zhou. Bản đồ các kỹ thuật (nút, cấu trúc, lý thuyết xã hội, học máy), các biến thể của bài toán (thời gian, mạng dị thể, đồ thị hai phía, liên kết biến mất) và ứng dụng. Đọc sau hai bài trên để đặt các độ đo quen thuộc vào một hệ thống.</p>
+        </a></li>
+        <li><a href="zhang2018.html">
+          <span class="k">Bài 4 · NeurIPS 2018 · 11 slide · Paper-Link_Prediction based on GNN.pdf</span>
+          <h3>Dự đoán liên kết bằng mạng nơ-ron đồ thị</h3>
+          <p>Zhang, Chen. File này là slide poster, không phải bài báo đầy đủ. Slide chỉ ra hạn chế của các độ đo làm tay, rồi trình bày SEAL: cắt đồ thị con quanh cặp nút, để mạng nơ-ron đồ thị tự học đặc trưng. Lý thuyết heuristic tắt dần theo γ cho thấy nhiều độ đo bậc cao vẫn xấp xỉ được từ một vùng lân cận nhỏ.</p>
+        </a></li>
+      </ol>
+      <div class="note">
+        <p><strong>Cùng một bài toán, bốn tầng.</strong> Bài 1 hỏi “cặp nào sẽ nối với nhau” và trả lời bằng điểm số tính từ cấu trúc. Bài 2 biến các điểm số đó thành đặc trưng cho một bộ phân loại, và chỉ ra lớp dương cực hiếm. Bài 3 sắp mọi hướng nghiên cứu đến khoảng 2014. Bài 4 bỏ các công thức làm tay, học thẳng từ đồ thị con. Trang của bài 4 bám đúng những gì có trên slide; slide không kèm bảng số thí nghiệm.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Các trang giải thích được viết lại bằng lời, không sao chép nguyên văn hay hình của tài liệu. Muốn trích dẫn, hãy dùng thông tin nguồn ở cuối mỗi trang.</p>
+  </footer>
+  </div>
+
+  <script src="paper.js"></script>
+</body>
+</html>

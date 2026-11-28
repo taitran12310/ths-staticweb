@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Giải thích bài tổng quan Wang, Xu, Wu và Zhou (2015): bản đồ kỹ thuật, biến thể bài toán và ứng dụng của dự đoán liên kết trong mạng xã hội." />
+  <title>Giải thích bài báo — Hiện trạng dự đoán liên kết (Wang 2015)</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ptmxh-paper-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body>
+  <a class="skip" href="#main-content">Tới nội dung</a>
+  <div class="progress" aria-hidden="true"></div>
+  <button class="fab theme-toggle" type="button" aria-label="Chuyển giao diện sáng hoặc tối"><span aria-hidden="true">☾</span></button>
+  <button class="fab to-top" type="button" aria-label="Lên đầu trang"><span aria-hidden="true">↑</span></button>
+
+  <div class="page">
+  <header>
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Quay lại</a>
+    <p class="eyebrow">Phân tích mạng xã hội · Giải thích bài báo 3/4</p>
+    <h1>Dự đoán liên kết trong mạng xã hội: hiện trạng</h1>
+    <p><em>Link Prediction in Social Networks: the State-of-the-Art</em></p>
+    <dl class="byline">
+      <div><dt>Tác giả</dt><dd>Wang Peng, Xu Baowen, Wu Yurong, Zhou Xiaoyu</dd></div>
+      <div><dt>Nơi đăng</dt><dd>Science China Information Sciences, 2015, 58: 011101</dd></div>
+      <div><dt>Độ dài</dt><dd>38 trang · bài tổng quan</dd></div>
+      <div><dt>File gốc</dt><dd>04-Link prediction state-of-the-art.pdf</dd></div>
+    </dl>
+
+    <div class="tldr">
+      <strong>Tóm tắt trong 30 giây</strong>
+      <ul>
+        <li>Bài không đề xuất một thuật toán mới. Nó xếp các công trình đến khoảng 2014 thành hai trục: <b>kỹ thuật</b> và <b>dạng bài toán</b>.</li>
+        <li>Kỹ thuật đi từ độ đo nút, láng giềng, đường đi, bước đi ngẫu nhiên và lý thuyết xã hội, lên tới phân loại, mô hình xác suất và phân tích ma trận.</li>
+        <li>Dạng bài toán gồm mạng theo thời gian, mạng dị thể, liên kết đang hoạt động, đồ thị hai phía, liên kết biến mất, và quy mô lớn.</li>
+        <li>Kết luận lặp lại: không có độ đo nào thắng mọi dữ liệu. Việc chọn đặc trưng quan trọng hơn việc chọn bộ phân loại.</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="toc">
+    <nav aria-label="Mục lục">
+      <strong>Mục lục</strong>
+      <ol>
+        <li><a href="#bai-viet">Bài này đang làm gì</a></li>
+        <li><a href="#phat-bieu">Phát biểu bài toán và cách chấm</a></li>
+        <li><a href="#ban-do">Bản đồ Hình 8</a></li>
+        <li><a href="#do-do">Các họ độ đo</a></li>
+        <li><a href="#hoc">Ba hướng học</a></li>
+        <li><a href="#bai-toan">Sáu dạng bài toán</a></li>
+        <li><a href="#ung-dung">Ứng dụng và các nhóm</a></li>
+        <li><a href="#tuong-lai">Thách thức và hạn chế</a></li>
+        <li><a href="#thuat-ngu">Bảng thuật ngữ</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <section id="bai-viet">
+      <h2>Bài này đang làm gì</h2>
+      <p>Wang và cộng sự ở Southeast University, Nanjing University và Wuhan University viết một bài tổng quan cho <em>Science China Information Sciences</em>, số tháng 1/2015, mã 011101, 38 trang. Bản PDF trong thư mục là arXiv:1411.5118v2, ngày 8/12/2014. Trang đầu in DOI <code>0.1007/s11432-014-5237-y</code>, thiếu chữ số 1; DOI đúng của bài đăng là <code>10.1007/s11432-014-5237-y</code>.</p>
+      <p>Động lực nằm ở hai tính chất của dữ liệu mạng xã hội. Dữ liệu luôn thiếu, vì chỉ thu được một phần quan hệ. Mạng lại động: nút và cạnh xuất hiện hoặc biến mất. Dự đoán liên kết trả lời cả hai: điền cạnh còn thiếu ở hiện tại, và đoán cạnh sẽ thêm hoặc sẽ mất trong tương lai.</p>
+      <p>Phần mở đầu điểm qua các khảo sát trước, trong đó có Liben-Nowell và Kleinberg, Hasan và Zaki, Lü và Zhou, Getoor và Diehl. Bài của Wang muốn rộng hơn một danh sách độ đo: vừa kỹ thuật, vừa các biến thể của bài toán, vừa ứng dụng, vừa bản đồ vài nhóm nghiên cứu đang hoạt động.</p>
+      <div class="eli5">
+        <p>Đọc bài này như một mục lục có chú thích. Công thức nào đã gặp ở Liben-Nowell thì chỉ cần thấy nó nằm ở ngăn nào. Phần đáng học mới là những biến thể mà hai bài thí nghiệm không đụng: mạng nhiều loại cạnh, đồ thị hai phía, và cạnh bị hủy.</p>
+      </div>
+    </section>
+
+    <section id="phat-bieu">
+      <h2>Phát biểu bài toán và cách chấm</h2>
+      <p>Cho G(V, E) tại thời điểm t. Hãy dự đoán cạnh mới hoặc cạnh bị xóa tại t' &gt; t, hoặc cạnh còn thiếu ngay trong mạng hiện tại. Hình 6 vẽ năm người. Tại t, Alice–Bob và Alice–Nick là bạn. Tại t', Bob–Nick xuất hiện vì Alice giới thiệu, và Nick–Amy cũng thành bạn. Bài toán là đoán các nét đứt đó.</p>
+      <p>Nếu không nói khác đi, các công trình được khảo sát giả định <strong>tập nút đứng yên</strong> giữa hai thời điểm. Tác giả ghi rõ giả định này sai với mạng thật, và đưa nó vào mục thách thức.</p>
+      <p>Hình 7 là khung chung, hai nhánh:</p>
+      <ul>
+        <li><strong>Theo độ tương tự.</strong> Mỗi cặp chưa nối nhận một điểm. Điểm cao thì xếp trên. Lấy các cặp đầu danh sách làm dự đoán.</li>
+        <li><strong>Theo học.</strong> Mỗi cặp là một mẫu. Có cạnh tiềm năng thì nhãn dương, không thì nhãn âm. Đặc trưng gồm điểm tương tự, cộng thêm thuộc tính và tri thức miền. Bộ phân loại hoặc mô hình xác suất trả về các mẫu dương.</li>
+      </ul>
+      <p>Cạnh biến mất làm tương tự, chỉ đổi câu hỏi.</p>
+
+      <h3>Thước đo</h3>
+      <p>Bài chia thước đo làm hai loại, và lập trường này trùng Lichtenwalter 2010, công trình được trích là [100] và [99].</p>
+      <ul>
+        <li><strong>Ngưỡng cố định:</strong> precision và recall trên top-N. Phụ thuộc việc chọn N có hợp lý hay không.</li>
+        <li><strong>Đường theo ngưỡng:</strong> ROC và precision–recall. AUC là diện tích dưới ROC, đọc được là xác suất một cạnh thiếu ngẫu nhiên được chấm cao hơn một cặp không tồn tại ngẫu nhiên. AUC chịu được mất cân bằng tốt hơn.</li>
+      </ul>
+      <p>Bài nói thêm rằng chấm dự đoán liên kết khó hơn chấm phân loại thường, vì không đủ khi chỉ nêu tên bộ dữ liệu. Cách cắt thời gian, cách chọn cặp âm, và việc có giữ phân bố gốc hay không đều đổi nghĩa của điểm số. Vì vậy vẫn cần thước đo và quy trình chấm mới.</p>
+    </section>
+
+    <section id="ban-do">
+      <h2>Bản đồ Hình 8</h2>
+      <p>Hình 8 ghép hai trục. Trục kỹ thuật, từ trên xuống:</p>
+      <ol>
+        <li>Thông tin dùng để đoán: nút, cấu trúc, lý thuyết xã hội.</li>
+        <li>Cấu trúc tách thành láng giềng, đường đi, bước đi ngẫu nhiên. Lý thuyết xã hội tách thành cộng đồng, bộ ba, lỗ hổng cấu trúc, sức mạnh quan hệ, và đồng dạng.</li>
+        <li>Các độ đo cụ thể nằm ở tầng này: CN, Jaccard, Adamic/Adar, Katz, SimRank, PropFlow, và các độ đo khác.</li>
+        <li>Độ đo cơ bản cùng thông tin ngoài (trọng số, thuộc tính, kho tri thức) thành đặc trưng cho các kỹ thuật học: phân loại, hạt nhân, phân tích ma trận, mô hình xác suất.</li>
+      </ol>
+      <p>Trục bài toán, từ dưới lên: đối tượng là cả mạng hay từng cạnh. Mạng tách thành dị thể, theo vị trí, theo thời gian, hai phía. Cạnh tách thành nhiều quan hệ, đang hoạt động hay đã nguội, và đang biến mất. Tầng trên cùng là các bài toán cụ thể, chỗ hai trục gặp nhau.</p>
+      <p>Ứng dụng không nằm trong hình, vì chúng dùng lại kỹ thuật và dạng bài toán. Tác giả nói hình này mở được khi lĩnh vực tiến thêm. Đúng như vậy: đến 2014, hình chưa có mạng nơ-ron đồ thị. Slide SEAL năm 2018 đứng ngoài bản đồ này.</p>
+    </section>
+
+    <section id="do-do">
+      <h2>Các họ độ đo</h2>
+      <p>Ký hiệu của bài: A là ma trận kề, Γ(x) là tập láng giềng, |Γ(x)| là bậc. Các công thức dưới đây là dạng bài viết, không phải kết quả thí nghiệm của chính Wang.</p>
+
+      <h3>Độ đo theo nút</h3>
+      <p>Ý đơn giản: hai người càng giống nhau về học vấn, tôn giáo, sở thích, nơi ở thì càng dễ nối. Thuộc tính thường là chữ, nên dùng độ tương tự văn bản. Bài không dạy lại các độ đo chuỗi; nó trỏ sang khảo sát khác và nêu vài công trình tiêu biểu.</p>
+      <ul>
+        <li>Bhattacharyya và cộng sự dựng cây phân loại từ khóa hồ sơ, rồi đo khoảng cách từ khóa. Quan sát nổi bật: ngoài bạn trực tiếp, độ giống nhau giữa những người còn lại gần như nhau, bất kể độ đo cấu trúc. Thêm bạn và thêm từ khóa làm độ giống trung bình với bạn bè giảm.</li>
+        <li>Akcora và cộng sự thấy hồ sơ thường thiếu. Họ suy một phần hồ sơ của người lạ từ bạn chung, bằng bầu đa số, rồi mới tính độ giống.</li>
+        <li>Anderson và cộng sự biểu diễn sở thích bằng hành động, như sửa bài Wikipedia hay hỏi trên Stack Overflow. Mỗi người là một vector, độ giống là cosine.</li>
+      </ul>
+      <p>Họ này có ích khi lấy được thuộc tính và hành động. Không có các thứ đó thì phải chuyển sang cấu trúc.</p>
+
+      <h3>Láng giềng</h3>
+      <p>Người ta dễ tạo quan hệ với người ở gần, và láng giềng là những người gần nhất. Bài liệt một dải công thức, rồi nói chúng đều là cách chuẩn hóa khác nhau của số bạn chung, trừ gắn kết ưu tiên.</p>
+      <div class="table-wrap">
+        <table class="grid small">
+          <caption>Các độ đo láng giềng trong mục 3.2.1. n là số láng giềng trung bình. Độ phức tạp là của một cặp, theo Bảng 2 của bài.</caption>
+          <thead>
+            <tr><th>Độ đo</th><th>Công thức, ý chính</th><th class="c">Chuẩn hóa</th><th class="c">Thời gian</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CN</td><td>|Γ(x) ∩ Γ(y)|. Đếm bạn chung.</td><td class="c">không</td><td class="c">O(n²)</td></tr>
+            <tr><td>Jaccard</td><td>Bạn chung chia cho hợp hai tập láng giềng.</td><td class="c">có</td><td class="c">O(2n²)</td></tr>
+            <tr><td>Sørensen</td><td>Bạn chung chia cho tổng hai bậc. Bậc thấp được lợi.</td><td class="c">có</td><td class="c">O(n²)</td></tr>
+            <tr><td>Salton</td><td>Bạn chung chia cho căn tích hai bậc. Dạng cosine.</td><td class="c">có</td><td class="c">O(n²)</td></tr>
+            <tr><td>Hub Promoted</td><td>Bạn chung chia cho bậc nhỏ hơn. Bậc thấp quyết định.</td><td class="c">có</td><td class="c">O(n²)</td></tr>
+            <tr><td>Hub Depressed</td><td>Bạn chung chia cho bậc lớn hơn. Bậc cao quyết định.</td><td class="c">có</td><td class="c">O(n²)</td></tr>
+            <tr><td>LHN</td><td>Bạn chung chia cho tích hai bậc, tức so với số bạn chung kỳ vọng.</td><td class="c">có</td><td class="c">O(n²)</td></tr>
+            <tr><td>PD</td><td>Bạn chung chia cho (tích hai bậc)<sup>λ</sup>. λ = 0 ra CN, λ = 0,5 ra Salton, λ = 1 ra LHN.</td><td class="c">có</td><td class="c">O(n²)</td></tr>
+            <tr><td>Adamic/Adar</td><td>Tổng 1/log|Γ(z)| trên bạn chung. Bạn chung ít bạn thì nặng hơn.</td><td class="c">không</td><td class="c">O(2n²)</td></tr>
+            <tr><td>PA</td><td>Tích hai bậc. Cạnh mới ưu tiên nút bậc cao.</td><td class="c">không</td><td class="c">O(2n)</td></tr>
+            <tr><td>RA</td><td>Tổng 1/|Γ(z)| trên bạn chung. Phạt nút bậc cao nặng hơn Adamic/Adar. Zhou và cộng sự, cảm hứng từ cấp phát tài nguyên.</td><td class="c">không</td><td class="c">O(2n²)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>CN, Adamic/Adar, PA và RA không chuẩn hóa: điểm chỉ có nghĩa khi so thứ hạng, khó cộng với một điểm đã nằm trong [0, 1]. Adamic/Adar và RA nhìn cả láng giềng của bạn chung, nên đắt hơn CN đúng một bậc tìm kiếm. PA chỉ cần hai bậc, nên rẻ nhất. Với mạng bậc trung bình thấp, Adamic/Adar và RA cho kết quả sát nhau; mạng bậc cao thì RA thường hơn vì phạt mạnh hơn.</p>
+      <p>Bài nhắc hai kết quả lý thuyết của Sarkar và cộng sự. Số bạn chung cho một cận của độ tương tự, nên nhiều độ đo thực chất đang chọn cặp có nhiều bạn chung nhất. Đếm có trọng số thường hơn đếm trần. Vì vậy CN đơn giản hay thắng các phương pháp phức tạp hơn. Và không có độ đo láng giềng nào áp đảo trên mọi dữ liệu; Liben-Nowell được trích đúng cho câu này.</p>
+      <p>Nhóm UESTC còn chỉ ra một bẫy khi chia tập. Nếu cạnh đưa vào tập thăm dò là mẫu ngẫu nhiên của mọi cạnh, các độ đo được chấm trên cạnh “phổ biến”. Nếu tập thăm dò toàn cạnh ít phổ biến, nối các nút bậc thấp, thì LHN từ một trong các độ đo tệ nhất trở thành tốt nhất. PD với tham số λ chính là cách chỉnh theo độ phổ biến trung bình của tập thăm dò.</p>
+
+      <h3>Đường đi</h3>
+      <p class="formula">LP = A² + αA³ <small>Local Path. Đường dài 2 và dài 3. α nhỏ, gần 0, vì đường dài 2 quan trọng hơn. Rẻ hơn Katz, rộng hơn CN.</small></p>
+      <p class="formula">Katz(x, y) = Σ<sub>ℓ=1…∞</sub> β<sup>ℓ</sup> · |path<sup>ℓ</sup>(x, y)| <small>Mọi độ dài. β rất nhỏ thì Katz gần như CN, vì đường dài gần như không đóng góp.</small></p>
+      <p><strong>Relation Strength Similarity</strong> dùng cho mạng có trọng số và không đối xứng. Sức quan hệ R(x, y) là trọng số đã chuẩn hóa giữa hai hàng xóm. RSS cộng, trên mọi đường đơn ngắn hơn một ngưỡng r, tích các R dọc đường đó.</p>
+      <p><strong>FriendLink</strong> cũng cộng đường đi có độ dài bị chặn, mỗi độ dài i bị chia cho i − 1 và cho một tích các số nút còn lại. Tăng trần độ dài không làm precision tăng mãi; quá một mức thì giảm.</p>
+      <p><strong>Vertex Collocation Profile</strong>, của Lichtenwalter và Chawla, không cho ra một điểm tương tự. Nó là vector đếm mọi đồ thị con n nút, r loại quan hệ, mà cả x và y cùng thuộc. Vector này thành đặc trưng cho học có giám sát. VCP<sub>4,1</sub> có 32 đồ thị con; VCP<sub>5,2</sub> có 524.288. Số lượng tăng theo hàm mũ, nên không chạy nổi trên mạng lớn. Bù lại, vector giữ hướng cạnh, nhiều loại quan hệ, và có thể rời rạc hóa trọng số thành vài mức hoạt động.</p>
+      <p>Sarkar và cộng sự biện minh rằng đường dài chỉ có ích khi đường ngắn không đủ nhiều. Mạng đã có nhiều đường ngắn thì nên cắt bớt đường dài. Feng và cộng sự nhìn từ hệ số gom cụm: mạng càng thành cụm, precision càng tăng; mạng thưa và ít cụm thì các phương pháp này kém, vì phân bố mẫu dương và mẫu âm khó tách.</p>
+
+      <h3>Bước đi ngẫu nhiên</h3>
+      <p>Người đi từ một nút sang láng giềng theo xác suất chuyển. Độ tương tự là một đại lượng của bước đi đó.</p>
+      <ul>
+        <li><strong>Hitting time</strong> HT(x, y): số bước kỳ vọng từ x tới y. Không đối xứng.</li>
+        <li><strong>Commute time</strong>: HT(x, y) + HT(y, x). Viết được qua giả nghịch đảo của Laplacian L = D − A, nhân với số cạnh m.</li>
+        <li><strong>Cosine trên thời gian:</strong> cosine của hai dòng trong giả nghịch đảo đó.</li>
+        <li><strong>SimRank:</strong> hai nút giống nhau nếu nối tới các nút giống nhau. γ điều tốc độ giảm khi đi ra xa. Trường hợp xấu O(n⁴), với n là số nút, nên khó dùng trên mạng lớn. Đọc được là hai người lướt ngẫu nhiên trên đồ thị đảo chiều sẽ gặp nhau sớm đến mức nào.</li>
+        <li><strong>Rooted PageRank:</strong> PageRank với xác suất ở lại duyệt láng giềng là ε, còn lại bắt đầu lại. Bài viết RPR = (1 − ε)(I − ε D<sup>−1</sup> A)<sup>−1</sup>. Ở Liben-Nowell, chữ α là xác suất nhảy về gốc, tức 1 − ε nếu dùng cùng quy ước.</li>
+        <li><strong>PropFlow:</strong> bài tóm tắt Lichtenwalter. Xác suất một bước đi hạn chế từ x tới y trong không quá ℓ bước, chọn cạnh theo trọng số, dừng khi gặp y hoặc gặp lại nút. Không cần hội tụ, chỉ một lần duyệt bề rộng đến độ cao ℓ, nên nhanh hơn PageRank có gốc và SimRank. Nếu x và y kề nhau, dòng bằng dòng tới x nhân trọng số cạnh chia tổng trọng số đi ra. Nếu không kề, bài nói lấy tổng PropFlow trên các đường ngắn nhất. Thuật toán gốc của Lichtenwalter cộng dòng trên mọi đường không lặp trong ℓ bước, không chỉ đường ngắn nhất; khi đọc công thức (22) nên đối chiếu lại bài KDD.</li>
+      </ul>
+      <p>Symeonidis và cộng sự đề xuất SpectralLink: lấy vài vector riêng đầu của Laplacian đã chuẩn hóa để được một ma trận gọn, ít nhiễu hơn ma trận gốc, rồi đo độ gần bằng hệ số Bray–Curtis. Nhanh hơn Katz và SimRank vì không cần cả ma trận, và linh hoạt hơn phân cụm giả định các khối lồi. Họ còn mở rộng cho mạng có cạnh dương và cạnh âm.</p>
+
+      <h3>Lý thuyết xã hội</h3>
+      <p>Các độ đo trên chỉ dùng nút và hình dạng. Nhóm này thêm một quy luật xã hội để sửa điểm, nhất là trên mạng lớn.</p>
+      <ul>
+        <li><strong>Cộng đồng.</strong> Valverde-Rebaza và Lopes trộn cấu trúc với thông tin cộng đồng, sở thích và hành vi trên Twitter. Có ích với mạng có hướng, không đối xứng, quy mô lớn.</li>
+        <li><strong>Quan hệ yếu và trung tâm.</strong> Liu và cộng sự cho mỗi bạn chung một vai khác nhau theo bậc, closeness hoặc betweenness, rồi nhân một trọng số. Tham số β &gt; 1 khuếch đại nút trung tâm lớn; β &lt; 0 thì kìm chúng; β trong (0, 1) thì kìm mọi nút như nhau. Quan hệ yếu được đưa vào để tăng độ chính xác. Nhóm UESTC cũng thấy bản có trọng số của nhiều độ đo cổ điển tệ hơn bản không trọng số, và giải thích rằng quan hệ yếu mới là phần mang thông tin.</li>
+        <li><strong>Đồng dạng.</strong> Trong mạng sở thích, người không chỉ nối với người giống mình mà còn nối với nút trung tâm. Li và cộng sự dùng bước đi ngẫu nhiên entropy cực đại để bắt tín hiệu trung tâm này.</li>
+        <li><strong>Cân bằng cấu trúc, phân bố bậc, cơ chế vi mô</strong> được Dong và cộng sự dùng để tìm các mẫu lặp lại giữa các mạng, rồi chuyển các mẫu đó thành đặc trưng dự đoán.</li>
+      </ul>
+    </section>
+
+    <section id="hoc">
+      <h2>Ba hướng học</h2>
+      <h3>Phân loại theo đặc trưng</h3>
+      <p>Mỗi cặp chưa nối là một mẫu. Nhãn +1 nếu có cạnh, −1 nếu không. Cây quyết định, SVM, naive Bayes đều dùng được. Bài nhấn mạnh: bộ phân loại không phải chỗ then chốt. Chỗ then chốt là chọn và dựng đặc trưng.</p>
+      <p>Bảng 3 chia đặc trưng mạng đồng tác giả làm bốn túi. Nút: bậc vào, bậc ra. Mạng: số nút, số cạnh, hệ số gom cụm, bậc trung bình, số thành phần liên thông mạnh. Cấu trúc: CN, Jaccard, Adamic/Adar, PA, RA, Local Path, Katz, PageRank có gốc, SimRank, PropFlow, RSS, luồng cực đại, đường ngắn nhất. Ngoài cấu trúc: đồng tác giả, từ khóa, ngày xuất bản, tiêu đề, cơ quan, hội nghị. Túi cuối cải thiện chất lượng nhưng không phải mạng nào cũng có, và gắn với từng miền. Một mô hình muốn dùng chung thì thường chỉ giữ ba túi đầu.</p>
+      <p>Vài hướng đáng nhớ trong Bảng 4, không cần nhớ hết từng dòng:</p>
+      <ul>
+        <li>Scripps căn chỉnh ma trận kề với các ma trận tương tự để tự chọn thuộc tính và đặc trưng cấu trúc nào đáng giữ.</li>
+        <li>Pujari và Kanawati coi mỗi độ đo là một cử tri, mỗi cặp nút là một ứng viên, rồi học trọng số để gộp thứ hạng. Giữ được nhiều độ đo, nhưng đắt.</li>
+        <li>Leskovec và cộng sự dự đoán dấu của cạnh, dương là bạn và âm là đối lập, bằng hồi quy logistic trên bậc và trên các bộ ba. Dấu đoán được với độ chính xác cao, khớp lý thuyết cân bằng và địa vị.</li>
+        <li>Chiang và cộng sự dùng các chu trình dài hơn, cũng trên mạng có dấu, vừa đúng dấu vừa giảm dương giả.</li>
+        <li>Scellato thêm đặc trưng địa điểm vào mạng xã hội dựa trên vị trí. Wu dùng đồ thị nhân tố xếp hạng cho gợi ý đối tác sáng chế, có vòng phản hồi của người dùng.</li>
+        <li>Cao dùng học chuyển và mô hình Bayes phi tham số khi nhiều bài toán liên kết cùng lúc đều thưa, ví dụ người dùng với nhiều loại mục.</li>
+        <li>Kashima đưa lan truyền nhãn từ nút sang cặp nút, gọi là link propagation, xử lý được nhiều loại cạnh và sức mạnh cạnh. Bản đầu đắt về thời gian và bộ nhớ; bản sau dùng phân tích ma trận để xấp xỉ, chạy được trên mạng động lớn.</li>
+      </ul>
+      <p>Ba nhận xét tác giả rút từ Bảng 4: mô hình học thường là mô hình có sẵn, không phải đóng góp chính; khác biệt nằm ở đặc trưng; học có giám sát tăng precision nhưng trả bằng chi phí chọn đặc trưng và huấn luyện.</p>
+      <p>Về trọng số cạnh, bài cố tình để ngỏ. Với độ đo không giám sát, thêm trọng số đôi khi làm hại. Với học có giám sát, một số công trình thấy trọng số có ích, nhưng chưa đủ để kết luận chung.</p>
+
+      <h3>Mô hình đồ thị xác suất</h3>
+      <p><strong>Đồ thị ngẫu nhiên phân cấp</strong> của Clauset, Moore và Newman. Mạng phân cấp được vẽ bằng một cây: n lá là n nút, mỗi nút trong mang một xác suất p<sub>r</sub>. Xác suất hai lá nối nhau bằng p<sub>r</sub> của tổ tiên chung thấp nhất. Hình 10 cho ví dụ: a và c gặp nhau ở nút 0,6 nên xác suất nối là 0,6; b và d gặp nhau ở nút 0,3. Hàm hợp lý của một cây đếm số cạnh thật sự đi qua mỗi nút trong, so với số cặp lá có thể đi qua nó. Để đoán một cặp chưa nối, lấy mẫu nhiều cây theo hợp lý rồi lấy trung bình xác suất. Mô hình diễn tả được cả mạng thích nối trong nhóm lẫn mạng thích nối ra ngoài. Đắt, thường chỉ dùng cho mạng cỡ vài nghìn nút.</p>
+      <p><strong>Mô hình khối ngẫu nhiên</strong> chia nút thành nhóm; xác suất nối chỉ phụ thuộc hai nhóm, không phụ thuộc từng nút. Cạnh thiếu và cạnh giả đều có thể phát hiện bằng cách so xác suất mô hình với mạng quan sát.</p>
+      <p>Bài còn điểm các mô hình cục bộ khác, trong đó xác suất một cạnh phụ thuộc một vùng nhỏ quanh nó chứ không phụ thuộc một cây toàn cục. Ý chung của cả mục: thay vì một điểm tương tự, hãy viết một mô hình sinh của cả mạng, rồi hỏi mô hình đó gán bao nhiêu xác suất cho cạnh đang thiếu.</p>
+
+      <h3>Phân tích ma trận</h3>
+      <p>Menon và Elkan coi dự đoán liên kết là điền ma trận. Họ phân tích G ≈ L(U ∧ U<sup>T</sup>), với U có k cột là các đặc trưng ẩn của nút, ∧ là ma trận k × k, L là hàm liên kết. Điểm của cặp (x, y) là L(u<sub>x</sub><sup>T</sup> ∧ u<sub>y</sub>). Đặc trưng ẩn cộng được với đặc trưng tường minh của nút và của cạnh, và cộng được với điểm của bất kỳ độ đo nào khác. Hàm mục tiêu tối ưu thẳng AUC, đúng vì lớp dương chỉ chiếm một phần rất nhỏ.</p>
+
+      <h3>Dữ liệu và công cụ</h3>
+      <p>Bảng 6 liệt các bộ mở thường gặp đến thời điểm bài: DBLP đồng tác giả (317.080 nút, 1.049.866 cạnh) và mạng trích dẫn; arXiv HepPh, HepTh; NIPS; Enron; bằng sáng chế Mỹ; Facebook; Twitter; Foursquare; MovieLens; Book-Crossing; Wikipedia votes; Epinions; Slashdot; Plurk. Nhiều bộ nằm ở SNAP của Stanford, một lý do các bộ này bị dùng lại nhiều.</p>
+      <p>Ba hạn chế tác giả nêu. Dữ liệu bẩn, đặc biệt nhập nhằng tên tác giả trong mạng thư mục. Các bộ chưa đủ đa dạng về kích thước và loại mạng cho những bài toán mới. Cùng một độ đo đổi thứ hạng rất mạnh khi đổi dữ liệu, mà các bộ hiện có không đủ để nói rõ độ đo mạnh ở đâu và yếu ở đâu. Hệ quả là người ta dễ chọn bộ dữ liệu nâng đỡ phương pháp của mình.</p>
+      <p>Mã nguồn cũng ít được mở. Công cụ được nhắc tên là LPmade của nhóm Notre Dame: thư viện đa nền tảng, đa lõi, cài hầu hết độ đo không giám sát phổ biến, kèm dự đoán, chấm và phân tích mạng. Bài hình dung một API mở với bộ dữ liệu chuẩn và cách chấm tự động, nhưng nói đó là việc còn thiếu.</p>
+    </section>
+
+    <section id="bai-toan">
+      <h2>Sáu dạng bài toán</h2>
+      <h3>Theo thời gian</h3>
+      <p>Một mạng theo thời gian xếp được thành tensor Z kích thước M × N × T, ô (i, j, t) bằng 1 nếu i nối j tại t. Câu hỏi kiểu “ai có khả năng có bài ở ICDM năm sau” là đoán lát T + 1 khi đã có các lát 1 đến T.</p>
+      <p>Dunlavy, Kolda và Acar có hai nhánh, vẽ ở Hình 13. Nhánh ma trận cộng các lát thời gian thành một ma trận. Bản có trọng số cộng, gọi là CWT, cho lát gần nặng hơn lát xa, rồi lấy SVD cắt cụt hoặc Katz mở rộng. Nhanh, nhưng làm phẳng mất thời gian. Nhánh tensor dùng phân tích CP: hoặc chấm bằng một hàm heuristic trên các thành phần, hoặc lấy các hồ sơ thời gian mà CP tách ra rồi dự báo tiếp. Giữ được nhịp thời gian, đắt hơn.</p>
+      <p>Các biến thể khác trong mục này:</p>
+      <ul>
+        <li>Gao thêm nội dung vào phân tích nhân tử, có hiệu chỉnh bằng đồ thị, học bằng vòng lặp xen kẽ.</li>
+        <li>Tylenda đưa trọng số sinh từ đặc trưng thời gian vào các độ đo có sẵn.</li>
+        <li>Huang tách hai việc: chuỗi thời gian dự đoán cạnh lặp lại, còn độ đo tĩnh tìm cạnh mới.</li>
+        <li>Soares và Prudêncio dựng một chuỗi điểm tương tự cho mỗi cặp chưa nối, rồi dự báo chuỗi đó.</li>
+        <li>Điểm thời gian TS của Munasinghe và Ichise: bạn chung càng tương tác gần đây, và hai lần tương tác đó càng sát nhau, thì điểm càng cao. Có hệ số tắt β, trung bình điều hòa của tần suất, và khoảng cách tới hiện tại. TS nhạy với cách đo thời gian của từng mạng, và được đưa vào học có giám sát như một đặc trưng.</li>
+        <li>Ma trận chuyển 64 bộ ba, TTM, cho mạng thưa và cửa sổ ngắn.</li>
+        <li>Oyama hỏi một câu khác: cạnh giữa hai khung thời gian khác nhau, không chỉ trong cùng một lát. Họ chiếu các khung về một không gian ẩn thấp chiều.</li>
+      </ul>
+
+      <h3>Mạng dị thể</h3>
+      <p>Mạng thật có nhiều loại nút và nhiều loại cạnh. Một mạng thư mục có tác giả, bài, hội nghị, chủ đề, với các quan hệ viết, được viết, trích dẫn. Cơ chế sinh của từng loại cạnh khác nhau và ảnh hưởng lẫn nhau.</p>
+      <p>Ý chính của dự đoán đa quan hệ là một lược đồ trọng số cho từng kiểu tổ hợp cạnh. Davis, Lichtenwalter và Chawla đếm các bộ ba cùng kiểu. Với ba nút và một loại cạnh x, xác suất x xuất hiện để khép bộ ba bằng tỉ lệ các bộ ba đã có x trên các bộ ba cùng mẫu. Không có độ đo không giám sát nào thắng ổn định; lược đồ này hơn Adamic/Adar trong hầu hết trường hợp họ thử, và khung có giám sát còn ổn định hơn.</p>
+      <p>Sun và cộng sự mã hóa quan hệ đích bằng meta-path, rồi dùng mô hình tuyến tính tổng quát có giám sát để đoán không chỉ có quan hệ hay không, mà còn khi nào quan hệ hình thành. Câu hỏi mẫu: xác suất hai tác giả viết chung trong 5 năm tới. Yang và cộng sự thêm đặc trưng lan truyền ảnh hưởng đa quan hệ.</p>
+      <p>Dong tìm các mẫu bộ ba lặp lại giữa các mạng theo phân bố bậc, cân bằng xã hội và cơ chế vi mô, rồi chuyển các mẫu đó sang mạng khác bằng đồ thị nhân tố xếp hạng. Wang thấy tính di chuyển của người dự đoán cạnh mới tốt ngang các độ đo cấu trúc; gộp cả hai trong học có giám sát thì tốt hơn từng thứ một.</p>
+      <p>Bài kết thúc mục bằng một câu để ngỏ: dự đoán liên kết trên mạng dị thể vẫn là bài toán mở.</p>
+
+      <h3>Cạnh còn hoạt động và cạnh đã nguội</h3>
+      <p>Giả định của Munasinghe và Ichise: cặp nào vừa tương tác thì cạnh còn sống. Mốc của lần tương tác cuối quyết định độ sống. T Flow sửa PropFlow bằng một hàm tắt d(x, y) = (1 − α)<sup>|t<sub>x</sub> − t<sub>y</sub>|</sup>, với 0 &lt; α &lt; 1. Dòng qua một cạnh bằng dòng PropFlow nhân thêm d. Trên mạng có cạnh nóng và cạnh nguội, T Flow hơn PropFlow.</p>
+      <p>Chen quan sát trên mạng FOAF: cạnh trẻ có ảnh hưởng hơn cạnh già khi đoán cạnh tương lai. Họ gán trọng số đồng tác giả theo lịch sử rồi tính RSS, và dùng hồi quy logistic để đo tầm quan trọng tương đối của cạnh già và cạnh trẻ, thay vì một hàm già hóa chọn tay. Cạnh già ít thông tin hơn, nên khi nghiên cứu sự tiến hóa có thể bỏ bớt chúng.</p>
+
+      <h3>Đồ thị hai phía</h3>
+      <p>Mạng người dùng–sản phẩm là đồ thị hai phía. Hầu hết độ đo cổ điển giả định hai điều không còn đúng: cạnh mới khép tam giác, và nút tụ thành cụm dày. Đồ thị hai phía không có tam giác.</p>
+      <p>Kunegis thấy trong các độ đo cục bộ đơn giản, chỉ gắn kết ưu tiên dùng được trực tiếp. Các phép biến đổi phổ phải là hàm lẻ thì mới tôn trọng cấu trúc hai phía; họ đi tới sine hyperbol của ma trận và một biến thể lẻ của hạt nhân von Neumann. Hướng khác thay láng giềng trực tiếp bằng láng giềng của láng giềng, để CN, Jaccard và Adamic/Adar có bản hai phía. Allali chiếu đồ thị hai phía xuống đồ thị thường rồi thêm liên kết nội. Liu và Deng, trên mạng người–đối tượng, dùng cấp phát tài nguyên có trọng số thời gian: cả tắt dần theo thời gian lẫn độ trễ chuyển hướng đều quan trọng.</p>
+
+      <h3>Bỏ theo dõi và cạnh biến mất</h3>
+      <p>Hình thành và tan rã là hai quá trình khác nhau. Hầu hết công trình chỉ đoán cạnh sẽ xuất hiện. Trên Twitter, bỏ theo dõi xảy ra thường xuyên. Kwak và cộng sự thấy các yếu tố: có theo dõi lại hay không, quan hệ đã kéo dài bao lâu, người được theo dõi có mang thông tin không, và độ chồng bạn bè. Mô hình hồi quy logistic sau đó thêm tính chất cá nhân, tính chất cặp và tính chất bộ ba. Mô hình SIENA cho thấy theo dõi lẫn nhau và có chung người được theo dõi làm giảm khả năng bỏ theo dõi.</p>
+      <p>Kivran-Swaine chỉ dùng cấu trúc, với sức mạnh quan hệ, độ gắn, quyền lực và địa vị. Quercia thêm tuổi, giới và tính cách trên Facebook: cạnh dễ gãy nếu không nằm trong một nhóm chung, nếu tuổi lệch nhau, và nếu một trong hai người hướng nội hoặc có điểm neurotic cao.</p>
+      <p>Điểm phương pháp: tìm các cặp có độ tương tự thấp không giải được bài toán này. Cơ chế tan rã không phải nghịch đảo của cơ chế hình thành.</p>
+
+      <h3>Quy mô</h3>
+      <p>Sarkar dùng một mô hình phi tham số cho mạng động, cho phép từng vùng có nhịp tiến hóa khác nhau, và dùng băm nhạy địa phương để chịu được mạng lớn cùng chuỗi thời gian dài. Song xấp xỉ cả một họ độ gần, gộp nhiều độ gần để đoán cạnh, và cập nhật tăng dần để gần với thời gian thực. Li dùng một máy Boltzmann hạn chế có điều kiện theo thời gian: mỗi nút có kiểu chuyển riêng, và bị láng giềng ảnh hưởng. Mô hình chịu nhiễu và bắt được chuyển tiếp phi tuyến.</p>
+    </section>
+
+    <section id="ung-dung">
+      <h2>Ứng dụng và các nhóm</h2>
+      <h3>Năm ứng dụng</h3>
+      <ul>
+        <li><strong>Gợi ý.</strong> Đối tác bằng sáng chế, bạn, người để theo dõi. Armentano dùng cả nội dung vi blog lẫn cấu trúc. Sadilek dùng độ giống văn bản tweet, cùng vị trí và cấu trúc láng giềng trong một trường ngẫu nhiên Markov. Huang coi tương tác người–mục là đồ thị và thấy các độ đo tương tự hơn lọc cộng tác thông thường. Nội dung do người dùng viết là nguồn giàu để tìm người cùng chí hướng.</li>
+        <li><strong>Quan hệ hai chiều.</strong> Hopcroft và Tang hỏi ai sẽ theo dõi lại. Mô hình đồ thị nhân tố trên bộ ba, bán giám sát, đưa vào cân bằng cấu trúc và đồng dạng. Trên một mạng Twitter lớn, phương pháp suy ra khoảng 90% quan hệ hai chiều, và cho bằng chứng về cân bằng cấu trúc giữa các quan hệ đó.</li>
+        <li><strong>Hoàn thiện mạng.</strong> Khác với điền cạnh: cả nút lẫn cạnh đều có thể thiếu. Kim và Leskovec đặt trong khung EM, mô hình đồ thị Kronecker, lấy mẫu Gibbs. Quan sát được một phần, khớp mô hình, ước phần thiếu, rồi khớp lại. Bài nói phương pháp vẫn khôi phục mạng khi một nửa số nút bị thiếu, và chạy được ở quy mô lớn.</li>
+        <li><strong>Chuyên gia và cộng tác.</strong> Pavlov và Ichise học từ thuộc tính cấu trúc để gợi ý cộng tác chưa xảy ra. Bản sau thêm đặc trưng ngữ nghĩa và sự kiện, trong đó có số từ khóa trùng giữa các tiêu đề. Tang dùng Cross-domain Topic Learning cho cộng tác liên ngành: cộng tác loại này hiếm, chuyên môn bổ sung cho nhau, và thường chỉ khớp ở một chủ đề con. Sun dùng PathPredict trên meta-path để đoán quan hệ đồng tác giả, rồi mở sang câu hỏi khi nào quan hệ hình thành.</li>
+        <li><strong>Sức mạnh quan hệ.</strong> Zhang và Dantu đo sức mạnh quan hệ từ nhật ký cuộc gọi, có chỉ số có đi có lại. Các công trình về sức mạnh quan hệ trên mạng trực tuyến không phải dự đoán liên kết theo nghĩa hẹp, nhưng kết quả của chúng dùng lại được như đặc trưng.</li>
+      </ul>
+
+      <h3>Bảy nhóm được điểm tên</h3>
+      <p>Mục 6 là bản đồ người, không phải bản đồ thuật toán. Gắn với hai bài kia trong thư mục thì hai nhóm sau quan trọng nhất.</p>
+      <ul>
+        <li><strong>Stanford, nhóm Leskovec.</strong> Bước đi ngẫu nhiên có giám sát, dự đoán dấu cạnh bằng cân bằng và địa vị, hoàn thiện mạng bằng KronEM, và các bộ dữ liệu công khai mà nhiều bài khác dùng lại.</li>
+        <li><strong>Tsinghua, nhóm Tang và Hopcroft.</strong> Quan hệ hai chiều, đồ thị nhân tố từng cặp có nhãn một phần, học chủ động, chuyển tri thức liên mạng, gợi ý đối tác sáng chế.</li>
+        <li><strong>IBM, nhóm Kashima.</strong> Mô hình tiến hóa “sao chép và dán”, lan truyền liên kết, bản xấp xỉ nhanh, và dự đoán liên kết xuyên khung thời gian.</li>
+        <li><strong>Notre Dame, nhóm Chawla và Lichtenwalter.</strong> PropFlow, Adamic/Adar có trọng số xác suất cho mạng dị thể, cách chấm công bằng, VCP, và phần mềm LPmade. Đây là nhóm của bài KDD 2010 trong cùng thư mục.</li>
+        <li><strong>UESTC.</strong> RA, Local Path, bước đi ngẫu nhiên cục bộ LRW và SRW, naive Bayes cục bộ trong đó mỗi bạn chung một vai trò khác nhau, và cảnh báo về cách chia tập thăm dò làm lệch thứ hạng độ đo.</li>
+        <li><strong>UIUC.</strong> LINKREC trên đồ thị đã thêm nút thuộc tính, rồi PathPredict và mô hình thời điểm hình thành quan hệ trên mạng thư mục dị thể.</li>
+        <li><strong>NII, Nhật Bản.</strong> Tìm chuyên gia trong mạng đồng tác giả, thêm từ khóa và cộng đồng, rồi đặc trưng điểm thời gian và T Flow cho cạnh còn hoạt động.</li>
+      </ul>
+    </section>
+
+    <section id="tuong-lai">
+      <h2>Thách thức và hạn chế</h2>
+      <h3>Sáu hướng tác giả để ngỏ</h3>
+      <ol>
+        <li><strong>Cạnh biến mất.</strong> Không phải bài toán ngược của cạnh xuất hiện. Phải hiểu cơ chế tan rã trước khi thiết kế phương pháp. Chọn cặp có độ tương tự thấp là không đủ.</li>
+        <li><strong>Nút động.</strong> Hầu hết phương pháp giả định biết trước danh sách nút. Người dùng Twitter ngừng hoạt động thì không nên còn trong bài toán. Tài khoản giả do chương trình điều khiển còn khó hơn, vì hành vi giống người thật.</li>
+        <li><strong>Mất cân bằng.</strong> Số cạnh biết là có luôn nhỏ hơn nhiều số cặp biết là không. Xác suất tiên nghiệm của một cạnh rất nhỏ, nên vừa khó học vừa khó nói độ tin cậy. Điểm thực nghiệm thường thấp, còn nhiều chỗ để tăng.</li>
+        <li><strong>Đưa lý thuyết xã hội vào.</strong> Nhiều phương pháp vẫn là khai phá dữ liệu thông thường, không dùng một quy luật xã hội nào. Vài kết quả đầu cho thấy độ chính xác tăng, nhưng các quy luật mới bên xã hội học dễ bị bên máy tính bỏ qua.</li>
+        <li><strong>Mạng dị thể.</strong> Các lời giải hiện có hoặc quá phức tạp, hoặc chỉ đúng một ứng dụng. Cần phương pháp gọn và tổng quát hơn, kể cả đoán cạnh xuyên mạng.</li>
+        <li><strong>Chấm công bằng và dữ liệu chuẩn.</strong> Chưa có bộ chuẩn dùng chung. Mỗi bài tự thu dữ liệu, khác kích thước và khác tính chất, nên so phương pháp mới với phương pháp cũ rất dễ lệch. Tác giả cảnh báo việc chọn dữ liệu để che hạn chế của phương pháp.</li>
+      </ol>
+
+      <h3>Hạn chế của chính bài tổng quan</h3>
+      <div class="warn">
+        <ul>
+          <li>Mốc tri thức là cuối 2014. Học sâu trên đồ thị, trong đó có SEAL năm 2018, nằm ngoài bản đồ. Đọc slide Zhang sau bài này chính là để thấy khoảng trống đó.</li>
+          <li>Bài mô tả rất nhiều công trình nhưng hầu như không tái chạy thí nghiệm. “Tốt hơn” trong từng mục là lời của bài được trích, không phải một bảng so chung do Wang đo lại.</li>
+          <li>DOI in trên trang đầu của PDF thiếu một chữ số. Khi trích dẫn nên dùng bản tạp chí hoặc arXiv, đối chiếu lại số trang.</li>
+          <li>Một số công thức tóm tắt, nhất là PropFlow, ngắn hơn thuật toán gốc. Với độ đo đã có bài riêng trong thư mục, bài riêng là nguồn công thức, bài này là nguồn vị trí của độ đo trong bản đồ.</li>
+          <li>Mục các nhóm nghiên cứu chọn lọc và mang tính thời điểm. Vắng một nhóm không có nghĩa hướng đó không tồn tại năm 2014.</li>
+        </ul>
+      </div>
+      <p>Cách dùng bài khi ôn: thuộc bản đồ Hình 8, thuộc vì sao AUC được ưu tiên hơn top-N, và thuộc sáu hướng để ngỏ. Các công thức láng giềng chỉ cần nhớ chúng là các cách đếm hoặc chuẩn hóa bạn chung, cộng với PA là tích bậc và RA là bản phạt mạnh của Adamic/Adar.</p>
+    </section>
+
+    <section id="thuat-ngu">
+      <h2>Bảng thuật ngữ</h2>
+      <dl class="terms">
+        <dt>Missing link</dt><dd>Cạnh đang có trong hệ thật nhưng vắng trong dữ liệu đã thu.</dd>
+        <dt>Homophily</dt><dd>Đồng dạng: người giống nhau dễ nối với nhau.</dd>
+        <dt>Triad</dt><dd>Bộ ba nút. Nhiều mô hình xã hội, và nhiều phương pháp dị thể, đếm các kiểu bộ ba.</dd>
+        <dt>Structural hole</dt><dd>Lỗ hổng cấu trúc: chỗ hai nhóm ít cầu nối. Được dùng như tín hiệu cho liên kết hai phía.</dd>
+        <dt>Meta-path</dt><dd>Mẫu đường đi theo loại nút và loại cạnh, dùng để mô tả một quan hệ trong mạng dị thể.</dd>
+        <dt>Tensor</dt><dd>Mảng nhiều chiều. Ở đây là nút × nút × thời gian.</dd>
+        <dt>Bipartite</dt><dd>Đồ thị hai phía: cạnh chỉ nối giữa hai tập nút khác loại, nên không có tam giác.</dd>
+        <dt>Unfollow</dt><dd>Bỏ theo dõi. Ví dụ của cạnh biến mất, không phải nghịch đảo của việc thêm bạn.</dd>
+        <dt>Network completion</dt><dd>Điền cả nút lẫn cạnh còn thiếu, rộng hơn dự đoán liên kết thông thường.</dd>
+        <dt>LPmade</dt><dd>Phần mềm đa lõi của nhóm Notre Dame, gom các độ đo không giám sát và quy trình chấm.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nguồn: Wang Peng, Xu Baowen, Wu Yurong, Zhou Xiaoyu, “Link Prediction in Social Networks: the State-of-the-Art”, <em>Science China Information Sciences</em>, 2015, 58: 011101(38), arXiv:1411.5118v2. Trang giải thích viết lại bằng lời theo cấu trúc bài; các bảng độ đo được rút gọn từ mục 3, không chép lại Bảng 4.</p>
+    <div class="next-prev"><a href="lichtenwalter2010.html">← Bài trước: Lichtenwalter 2010</a><a href="zhang2018.html">Bài tiếp: Zhang &amp; Chen 2018 →</a></div>
+  </footer>
+  </div>
+
+  <script src="paper.js"></script>
+</body>
+</html>

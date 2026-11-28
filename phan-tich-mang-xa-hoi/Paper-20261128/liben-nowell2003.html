@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Giải thích bài Liben-Nowell và Kleinberg (CIKM 2003): định nghĩa dự đoán liên kết và so các độ đo độ gần trên mạng đồng tác giả arXiv." />
+  <title>Giải thích bài báo — Dự đoán liên kết (Liben-Nowell &amp; Kleinberg 2003)</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ptmxh-paper-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body>
+  <a class="skip" href="#main-content">Tới nội dung</a>
+  <div class="progress" aria-hidden="true"></div>
+  <button class="fab theme-toggle" type="button" aria-label="Chuyển giao diện sáng hoặc tối"><span aria-hidden="true">☾</span></button>
+  <button class="fab to-top" type="button" aria-label="Lên đầu trang"><span aria-hidden="true">↑</span></button>
+
+  <div class="page">
+  <header>
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Quay lại</a>
+    <p class="eyebrow">Phân tích mạng xã hội · Giải thích bài báo 1/4</p>
+    <h1>Bài toán dự đoán liên kết cho mạng xã hội</h1>
+    <p><em>The Link Prediction Problem for Social Networks</em></p>
+    <dl class="byline">
+      <div><dt>Tác giả</dt><dd>David Liben-Nowell, Jon Kleinberg</dd></div>
+      <div><dt>Nơi đăng</dt><dd>CIKM 2003, New Orleans, tr. 556–559</dd></div>
+      <div><dt>Độ dài</dt><dd>4 trang · bài hội nghị ngắn</dd></div>
+      <div><dt>File gốc</dt><dd>Paper_Link prediction for social network.pdf</dd></div>
+    </dl>
+
+    <div class="tldr">
+      <strong>Tóm tắt trong 30 giây</strong>
+      <ul>
+        <li>Cho một ảnh chụp mạng tại thời điểm <b>t</b>, hãy đoán những cạnh mới sẽ xuất hiện trước thời điểm <b>t'</b>.</li>
+        <li>Thí nghiệm trên năm mạng đồng tác giả vật lý của arXiv: học 1994–1996, kiểm tra 1997–1999, chỉ xét tác giả “lõi” có ít nhất 3 bài ở mỗi giai đoạn.</li>
+        <li>Mỗi độ đo cho một điểm <b>score(x, y)</b>. Lấy đúng bằng số cộng tác mới thật sự xảy ra, rồi so với đoán ngẫu nhiên.</li>
+        <li>Cấu trúc mạng một mình đã hơn ngẫu nhiên từ vài lần đến khoảng <b>50 lần</b>. Katz và Adamic/Adar thường đứng đầu; khoảng cách ngắn nhất thì yếu.</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="toc">
+    <nav aria-label="Mục lục">
+      <strong>Mục lục</strong>
+      <ol>
+        <li><a href="#bai-toan">Bài toán đang hỏi gì</a></li>
+        <li><a href="#du-lieu">Dữ liệu và cách chấm</a></li>
+        <li><a href="#do-do">Các độ đo độ gần</a></li>
+        <li><a href="#meta">Ba cách bọc thêm</a></li>
+        <li><a href="#ket-qua">Kết quả trên năm mạng</a></li>
+        <li><a href="#danh-gia">Kết luận và hạn chế</a></li>
+        <li><a href="#thuat-ngu">Bảng thuật ngữ</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <section id="bai-toan">
+      <h2>Bài toán đang hỏi gì</h2>
+      <p>Mạng xã hội trong bài là một đồ thị: nút là người, cạnh là một tương tác có mốc thời gian. Ví dụ của tác giả gồm mạng đồng tác giả, mạng nhân viên cùng dự án, và mạng lãnh đạo từng ngồi chung hội đồng quản trị. Mạng này không đứng yên. Cạnh mới xuất hiện khi có tương tác mới.</p>
+      <p>Bài toán dự đoán liên kết được phát biểu như sau. Cho đồ thị các cạnh đã xảy ra đến thời điểm t. Hãy lập danh sách các cặp chưa nối, xếp theo mức tin rằng họ sẽ tương tác trong khoảng (t, t'].</p>
+      <div class="eli5">
+        <p>Hai nhà khoa học chưa viết bài chung vẫn có thể cộng tác vì một người chuyển trường, tức vì lý do nằm ngoài đồ thị. Những cặp đó khó đoán. Nhưng nhiều cộng tác mới lại “thấy trước” trên đồ thị: hai người có nhiều đồng nghiệp chung, đi trong cùng một vòng, thì dễ gặp nhau. Bài này đo xem cảm giác đó đúng đến mức nào, và độ đo nào bắt được nó.</p>
+      </div>
+      <p>Câu hỏi sâu hơn là: sự tiến hóa của mạng có thể mô hình bằng những gì nằm sẵn trong chính mạng hay không. Tác giả xem dự đoán liên kết là một cách chấm mô hình tiến hóa mạng công bằng hơn việc chỉ hỏi “mô hình có tái tạo được bậc lũy thừa và thế giới nhỏ hay không”. Một mô hình hữu ích khi từ dữ liệu đã thấy, nó suy ra được tương tác chưa thấy.</p>
+      <p>Hai ứng dụng được nêu ngắn: gợi ý tương tác còn bỏ trống trong một tổ chức, và suy đoán quan hệ chưa quan sát trực tiếp trong phân tích an ninh. Bài không xây hệ thống cho hai ứng dụng này; chúng chỉ là động lực.</p>
+    </section>
+
+    <section id="du-lieu">
+      <h2>Dữ liệu và cách chấm</h2>
+      <p>Đồ thị G = (V, E). Mỗi cạnh mang một mốc thời gian, và hai người viết chung nhiều bài thì có nhiều cạnh song song. G[t, t'] là đồ thị con các cạnh nằm trong khoảng đó.</p>
+      <p>Khoảng học là [1994, 1996], gọi là G<sub>collab</sub> = (A, E<sub>old</sub>). Khoảng kiểm tra là [1997, 1999]. E<sub>new</sub> là các cặp đồng tác giả trong khoảng kiểm tra nhưng chưa đồng tác giả trong khoảng học. Đó chính là những cạnh cần đoán.</p>
+      <p>Tác giả không chấm trên mọi người từng xuất hiện. Tập <strong>Core</strong> gồm những nút có ít nhất κ<sub>train</sub> = 3 cạnh trong giai đoạn học và ít nhất κ<sub>test</sub> = 3 cạnh trong giai đoạn kiểm tra. E<sub>new</sub>* là các cạnh mới mà cả hai đầu đều thuộc Core, và n = |E<sub>new</sub>*|. Mỗi bộ dự đoán xuất một danh sách xếp hạng các cặp chưa có trong E<sub>old</sub>. Điểm của bộ dự đoán là: lấy n cặp đầu tiên mà cả hai đầu thuộc Core, đếm bao nhiêu cặp thật sự nằm trong E<sub>new</sub>*.</p>
+      <div class="eli5">
+        <p>Họ chỉ xin đoán đúng bằng số cộng tác mới đã xảy ra trong nhóm tác giả năng động, rồi xem đoán trúng bao nhiêu. “Hơn ngẫu nhiên 40 lần” nghĩa là tỉ lệ trúng bằng 40 lần tỉ lệ của một danh sách rút thăm, không phải đoán đúng 40%.</p>
+      </div>
+
+      <h3>Năm mạng, Hình 1</h3>
+      <p>Dữ liệu lấy từ năm chuyên mục vật lý trên arXiv. Tác giả được nhận diện bằng chữ cái đầu và họ; bài nói cách này chỉ gây ít nhầm. Các số dưới đây lấy từ Hình 1.</p>
+      <div class="table-wrap">
+        <table class="grid small">
+          <caption>Quy mô năm mạng đồng tác giả. Cột giữa là toàn bộ giai đoạn học; cột phải là phần lõi dùng để chấm.</caption>
+          <thead>
+            <tr><th>Mạng</th><th class="c">Tác giả</th><th class="c">Bài báo</th><th class="c">Cạnh</th><th class="c">Tác giả lõi</th><th class="c">|E<sub>old</sub>|</th><th class="c">|E<sub>new</sub>|</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>astro-ph</td><td class="c">5.343</td><td class="c">5.816</td><td class="c">41.852</td><td class="c">1.561</td><td class="c">6.178</td><td class="c">5.751</td></tr>
+            <tr><td>cond-mat</td><td class="c">5.469</td><td class="c">6.700</td><td class="c">19.881</td><td class="c">1.253</td><td class="c">1.899</td><td class="c">1.150</td></tr>
+            <tr><td>gr-qc</td><td class="c">2.122</td><td class="c">3.287</td><td class="c">5.724</td><td class="c">486</td><td class="c">519</td><td class="c">400</td></tr>
+            <tr><td>hep-ph</td><td class="c">5.414</td><td class="c">10.254</td><td class="c">17.806</td><td class="c">1.790</td><td class="c">6.654</td><td class="c">3.294</td></tr>
+            <tr><td>hep-th</td><td class="c">5.241</td><td class="c">9.498</td><td class="c">15.842</td><td class="c">1.438</td><td class="c">2.311</td><td class="c">1.576</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Xác suất một cặp lõi ngẫu nhiên là cạnh mới rất nhỏ: astro-ph 0,475%, cond-mat 0,147%, gr-qc 0,341%, hep-ph 0,207%, hep-th 0,153%. Mọi con số “số lần hơn ngẫu nhiên” ở dưới đều nhân với các xác suất này.</p>
+    </section>
+
+    <section id="do-do">
+      <h2>Các độ đo độ gần</h2>
+      <p>Mỗi phương pháp gán một điểm score(x, y). Điểm cao hơn nghĩa là xếp hạng cao hơn. Γ(x) là tập láng giềng của x trên G<sub>collab</sub>.</p>
+
+      <h3>Khoảng cách đồ thị</h3>
+      <p>Xếp cặp theo độ dài đường đi ngắn nhất. Cặp khoảng cách 1 đã là cạnh cũ nên không đoán. Với các cặp cùng khoảng cách 2, bài lấy một tập con ngẫu nhiên vì có quá nhiều cặp đồng điểm. Ý tưởng là mạng đồng tác giả là thế giới nhỏ, nên người gần nhau trên đồ thị dễ cộng tác. Kết quả cho thấy ý này quá thô.</p>
+
+      <h3>Dựa trên láng giềng</h3>
+      <p>Hai nút càng chia sẻ nhiều láng giềng thì càng dễ có cạnh. Newman từng kiểm chứng điều này trên mạng đồng tác giả: số đồng nghiệp chung tại thời điểm t tương quan với xác suất viết chung về sau.</p>
+      <p class="formula">CN(x, y) = |Γ(x) ∩ Γ(y)| <small>Số láng giềng chung.</small></p>
+      <p class="formula">Jaccard(x, y) = |Γ(x) ∩ Γ(y)| / |Γ(x) ∪ Γ(y)| <small>Cùng một số đếm, chia cho tổng số láng giềng của hai người, để người có quá nhiều cộng tác viên không được lợi thế vô hạn.</small></p>
+      <p class="formula">AA(x, y) = Σ 1 / log|Γ(z)|, với z thuộc giao hai láng giềng <small>Adamic/Adar. Láng giềng chung càng ít bạn thì càng có trọng số lớn. Người “quen tất cả” là bằng chứng yếu.</small></p>
+      <p class="formula">PA(x, y) = |Γ(x)| · |Γ(y)| <small>Gắn kết ưu tiên. Xác suất một cạnh mới đụng vào x tỉ lệ với bậc của x, nên xác suất x nối y tỉ lệ với tích hai bậc. Không cần hai người có bạn chung.</small></p>
+
+      <div class="eli5">
+        <p>Ví dụ nhỏ, không có trong bài. Bốn tác giả A, B, C, D. Cạnh đã có: A–B, A–C, B–C, C–D. Xét cặp B và D. Họ chỉ có một bạn chung là C, nên CN = 1. Bậc của B là 2, bậc của D là 1, nên PA = 2. C có bậc 3, nên AA = 1 / log 3. Khoảng cách ngắn nhất B–D là 2, đi qua C. Bốn con số này trả lời bốn câu khác nhau: có bao nhiêu bạn chung, hai người có “nổi tiếng” không, người bạn chung đó có hiếm không, và họ cách nhau mấy bước.</p>
+      </div>
+
+      <h3>Cộng mọi đường đi</h3>
+      <p class="formula">Katz(x, y) = Σ<sub>ℓ=1…∞</sub> β<sup>ℓ</sup> · |paths<sup>ℓ</sup>(x, y)| <small>Cộng số đường đi mọi độ dài. Đường dài bị nhân β<sup>ℓ</sup> với β nhỏ, nên đường ngắn nặng hơn. Ma trận điểm là (I − βM)<sup>−1</sup> − I, M là ma trận kề.</small></p>
+      <p>Bài thử Katz có trọng số, trong đó đường dài 1 đếm bằng số cạnh song song, và Katz không trọng số, bỏ qua cạnh song song. β được thử ở 0,05, 0,005 và 0,0005. β lớn làm các đường dài át đường ngắn và kết quả kém hơn.</p>
+      <p><strong>Thời gian chạm</strong> H<sub>x,y</sub> là số bước kỳ vọng của một bước đi ngẫu nhiên xuất phát từ x cho đến khi đụng y. Thời gian đi về C<sub>x,y</sub> = H<sub>x,y</sub> + H<sub>y,x</sub> thì đối xứng. Điểm dùng là số đối của các đại lượng này, vì thời gian nhỏ nghĩa là gần nhau.</p>
+      <p>Hai chỗ yếu được bài chỉ ra. Một, H<sub>x,y</sub> nhỏ mỗi khi y có xác suất dừng π<sub>y</sub> lớn, gần như không phụ thuộc x đang là ai. Họ thử chuẩn hóa −H<sub>x,y</sub> · π<sub>y</sub>. Hai, thời gian chạm nhạy với những vùng đồ thị rất xa, dù x và y đã nối bởi một đường ngắn. Cách chữa là cho bước đi “nhảy về” x với xác suất α ở mỗi bước.</p>
+      <p><strong>PageRank có gốc.</strong> Xác suất dừng của y trong bước đi luôn có thể nhảy về x với xác suất α, còn lại đi sang một láng giềng ngẫu nhiên. α thử từ 0,01 đến 0,50. α càng lớn, bước đi càng ít lang thang ra xa.</p>
+      <p class="formula">SimRank(x, x) = 1; SimRank(x, y) = γ · (trung bình SimRank của mọi cặp láng giềng) <small>Hai nút giống nhau khi các láng giềng của họ giống nhau. γ trong [0, 1]. Bài đặt γ = 0,8. Có thể đọc là giá trị kỳ vọng của γ<sup>ℓ</sup>, với ℓ là bước hai người đi ngẫu nhiên từ x và từ y lần đầu gặp nhau.</small></p>
+    </section>
+
+    <section id="meta">
+      <h2>Ba cách bọc thêm</h2>
+      <p>Ba cách này không phải độ đo mới. Chúng lấy một độ đo có sẵn rồi xử lý thêm.</p>
+      <ul>
+        <li><strong>Xấp xỉ hạng thấp.</strong> Mọi độ đo đều viết được qua ma trận kề M. Lấy ma trận hạng k gần M nhất bằng phân tích giá trị suy biến, gọi là M<sub>k</sub>. Ba cách dùng: Katz tính trên M<sub>k</sub>; láng giềng chung bằng tích trong của hai hàng M<sub>k</sub>; và đơn giản nhất, score(x, y) chính là ô (x, y) của M<sub>k</sub>. k chạy từ 1 đến 1024. Ý là bỏ bớt nhiễu, giữ cấu trúc lớn.</li>
+        <li><strong>Cặp từ chưa thấy.</strong> Mượn ý từ mô hình ngôn ngữ: muốn ước lượng score(x, y), hãy nhìn score(z, y) của những z rất giống x. S<sub>x</sub><sup>δ</sup> là δ nút gần x nhất. Điểm mới đếm, hoặc cộng có trọng số, các z vừa là láng giềng của y vừa nằm trong tập đó. δ thử bằng 8 và 16.</li>
+        <li><strong>Gom cụm để xóa cạnh mỏng.</strong> Tính score trên mọi cạnh cũ, xóa đi phần (1 − ρ) cạnh có điểm thấp nhất, rồi tính lại score trên đồ thị đã dọn. ρ thử từ 0,10 đến 0,25, với Katz hai mức β.</li>
+      </ul>
+    </section>
+
+    <section id="ket-qua">
+      <h2>Kết quả trên năm mạng</h2>
+      <p>Hình 2 báo cáo số lần hơn đoán ngẫu nhiên. Chữ nghiêng trong bài là các ô ít nhất bằng khoảng cách đồ thị; chữ đậm là các ô ít nhất bằng láng giềng chung. Bảng dưới chỉ giữ các hàng dễ đối chiếu. Cột là năm mạng theo thứ tự astro-ph, cond-mat, gr-qc, hep-ph, hep-th.</p>
+      <div class="table-wrap">
+        <table class="grid small">
+          <caption>Số lần hơn ngẫu nhiên, trích từ Hình 2. Chỉ một số thiết lập tiêu biểu.</caption>
+          <thead>
+            <tr><th>Bộ dự đoán</th><th class="c">astro-ph</th><th class="c">cond-mat</th><th class="c">gr-qc</th><th class="c">hep-ph</th><th class="c">hep-th</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Khoảng cách đồ thị</td><td class="c">9,6</td><td class="c">25,3</td><td class="c">21,4</td><td class="c">12,2</td><td class="c">29,2</td></tr>
+            <tr><td>Láng giềng chung</td><td class="c">18,0</td><td class="c">41,1</td><td class="c">27,2</td><td class="c">27,0</td><td class="c">47,2</td></tr>
+            <tr><td>Gắn kết ưu tiên</td><td class="c">4,7</td><td class="c">6,1</td><td class="c">7,6</td><td class="c">15,2</td><td class="c">7,5</td></tr>
+            <tr><td>Adamic/Adar</td><td class="c">16,8</td><td class="c">54,8</td><td class="c">30,1</td><td class="c">33,3</td><td class="c">50,5</td></tr>
+            <tr><td>Jaccard</td><td class="c">16,4</td><td class="c">42,3</td><td class="c">19,9</td><td class="c">27,7</td><td class="c">41,7</td></tr>
+            <tr><td>SimRank, γ = 0,8</td><td class="c">14,6</td><td class="c">39,3</td><td class="c">22,8</td><td class="c">26,1</td><td class="c">41,7</td></tr>
+            <tr><td>PageRank có gốc, α = 0,15</td><td class="c">16,6</td><td class="c">41,1</td><td class="c">27,2</td><td class="c">27,6</td><td class="c">42,6</td></tr>
+            <tr><td>PageRank có gốc, α = 0,30</td><td class="c">17,1</td><td class="c">42,3</td><td class="c">25,0</td><td class="c">29,9</td><td class="c">46,8</td></tr>
+            <tr><td>Katz có trọng số, β = 0,005</td><td class="c">13,4</td><td class="c">54,8</td><td class="c">30,1</td><td class="c">24,0</td><td class="c">52,2</td></tr>
+            <tr><td>Katz không trọng số, β = 0,0005</td><td class="c">16,8</td><td class="c">41,7</td><td class="c">37,5</td><td class="c">24,9</td><td class="c">49,7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Đọc bảng theo lời của tác giả:</p>
+      <ul>
+        <li>Nhiều độ đo hơn ngẫu nhiên rõ. Katz và các biến thể của nó ổn định ở nhóm đầu. Láng giềng chung và Adamic/Adar, dù rất đơn giản, cũng mạnh. Trên cond-mat, Adamic/Adar và Katz có trọng số cùng đạt 54,8 lần.</li>
+        <li>Khoảng cách ngắn nhất thua hầu hết độ đo khác. Mạng là thế giới nhỏ, nên hai người khác lĩnh vực vẫn có một đường ngắn và mong manh. Độ đo tốt là độ đo không bị vài cạnh hiếm giữa các lĩnh vực làm nhiễu.</li>
+        <li>Thời gian chạm thô thường kém, đúng với lý do π<sub>y</sub> đã nói. Chuẩn hóa và bước nhảy về gốc cải thiện, nhưng vẫn không vượt hẳn Katz.</li>
+        <li>astro-ph là mạng khó: không độ đo nào trong bảng đầy đủ đánh bại láng giềng chung (18,0). Tác giả nhận xét khi chạy thêm dữ liệu khác, chất lượng tăng mạnh khi chủ đề của tập dữ liệu rộng ra. Trong một lĩnh vực hẹp, gần như ai cũng có thể cộng tác với ai, nên cạnh mới trông giống ngẫu nhiên.</li>
+        <li>Xấp xỉ hạng thấp thường tốt ở một hạng trung gian. Riêng gr-qc tốt nhất ở hạng 1 (tới 44,9 với tích trong và với ô ma trận). Tác giả đọc đây là dấu hiệu cấu trúc cộng tác của gr-qc “đơn giản” hơn.</li>
+        <li>Trên hep-ph, gắn kết ưu tiên bất thường: 15,2 lần, cao hơn khoảng cách đồ thị (12,2). Bậc nút quan trọng đặc biệt ở mạng này.</li>
+        <li>Một số độ đo đoán trùng nhau nhiều. Một cụm là Katz, tích trong hạng thấp, và Adamic/Adar. Sự trùng này không hiển nhiên từ định nghĩa.</li>
+        <li>Các hàng “cặp từ chưa thấy” và “gom cụm” trong Hình 2 không vượt ổn định khỏi Katz hay Adamic/Adar. Gom cụm với ρ = 0,15 và Katz có lúc rất cao trên gr-qc (47,1) nhưng sụt ở ρ lớn hơn. Bài không kết luận đây là thủ thuật nên dùng mặc định.</li>
+      </ul>
+      <p class="note">Để đổi một ô thành tỉ lệ trúng tuyệt đối, nhân với xác suất ngẫu nhiên của mạng đó. Ví dụ Adamic/Adar trên cond-mat: 54,8 × 0,147% ≈ 8,1%. Hơn ngẫu nhiên rất nhiều, nhưng phần lớn cặp được xếp vào top vẫn sai. Bài nói thẳng còn nhiều chỗ để cải thiện.</p>
+    </section>
+
+    <section id="danh-gia">
+      <h2>Kết luận và hạn chế</h2>
+      <h3>Tác giả kết luận</h3>
+      <p>Cấu trúc mạng chứa thông tin về tương tác tương lai. Các độ đo tinh, cộng đường đi hoặc đánh trọng số bạn chung hiếm, thường thắng các độ đo thô như khoảng cách và số bạn chung trần. Việc tính nhanh các độ đo này trên mạng rất lớn được nêu là câu hỏi mở; một hướng là xấp xỉ phân bố khoảng cách giữa các nút.</p>
+      <h3>Hạn chế cần biết khi trích dẫn</h3>
+      <div class="warn">
+        <ul>
+          <li>Đây là bản hội nghị 4 trang năm 2003. Bản tạp chí JASIST năm 2007 dài hơn và thường được trích dẫn; các số trong file PDF này là của bản CIKM.</li>
+          <li>Chỉ có mạng đồng tác giả vật lý. Nhận diện tác giả bằng chữ cái đầu và họ còn sót lỗi, dù bài cho là nhỏ.</li>
+          <li>Chỉ chấm trên tác giả lõi có ít nhất 3 cạnh mỗi giai đoạn. Người mới vào nghề hoặc người ngừng công bố bị loại khỏi phép đo.</li>
+          <li>Điểm báo cáo là một ngưỡng duy nhất: đúng n dự đoán. Bài sau của Lichtenwalter (2010) sẽ nói ngưỡng này tùy tiện và dễ hiểu nhầm khi lớp cực mất cân bằng.</li>
+          <li>Không có thuộc tính nút như cơ quan, từ khóa, địa lý. Bài cố tình hỏi cấu trúc một mình làm được gì, nên không kết luận rằng thuộc tính vô ích.</li>
+          <li>Nhiều tham số (β, α, γ, hạng, δ, ρ) được thử rồi báo cáo hết, không có một tập kiểm tra khóa riêng để chọn tham số.</li>
+        </ul>
+      </div>
+      <p>Bài này là nền của cả thư mục. Các độ đo CN, Jaccard, Adamic/Adar, gắn kết ưu tiên, Katz, PageRank có gốc và SimRank sẽ được Lichtenwalter dùng lại như đặc trưng, Wang sắp vào bản đồ kỹ thuật, và slide của Zhang gọi chúng là heuristic bậc một, bậc hai và bậc cao.</p>
+    </section>
+
+    <section id="thuat-ngu">
+      <h2>Bảng thuật ngữ</h2>
+      <dl class="terms">
+        <dt>Link prediction</dt><dd>Dự đoán liên kết: từ ảnh mạng tại thời điểm t, đoán cạnh sẽ thêm vào trước t'.</dd>
+        <dt>Core</dt><dd>Tập nút đủ năng động ở cả hai giai đoạn, ở đây là ít nhất 3 cạnh mỗi giai đoạn.</dd>
+        <dt>E<sub>old</sub>, E<sub>new</sub></dt><dd>Cạnh trong giai đoạn học, và cạnh mới chỉ xuất hiện ở giai đoạn kiểm tra.</dd>
+        <dt>Γ(x)</dt><dd>Tập láng giềng của nút x.</dd>
+        <dt>Katz</dt><dd>Tổng có trọng số của mọi đường đi giữa hai nút, đường dài bị giảm theo β<sup>ℓ</sup>.</dd>
+        <dt>Hitting time</dt><dd>Thời gian chạm: số bước kỳ vọng để bước đi ngẫu nhiên từ x tới y.</dd>
+        <dt>Rooted PageRank</dt><dd>PageRank của một bước đi luôn có xác suất nhảy về nút gốc.</dd>
+        <dt>SimRank</dt><dd>Độ tương tự đệ quy: hai nút giống nhau khi láng giềng của họ giống nhau.</dd>
+        <dt>Low-rank</dt><dd>Thay ma trận kề bằng một ma trận hạng thấp gần nó, để giảm nhiễu.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nguồn: D. Liben-Nowell, J. Kleinberg, “The Link Prediction Problem for Social Networks”, <em>CIKM 2003</em>, New Orleans, tr. 556–559, 2003. ACM 1-58113-723-0/03/0011. Trang giải thích viết lại bằng lời; bảng kết quả trích các hàng tiêu biểu của Hình 2, không phải toàn bộ lưới tham số.</p>
+    <div class="next-prev"><a href="index.html">← Danh sách bài</a><a href="lichtenwalter2010.html">Bài tiếp: Lichtenwalter 2010 →</a></div>
+  </footer>
+  </div>
+
+  <script src="paper.js"></script>
+</body>
+</html>
