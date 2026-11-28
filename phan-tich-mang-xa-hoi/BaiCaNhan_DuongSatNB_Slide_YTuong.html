@@ -229,22 +229,21 @@
   <!-- 2. Nguồn dữ liệu -->
   <section class="slide" data-title="Nguồn dữ liệu">
     <p class="kicker"><i></i>Dữ liệu · <span class="tag g" style="margin:0">Đã thực hiện</span></p>
-    <h2>Nguồn dữ liệu: ba nguồn chính thức, không ước tính</h2>
+    <h2>Nguồn dữ liệu chính thức, không ước tính <span class="small muted" style="font-weight:500">(thiếu thì để trống)</span></h2>
     <table>
       <thead><tr><th style="width:27%">Nguồn</th><th style="width:37%">Lấy được gì</th><th>Cách lấy</th><th style="width:13%">Trạng thái</th></tr></thead>
       <tbody>
         <tr><td><b>HeartRails Express API</b><br><span class="xs muted">express.heartrails.com</span></td><td>Tên ga, tuyến, tỉnh, tọa độ, mã bưu chính, <b>ga trước / ga sau</b> trên tuyến</td><td class="small">Crawl 3 cấp: <code>getPrefectures</code> (1) → <code>getLines</code> (47) → <code>getStations</code> (598) = <b>646 request</b></td><td><span class="tag g">Đã crawl</span></td></tr>
-        <tr><td><b>MLIT N02</b> <span class="jp">国土数値情報</span><br><span class="xs ro">Kokudo Sūchi Jōhō</span> <span class="xs vi">(Dữ liệu số đất đai quốc gia, Bộ Giao thông NB)</span></td><td>Công ty vận hành, loại tuyến (JR / tư nhân / tàu điện ngầm / Shinkansen…), <b>hình dạng đường ray</b> → km thật</td><td class="small">Tải bộ GeoJSON toàn quốc, giấy phép CC BY 4.0</td><td><span class="tag g">Đã tải</span></td></tr>
+        <tr><td><b>MLIT N02</b> <span class="jp">国土数値情報</span><br><span class="xs ro">Kokudo Sūchi Jōhō</span> <span class="xs vi">(Dữ liệu số đất đai quốc gia, Bộ Giao thông NB)</span></td><td>Công ty vận hành, loại tuyến, <b>hình dạng đường ray</b> → km thật</td><td class="small">Tải bộ GeoJSON toàn quốc, giấy phép CC BY 4.0</td><td><span class="tag g">Đã tải</span></td></tr>
+        <tr><td><b>MLIT S12</b> <span class="jp">駅別乗降客数</span><br><span class="xs ro">Eki-betsu Jōkōkyaku-sū</span> <span class="xs vi">(số khách lên xuống theo ga)</span></td><td>Lượt khách lên + xuống mỗi ngày tại từng ga</td><td class="small">Tải file <code>S12-25_GML.zip</code> (bản 2024), CC BY 4.0</td><td><span class="tag g">Đã tải</span></td></tr>
         <tr><td><b>ODPT</b><br><span class="xs muted">Open Data for Public Transportation</span></td><td>Giờ tàu thật (thời gian chạy từng chặng), loại tàu, giá vé chính thức giữa hai ga</td><td class="small">API <code>TrainTimetable</code>, <code>TrainType</code>, <code>RailwayFare</code>; chủ yếu vùng Kanto</td><td><span class="tag a">Chờ duyệt key</span></td></tr>
       </tbody>
     </table>
-    <div class="grid g-4-6" style="margin-top:18px">
-      <div class="stat"><div class="n">10.390</div><div class="l">dòng ga – tuyến thu được từ HeartRails, phủ 598 tuyến ở 47 tỉnh</div></div>
+    <div style="margin-top:12px">
 <pre style="font-size:13.5px"><span class="c"># getStations?line=JR山手線  (tuyến JR Yamanote)</span>
 { <span class="k">"name"</span>: <span class="s">"渋谷"</span>, <span class="c">// Shibuya</span>   <span class="k">"x"</span>: 139.7012, <span class="k">"y"</span>: 35.6589,
   <span class="k">"prev"</span>: <span class="s">"恵比寿"</span>, <span class="c">// Ebisu</span>   <span class="k">"next"</span>: <span class="s">"原宿"</span> <span class="c">// Harajuku</span> }</pre>
     </div>
-    <p class="small muted" style="margin-top:12px">Cột nào nguồn chính thức không có thì để <b>trống</b>. Mỗi phản hồi API được lưu cache để chạy lại không phải gọi lại.</p>
   </section>
 
   <!-- 3. Xử lý dữ liệu -->
@@ -287,10 +286,11 @@
     <p class="kicker"><i></i>Ý tưởng ứng dụng</p>
     <h2>Web tra cứu mạng ga tàu</h2>
     <p style="max-width:1050px">Một trang web tĩnh, đọc trực tiếp các file CSV sau bước xử lý, không cần server. Người không đọc được tiếng Nhật vẫn dùng được nhờ romaji.</p>
-    <div class="grid g3" style="margin-top:8px">
+    <div class="grid g4" style="margin-top:8px">
       <div class="card accent"><h3>1. Tra cứu ga</h3><p>Gõ tên ga (romaji hoặc chữ Nhật) → ga này nối tới những ga nào, theo chiều tàu chạy, thuộc tuyến nào, đi về ga cuối nào.</p></div>
       <div class="card accent"><h3>2. Tìm đường A → B</h3><p>Nhập hai ga → lộ trình từng chặng: tuyến, hướng chạy, chỗ chuyển tuyến; thời gian, giá vé khi có dữ liệu ODPT.</p></div>
       <div class="card accent"><h3>3. Xem đồ thị</h3><p>Xem cả mạng trên bản đồ hoặc mạng con quanh một ga; chọn một ga để xem thông tin và kết quả phân tích của ga đó.</p></div>
+      <div class="card accent"><h3>4. Mô phỏng sự cố</h3><p>Giả định một ga đóng cửa → ga nào mất liên lạc, ga nào phải đi vòng, bao nhiêu lượt khách liên quan.</p></div>
     </div>
     <div class="callout" style="margin-top:18px"><p>Công nghệ dự kiến: HTML + JavaScript, đọc CSV bằng PapaParse, bản đồ Leaflet + OpenStreetMap, vẽ đồ thị bằng canvas + d3.</p></div>
   </section>
@@ -318,6 +318,20 @@
         <div class="card"><h3>Tiêu chí</h3><ul class="small"><li>Ít chặng nhất</li><li>Ít chuyển tuyến nhất</li><li>Ngắn nhất theo km đường ray</li><li>Nhanh nhất (khi có giờ tàu ODPT)</li></ul></div>
         <div class="card"><h3>Kết quả</h3><p class="small">Từng chặng: tuyến, hướng chạy (về ga cuối nào), số ga, thời gian, giá vé; lộ trình vẽ trên bản đồ.</p></div>
         <div class="card warn"><p class="small">Thời gian, giá vé chỉ hiện khi có dữ liệu chính thức; thiếu thì ghi “chưa có dữ liệu”.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7b. Mô phỏng sự cố -->
+  <section class="slide" data-title="Ý tưởng: mô phỏng sự cố">
+    <p class="kicker"><i></i>Ý tưởng ứng dụng</p>
+    <h2>Mô phỏng sự cố: một ga đóng cửa thì sao?</h2>
+    <div class="grid g-6-4 fill">
+      <figure><img class="shot" src="slide-art/rail-web-failure.jpg" width="800" height="500" alt="Trang mô phỏng sự cố" loading="lazy" /></figure>
+      <div class="grid" style="align-content:start">
+        <div class="card"><h3>Cách làm</h3><ul class="small"><li>Xóa ga khỏi đồ thị</li><li>BFS: ga nào bị cắt khỏi mạng</li><li>Dijkstra theo km: ga nào phải đi vòng xa hơn</li><li>Hiệu suất toàn mạng giảm bao nhiêu (ΔE)</li></ul></div>
+        <div class="card"><h3>Số khách</h3><p class="small">Cộng số khách thật (MLIT S12) tại các ga bị ảnh hưởng.</p></div>
+        <div class="card"><h3>Hiển thị</h3><p class="small">Bản đồ tô ga mất liên lạc (đỏ), ga đi vòng (cam); xếp hạng ga.</p></div>
       </div>
     </div>
   </section>

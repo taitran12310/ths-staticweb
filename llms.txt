@@ -31,13 +31,13 @@ Trang tổng hợp tài liệu học tập. Mỗi môn có một trang danh sác
 
 ## Phân tích mạng xã hội
 
+- [Giải thích bài báo — Dự đoán liên kết (28/11/2026)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261128/index.html): Paper-20261128/index.html, cập nhật 28/11/2026, 5.6 KB
+- [Giải thích bài báo — Dự đoán liên kết (Liben-Nowell & Kleinberg 2003)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261128/liben-nowell2003.html): Paper-20261128/liben-nowell2003.html, cập nhật 28/11/2026, 24.3 KB
 - [Giải thích bài báo — HPLP và PropFlow (Lichtenwalter 2010)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261128/lichtenwalter2010.html): Paper-20261128/lichtenwalter2010.html, cập nhật 28/11/2026, 29.8 KB
 - [Giải thích bài báo — Hiện trạng dự đoán liên kết (Wang 2015)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261128/wang2015.html): Paper-20261128/wang2015.html, cập nhật 28/11/2026, 45.5 KB
 - [Giải thích bài báo — SEAL, dự đoán liên kết bằng GNN (Zhang 2018)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261128/zhang2018.html): Paper-20261128/zhang2018.html, cập nhật 28/11/2026, 17.5 KB
-- [Giải thích bài báo — Dự đoán liên kết (Liben-Nowell & Kleinberg 2003)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261128/liben-nowell2003.html): Paper-20261128/liben-nowell2003.html, cập nhật 28/11/2026, 24.3 KB
-- [Giải thích bài báo — Dự đoán liên kết (28/11/2026)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261128/index.html): Paper-20261128/index.html, cập nhật 28/11/2026, 5.6 KB
-- [Slide (bản đầy đủ) — Mạng ga tàu Nhật Bản: dữ liệu, độ đo SNA và ứng dụng](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/BaiCaNhan_DuongSatNB_Slide.html): BaiCaNhan_DuongSatNB_Slide.html, cập nhật 21/11/2026, 61.5 KB
-- [Slide (ý tưởng & kế hoạch) — Mạng ga tàu Nhật Bản](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/BaiCaNhan_DuongSatNB_Slide_YTuong.html): BaiCaNhan_DuongSatNB_Slide_YTuong.html, cập nhật 21/11/2026, 28.5 KB
+- [Slide (bản đầy đủ) — Mạng ga tàu Nhật Bản: dữ liệu, độ đo SNA và ứng dụng](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/BaiCaNhan_DuongSatNB_Slide.html): BaiCaNhan_DuongSatNB_Slide.html, cập nhật 21/11/2026, 68.3 KB
+- [Slide (ý tưởng & kế hoạch) — Mạng ga tàu Nhật Bản](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/BaiCaNhan_DuongSatNB_Slide_YTuong.html): BaiCaNhan_DuongSatNB_Slide_YTuong.html, cập nhật 21/11/2026, 29.8 KB
 - [Giải thích bài báo — Xu hướng thuật toán phát hiện cộng đồng (Gupta & Singh 2020)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261113/gupta2020.html): Paper-20261113/gupta2020.html, cập nhật 14/11/2026, 77.6 KB
 - [Giải thích bài báo — Phát hiện cộng đồng (13/11/2026)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261113/index.html): Paper-20261113/index.html, cập nhật 14/11/2026, 5.2 KB
 - [Giải thích bài báo — So sánh thuật toán phát hiện cộng đồng (Mothe 2017)](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/Paper-20261113/mothe2017.html): Paper-20261113/mothe2017.html, cập nhật 14/11/2026, 28.3 KB

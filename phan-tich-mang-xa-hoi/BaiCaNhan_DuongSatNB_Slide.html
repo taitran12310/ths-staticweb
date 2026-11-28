@@ -257,15 +257,15 @@
     <div class="flow">
       <div class="step"><div class="no">01</div><div class="tt">Crawl HeartRails</div><div class="dd">646 request API: tỉnh → tuyến → ga</div></div>
       <div class="arr">→</div>
-      <div class="step"><div class="no">02</div><div class="tt">MLIT N02</div><div class="dd">Công ty vận hành, loại tuyến, km đường ray</div></div>
+      <div class="step"><div class="no">02 · 02c</div><div class="tt">MLIT N02, S12</div><div class="dd">Công ty, loại tuyến, km ray; số khách mỗi ga</div></div>
       <div class="arr">→</div>
       <div class="step"><div class="no">03</div><div class="tt">Crawl ODPT</div><div class="dd">Giờ tàu, giá vé (chờ key)</div></div>
       <div class="arr">→</div>
       <div class="step"><div class="no">04 · 04b</div><div class="tt">Dựng đồ thị</div><div class="dd">Node, 4 loại cạnh, romaji</div></div>
       <div class="arr">→</div>
-      <div class="step"><div class="no">05 · 05b</div><div class="tt">Độ đo SNA</div><div class="dd">NetworkX, có / không trọng số</div></div>
+      <div class="step"><div class="no">05 · 05b · 05c</div><div class="tt">Độ đo SNA</div><div class="dd">Có / không trọng số; mô phỏng sự cố</div></div>
       <div class="arr">→</div>
-      <div class="step web"><div class="no">06</div><div class="tt">Web tĩnh</div><div class="dd">Xuất CSV/JSON, 3 trang</div></div>
+      <div class="step web"><div class="no">06</div><div class="tt">Web tĩnh</div><div class="dd">Xuất CSV/JSON, 4 trang</div></div>
     </div>
     <div class="grid g3" style="margin-top:26px">
       <div class="card"><h3>Ngôn ngữ & thư viện</h3><p>Python: <code>requests</code>, <code>pandas</code>, <code>networkx</code>, <code>python-louvain</code>, <code>scipy</code>, <code>pykakasi</code>.</p></div>
@@ -278,18 +278,19 @@
   <section class="slide section" data-title="Phần 1">
     <div class="big grad">01</div>
     <h1>Lấy dữ liệu</h1>
-    <p style="font-size:24px">Ba nguồn chính thức, mỗi nguồn bổ sung phần còn thiếu của nguồn kia.</p>
+    <p style="font-size:24px">Các nguồn chính thức, mỗi nguồn bổ sung phần còn thiếu của nguồn kia.</p>
   </section>
 
   <!-- 4. Nguồn dữ liệu -->
   <section class="slide" data-title="Nguồn dữ liệu">
     <p class="kicker"><i></i>Lấy dữ liệu</p>
-    <h2>Ba nguồn dữ liệu chính thức</h2>
+    <h2>Nguồn dữ liệu chính thức</h2>
     <table>
       <thead><tr><th style="width:24%">Nguồn</th><th style="width:40%">Lấy được gì</th><th>Phạm vi</th><th>Trạng thái</th></tr></thead>
       <tbody>
         <tr><td><b>HeartRails Express API</b><br><span class="xs muted">express.heartrails.com</span></td><td>Tên ga, tuyến, tỉnh, tọa độ, mã bưu chính, ga trước / ga sau (thứ tự trên tuyến)</td><td>Toàn quốc</td><td><span class="tag g">Đã crawl</span></td></tr>
         <tr><td><b>MLIT N02</b> <span class="jp">国土数値情報</span><br><span class="xs ro">Kokudo Sūchi Jōhō</span> <span class="xs vi">(Dữ liệu số đất đai quốc gia, Bộ Đất đai – Hạ tầng – Giao thông NB)</span></td><td>Công ty vận hành, loại tuyến (JR / tư nhân / tàu điện ngầm / monorail…)</td><td>Toàn quốc, giấy phép CC BY 4.0</td><td><span class="tag g">Đã tải & ghép</span></td></tr>
+        <tr><td><b>MLIT S12</b> <span class="jp">駅別乗降客数</span><br><span class="xs ro">Eki-betsu Jōkōkyaku-sū</span> <span class="xs vi">(số khách lên xuống theo ga)</span></td><td>Lượt khách lên + xuống mỗi ngày tại từng ga, từng hãng (2011–2024)</td><td>Toàn quốc (91,8% ga có số liệu), CC BY 4.0</td><td><span class="tag g">Đã tải & ghép</span></td></tr>
         <tr><td><b>ODPT</b><br><span class="xs muted">Open Data for Public Transportation</span></td><td>Giờ tàu thật (thời gian chạy từng chặng), loại tàu, giá vé chính thức giữa hai ga</td><td>Chủ yếu vùng Kanto</td><td><span class="tag a">Code xong · chờ key</span></td></tr>
       </tbody>
     </table>
@@ -711,6 +712,50 @@
     <p class="small muted" style="margin-top:14px">Lý do chính: mạng đường sắt là <b>mạng không gian</b> — độ dài cạnh khác nhau rất nhiều, nên độ đo có trọng số km phản ánh thực tế tốt hơn đếm số chặng.</p>
   </section>
 
+  <!-- Mô phỏng sự cố: thuật toán -->
+  <section class="slide" data-title="Mô phỏng sự cố: thuật toán">
+    <p class="kicker"><i></i>Ga quan trọng khi gặp sự cố · <code>src/05c_failure_impact.py</code></p>
+    <h2>Nếu một ga đóng cửa, ảnh hưởng bao nhiêu khách?</h2>
+    <div class="flow">
+      <div class="step"><div class="no">1</div><div class="tt">Đóng ga v</div><div class="dd">Xóa v và mọi cạnh của v; làm lần lượt cho cả 9.075 ga</div></div>
+      <div class="arr">→</div>
+      <div class="step"><div class="no">2 · BFS</div><div class="tt">Ga bị cô lập</div><div class="dd">Mạng tách ≥ 2 mảnh ⇒ v là <b>điểm cắt</b>; mảnh nhỏ = ga mất liên lạc</div></div>
+      <div class="arr">→</div>
+      <div class="step"><div class="no">3 · Dijkstra</div><div class="tt">Ga phải đi vòng</div><div class="dd">km TB tới 300 ga mốc tăng ≥ 10 % và ≥ 5 km</div></div>
+      <div class="arr">→</div>
+      <div class="step"><div class="no">4 · ΔE</div><div class="tt">Hiệu suất mạng</div><div class="dd">Trung bình 1/khoảng cách giảm bao nhiêu %; mất liên lạc ⇒ 1/∞ = 0</div></div>
+      <div class="arr">→</div>
+      <div class="step web"><div class="no">5 · S12</div><div class="tt">Cộng số khách</div><div class="dd">Ga đóng + ga cô lập + ga đi vòng (lượt lên xuống/ngày)</div></div>
+    </div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><h3>Chỉ số liệu thật</h3><p class="small">Số khách lấy từ MLIT S12 (2024), từng hãng tự đếm; không dùng mô hình ước tính luồng khách. Ga không có số liệu không tính là 0 mà đếm riêng.</p></div>
+      <div class="card"><h3>Đọc đúng con số</h3><p class="small">Là <b>lượt khách tại các ga bị ảnh hưởng</b>, không phải số người riêng biệt. Phần "đi vòng" là cận trên: khách ở đó không nhất thiết đi qua ga sự cố.</p></div>
+      <div class="card"><h3>Kiểm chứng</h3><p class="small">Ví dụ tính tay trên mạng 7 ga khớp với code (test); mô phỏng trên web (JS) khớp kết quả Python.</p></div>
+    </div>
+  </section>
+
+  <!-- Mô phỏng sự cố: kết quả -->
+  <section class="slide" data-title="Mô phỏng sự cố: kết quả">
+    <p class="kicker"><i></i>Ga quan trọng khi gặp sự cố · kết quả</p>
+    <h2>Ga quan trọng nhất là các cửa ngõ duy nhất giữa các vùng</h2>
+    <table>
+      <thead><tr><th style="width:24%">Ga đóng cửa</th><th class="num">Ga cô lập</th><th class="num">Ga đi vòng</th><th class="num">ΔE</th><th class="num">Lượt khách bị ảnh hưởng/ngày</th><th style="width:28%">Ý nghĩa</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><b>Kokura</b> <span class="jp xs">小倉</span></td><td class="num">942</td><td class="num">0</td><td class="num">5,77 %</td><td class="num">3,7 triệu</td><td class="small">Cả Kyushu mất liên lạc với Honshu</td></tr>
+        <tr class="hl"><td><b>Okayama</b> <span class="jp xs">岡山</span></td><td class="num">393</td><td class="num">286</td><td class="num">3,96 %</td><td class="num">1,6 triệu</td><td class="small">Cả Shikoku mất liên lạc (cầu Seto-Ōhashi)</td></tr>
+        <tr><td><b>Himeji</b> <span class="jp xs">姫路</span></td><td class="num">0</td><td class="num">2.197</td><td class="num">2,21 %</td><td class="num">22 triệu*</td><td class="small">Cả phía Tây phải đi vòng TB +87 km</td></tr>
+        <tr><td><b>Kyoto</b> <span class="jp xs">京都</span></td><td class="num">0</td><td class="num">7</td><td class="num">0,61 %</td><td class="num">0,75 triệu</td><td class="small">Có đường thay thế</td></tr>
+        <tr><td><b>Shinjuku</b> <span class="jp xs">新宿</span></td><td class="num">0</td><td class="num">0</td><td class="num">0,50 %</td><td class="num">2,7 triệu</td><td class="small">Một trong những ga đông nhất, nhưng nhiều đường thay thế</td></tr>
+      </tbody>
+    </table>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="stat"><div class="n">2.477</div><div class="l">ga là điểm cắt (đa số trên tuyến nhánh)</div></div>
+      <div class="stat"><div class="n">0,60</div><div class="l">Spearman ΔE ↔ betweenness theo km: cùng chiều nhưng không trùng</div></div>
+      <div class="stat"><div class="n">91,8 %</div><div class="l">ga có số khách S12; thiếu số liệu thì đếm riêng</div></div>
+    </div>
+    <p class="xs muted" style="margin-top:8px">* Phần đi vòng là cận trên: tổng lượt khách tại 2.197 ga có đường nối với cả nước dài ra, không phải số người đi qua Himeji.</p>
+  </section>
+
   <!-- Phần 4 -->
   <section class="slide section" data-title="Phần 4">
     <div class="big grad">04</div>
@@ -757,12 +802,26 @@
     <p class="small muted" style="margin-top:14px">Ba bố cục: <b>Địa lý</b> (tọa độ thật, Web Mercator khớp bản đồ) · <b>Lực</b> (d3-force, chỉ theo cấu trúc kết nối) · <b>Đồ thị</b> (mạng con quanh một ga). Tô màu / kích thước theo cộng đồng, loại tuyến, betweenness, closeness, số tuyến.</p>
   </section>
 
+  <!-- Web: mô phỏng sự cố -->
+  <section class="slide" data-title="Web: mô phỏng sự cố">
+    <p class="kicker"><i></i>Ứng dụng · <code>web/failure.html</code></p>
+    <h2>Mô phỏng một ga gặp sự cố</h2>
+    <div class="grid g-6-4 fill">
+      <figure><img class="shot" src="slide-art/rail-web-failure.jpg" width="800" height="500" alt="Trang mô phỏng sự cố: đóng ga Okayama, Shikoku bị cô lập (đỏ), Hiroshima phải đi vòng (cam)" loading="lazy" /><figcaption>Đóng ga Okayama: Shikoku bị cô lập (đỏ), các ga phía Tây phải đi vòng (cam).</figcaption></figure>
+      <div class="grid" style="align-content:start">
+        <div class="card"><h3>Chọn một ga</h3><p class="small">Mô phỏng chạy ngay trên trình duyệt (<code>failure_core.js</code>, cùng thuật toán với Python): thẻ tổng hợp lượt khách, ga cô lập, ga đi vòng, ΔE.</p></div>
+        <div class="card"><h3>Bảng xếp hạng</h3><p class="small">Cả 9.075 ga, sắp theo lượt khách bị ảnh hưởng / ΔE / số ga cô lập.</p></div>
+        <div class="card"><h3>Trên trang tra cứu ga</h3><p class="small">Khối "Nếu ga này gặp sự cố" tóm tắt kết quả cho từng ga.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 22. Ứng dụng thực tế -->
   <section class="slide" data-title="Ứng dụng thực tế">
     <p class="kicker"><i></i>Ứng dụng · ý nghĩa thực tế</p>
     <h2>Các độ đo dùng để làm gì?</h2>
     <div class="grid g2 fill">
-      <div class="card"><h3>Khả năng chống chịu (resilience)</h3><p class="small">Ga betweenness theo km cao là <b>điểm nghẽn</b>: sự cố ở cửa ngõ Kyoto hay Okayama / Himeji cắt đứt liên lạc Kansai ↔ Hokuriku, Chugoku – Kyushu. Dùng để ưu tiên tuyến dự phòng, phương án chạy vòng.</p></div>
+      <div class="card"><h3>Khả năng chống chịu (resilience)</h3><p class="small">Mô phỏng sự cố chỉ ra <b>cửa ngõ duy nhất</b>: đóng Kokura thì cả Kyushu, đóng Okayama thì cả Shikoku mất liên lạc. Dùng để ưu tiên đầu tư hạ tầng, tuyến dự phòng, phương án chạy vòng.</p></div>
       <div class="card"><h3>Quy hoạch trung chuyển</h3><p class="small">Degree / số tuyến chỉ ra ga đầu mối (Tokyo, Omiya, Shinjuku) — nơi cần sức chứa sân ga, lối chuyển tuyến, thông tin hành khách.</p></div>
       <div class="card"><h3>Phân vùng vận hành và du lịch</h3><p class="small">Cộng đồng Louvain gần khớp vùng đô thị → gợi ý phạm vi vé ngày / vé vùng, khu vực điều độ.</p></div>
       <div class="card"><h3>Vị trí đặt dịch vụ</h3><p class="small">Closeness theo km cho thấy Nagoya gần mọi nơi nhất trên mạng → hợp đặt trung tâm điều phối, kho, sự kiện toàn quốc.</p></div>
@@ -781,6 +840,7 @@
           <li>Km đường ray là km thực, khác km tính giá vé (営業キロ <span class="ro">eigyō kiro</span>); 1,1% cạnh tàu vẫn là đường chim bay.</li>
           <li>Mạng tĩnh gộp cả ngày → không thấy được chiều đi theo giờ.</li>
           <li>Betweenness cấp A lấy mẫu k = 300; romaji tự động có thể sai một số địa danh.</li>
+          <li>Số khách S12 là lượt lên xuống tại ga (8,2 % ga không có số liệu), không phải số người đi qua ga sự cố.</li>
         </ul>
       </div>
       <div class="card accent">
@@ -788,7 +848,7 @@
         <ul class="small">
           <li>Có key ODPT: chạy 03 → 06, thêm cạnh <code>service</code> (tàu nhanh), thời gian và giá vé thật.</li>
           <li>Mô hình có trọng số theo khung giờ và mạng theo thời gian (temporal): tìm đường theo giờ xuất phát.</li>
-          <li>Mô phỏng chống chịu: lần lượt bỏ các ga betweenness cao, đo thành phần liên thông lớn nhất còn lại.</li>
+          <li>Dữ liệu điểm đi – điểm đến (大都市交通センサス <span class="ro">Daitoshi Kōtsū Census</span>) cho 3 vùng đô thị: tính số người thật sự đi qua ga sự cố.</li>
         </ul>
       </div>
     </div>
@@ -802,8 +862,9 @@
       <li><b>Q1:</b> Cầu nối Đông ↔ Tây là cửa ngõ Kyoto (Yamashina, Kyoto) và hành lang San'yo (Okayama, Himeji, Nishi-Akashi) khi đo theo km đường ray; đo theo số chặng thì lệch sang Tokaido Shinkansen.</li>
       <li><b>Q2:</b> Đầu mối trung chuyển: Tokyo (13 tuyến), Omiya, Yokohama, Shinjuku.</li>
       <li><b>Q3:</b> 122 cộng đồng, modularity 0,96, khớp vùng đô thị. <b>Q4:</b> 94,7% ga liên thông; TB ≈ 57 chặng / 624 km.</li>
+      <li><b>Sự cố:</b> ga quan trọng nhất là cửa ngõ duy nhất giữa các vùng — Kokura (Kyushu), Okayama (Shikoku) — không phải ga đông nhất Tokyo.</li>
     </ul>
-    <p class="small muted" style="margin-top:20px">Nguồn: HeartRails Express · 国土数値情報 N02 <span class="ro">(Kokudo Sūchi Jōhō)</span>, MLIT, CC BY 4.0 · ODPT · OpenStreetMap. Độ đo tính bằng NetworkX và python-louvain.</p>
+    <p class="small muted" style="margin-top:20px">Nguồn: HeartRails Express · 国土数値情報 N02, S12 <span class="ro">(Kokudo Sūchi Jōhō)</span>, MLIT, CC BY 4.0 · ODPT · OpenStreetMap. Độ đo tính bằng NetworkX và python-louvain.</p>
     <p style="font-size:30px;font-weight:800;margin-top:12px">Cảm ơn thầy và các bạn đã lắng nghe!</p>
   </section>
 
