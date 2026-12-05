@@ -236,7 +236,7 @@
         <tr><td><b>HeartRails Express API</b><br><span class="xs muted">express.heartrails.com</span></td><td>Tên ga, tuyến, tỉnh, tọa độ, mã bưu chính, <b>ga trước / ga sau</b> trên tuyến</td><td class="small">Crawl 3 cấp: <code>getPrefectures</code> (1) → <code>getLines</code> (47) → <code>getStations</code> (598) = <b>646 request</b></td><td><span class="tag g">Đã crawl</span></td></tr>
         <tr><td><b>MLIT N02</b> <span class="jp">国土数値情報</span><br><span class="xs ro">Kokudo Sūchi Jōhō</span> <span class="xs vi">(Dữ liệu số đất đai quốc gia, Bộ Giao thông NB)</span></td><td>Công ty vận hành, loại tuyến, <b>hình dạng đường ray</b> → km thật</td><td class="small">Tải bộ GeoJSON toàn quốc, giấy phép CC BY 4.0</td><td><span class="tag g">Đã tải</span></td></tr>
         <tr><td><b>MLIT S12</b> <span class="jp">駅別乗降客数</span><br><span class="xs ro">Eki-betsu Jōkōkyaku-sū</span> <span class="xs vi">(số khách lên xuống theo ga)</span></td><td>Lượt khách lên + xuống mỗi ngày tại từng ga</td><td class="small">Tải file <code>S12-25_GML.zip</code> (bản 2024), CC BY 4.0</td><td><span class="tag g">Đã tải</span></td></tr>
-        <tr><td><b>ODPT</b><br><span class="xs muted">Open Data for Public Transportation</span></td><td>Giờ tàu thật (thời gian chạy từng chặng), loại tàu, giá vé chính thức giữa hai ga</td><td class="small">API <code>TrainTimetable</code>, <code>TrainType</code>, <code>RailwayFare</code>; chủ yếu vùng Kanto</td><td><span class="tag a">Chờ duyệt key</span></td></tr>
+        <tr><td><b>ODPT</b><br><span class="xs muted">Open Data for Public Transportation</span></td><td>Giờ tàu thật (thời gian chạy từng chặng), loại tàu, giá vé chính thức giữa hai ga</td><td class="small">API <code>TrainTimetable</code>, <code>TrainType</code>, <code>RailwayFare</code>; vùng Tokyo – Yokohama</td><td><span class="tag g">Đã crawl</span></td></tr>
       </tbody>
     </table>
     <div style="margin-top:12px">
@@ -265,7 +265,7 @@
       <div class="card"><span class="tag">rail</span><p class="small" style="margin-top:6px">Tàu chạy sang ga kế tiếp, mỗi chiều là một cạnh.</p></div>
       <div class="card"><span class="tag">transfer</span><p class="small" style="margin-top:6px">Chuyển tuyến trong cùng một ga vật lý.</p></div>
       <div class="card"><span class="tag">walk</span><p class="small" style="margin-top:6px">Đi bộ giữa hai ga khác tên ở gần nhau.</p></div>
-      <div class="card"><span class="tag a">service</span><p class="small" style="margin-top:6px">Tàu nhanh bỏ qua ga, có giờ thật (khi có ODPT).</p></div>
+      <div class="card"><span class="tag a">service</span><p class="small" style="margin-top:6px">Tàu nhanh bỏ qua ga, có giờ thật (từ ODPT).</p></div>
     </div>
     <div class="callout" style="margin-top:18px"><p><b>Kiểm tra:</b> không có cạnh trỏ tới node không tồn tại, mỗi cạnh <code>rail</code> có cạnh ngược, ghi số dòng sau từng bước làm sạch.</p></div>
   </section>
@@ -288,7 +288,7 @@
     <p style="max-width:1050px">Một trang web tĩnh, đọc trực tiếp các file CSV sau bước xử lý, không cần server. Người không đọc được tiếng Nhật vẫn dùng được nhờ romaji.</p>
     <div class="grid g4" style="margin-top:8px">
       <div class="card accent"><h3>1. Tra cứu ga</h3><p>Gõ tên ga (romaji hoặc chữ Nhật) → ga này nối tới những ga nào, theo chiều tàu chạy, thuộc tuyến nào, đi về ga cuối nào.</p></div>
-      <div class="card accent"><h3>2. Tìm đường A → B</h3><p>Nhập hai ga → lộ trình từng chặng: tuyến, hướng chạy, chỗ chuyển tuyến; thời gian, giá vé khi có dữ liệu ODPT.</p></div>
+      <div class="card accent"><h3>2. Tìm đường A → B</h3><p>Nhập hai ga → lộ trình từng chặng: tuyến, hướng chạy, chỗ chuyển tuyến; thời gian, giá vé theo dữ liệu ODPT (tuyến nào có).</p></div>
       <div class="card accent"><h3>3. Xem đồ thị</h3><p>Xem cả mạng trên bản đồ hoặc mạng con quanh một ga; chọn một ga để xem thông tin và kết quả phân tích của ga đó.</p></div>
       <div class="card accent"><h3>4. Mô phỏng sự cố</h3><p>Giả định một ga đóng cửa → ga nào mất liên lạc, ga nào phải đi vòng, bao nhiêu lượt khách liên quan.</p></div>
     </div>
@@ -315,7 +315,7 @@
     <div class="grid g-6-4 fill">
       <figure><img class="shot" src="slide-art/rail-web-route.jpg" width="800" height="500" alt="Trang tìm đường" loading="lazy" /></figure>
       <div class="grid" style="align-content:start">
-        <div class="card"><h3>Tiêu chí</h3><ul class="small"><li>Ít chặng nhất</li><li>Ít chuyển tuyến nhất</li><li>Ngắn nhất theo km đường ray</li><li>Nhanh nhất (khi có giờ tàu ODPT)</li></ul></div>
+        <div class="card"><h3>Tiêu chí</h3><ul class="small"><li>Ít chặng nhất</li><li>Ít chuyển tuyến nhất</li><li>Ngắn nhất theo km đường ray</li><li>Nhanh nhất (theo giờ tàu ODPT)</li></ul></div>
         <div class="card"><h3>Kết quả</h3><p class="small">Từng chặng: tuyến, hướng chạy (về ga cuối nào), số ga, thời gian, giá vé; lộ trình vẽ trên bản đồ.</p></div>
         <div class="card warn"><p class="small">Thời gian, giá vé chỉ hiện khi có dữ liệu chính thức; thiếu thì ghi “chưa có dữ liệu”.</p></div>
       </div>
@@ -355,7 +355,7 @@
         <ul class="small">
           <li>Hoàn thiện đồ thị, chỉnh để tổng ≈ 50k bản ghi.</li>
           <li>Tính các độ đo: degree, betweenness, closeness, cộng đồng Louvain, liên thông.</li>
-          <li>Khi có key ODPT: thêm giờ tàu, loại tàu, giá vé.</li>
+          <li>Ghép giờ tàu, loại tàu, giá vé ODPT (đã crawl) vào đồ thị.</li>
           <li>Hoàn thiện web từ bản mẫu, viết báo cáo.</li>
         </ul>
       </div>

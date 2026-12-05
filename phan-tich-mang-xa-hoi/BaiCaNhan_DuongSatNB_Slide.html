@@ -216,7 +216,7 @@
     <p style="font-size:24px;max-width:900px">Từ dữ liệu ga, tuyến thật → đồ thị có hướng ≈ 52 nghìn bản ghi → độ đo mạng → web tra cứu ga, tìm đường và trực quan hóa.</p>
     <div class="grid g4" style="margin-top:26px;max-width:980px">
       <div class="stat"><div class="n">10.390</div><div class="l">node (ga theo tuyến)</div></div>
-      <div class="stat"><div class="n">42.050</div><div class="l">cạnh có hướng</div></div>
+      <div class="stat"><div class="n">42.131</div><div class="l">cạnh có hướng</div></div>
       <div class="stat"><div class="n">9.075</div><div class="l">ga vật lý</div></div>
       <div class="stat"><div class="n">598</div><div class="l">tuyến · 47 tỉnh</div></div>
     </div>
@@ -259,7 +259,7 @@
       <div class="arr">→</div>
       <div class="step"><div class="no">02 · 02c</div><div class="tt">MLIT N02, S12</div><div class="dd">Công ty, loại tuyến, km ray; số khách mỗi ga</div></div>
       <div class="arr">→</div>
-      <div class="step"><div class="no">03</div><div class="tt">Crawl ODPT</div><div class="dd">Giờ tàu, giá vé (chờ key)</div></div>
+      <div class="step"><div class="no">03</div><div class="tt">Crawl ODPT</div><div class="dd">Giờ tàu, giá vé chính thức</div></div>
       <div class="arr">→</div>
       <div class="step"><div class="no">04 · 04b</div><div class="tt">Dựng đồ thị</div><div class="dd">Node, 4 loại cạnh, romaji</div></div>
       <div class="arr">→</div>
@@ -291,7 +291,7 @@
         <tr><td><b>HeartRails Express API</b><br><span class="xs muted">express.heartrails.com</span></td><td>Tên ga, tuyến, tỉnh, tọa độ, mã bưu chính, ga trước / ga sau (thứ tự trên tuyến)</td><td>Toàn quốc</td><td><span class="tag g">Đã crawl</span></td></tr>
         <tr><td><b>MLIT N02</b> <span class="jp">国土数値情報</span><br><span class="xs ro">Kokudo Sūchi Jōhō</span> <span class="xs vi">(Dữ liệu số đất đai quốc gia, Bộ Đất đai – Hạ tầng – Giao thông NB)</span></td><td>Công ty vận hành, loại tuyến (JR / tư nhân / tàu điện ngầm / monorail…)</td><td>Toàn quốc, giấy phép CC BY 4.0</td><td><span class="tag g">Đã tải & ghép</span></td></tr>
         <tr><td><b>MLIT S12</b> <span class="jp">駅別乗降客数</span><br><span class="xs ro">Eki-betsu Jōkōkyaku-sū</span> <span class="xs vi">(số khách lên xuống theo ga)</span></td><td>Lượt khách lên + xuống mỗi ngày tại từng ga, từng hãng (2011–2024)</td><td>Toàn quốc (91,8% ga có số liệu), CC BY 4.0</td><td><span class="tag g">Đã tải & ghép</span></td></tr>
-        <tr><td><b>ODPT</b><br><span class="xs muted">Open Data for Public Transportation</span></td><td>Giờ tàu thật (thời gian chạy từng chặng), loại tàu, giá vé chính thức giữa hai ga</td><td>Chủ yếu vùng Kanto</td><td><span class="tag a">Code xong · chờ key</span></td></tr>
+        <tr><td><b>ODPT</b><br><span class="xs muted">Open Data for Public Transportation</span></td><td>Giờ tàu thật (thời gian chạy từng chặng), loại tàu, giá vé chính thức giữa hai ga</td><td>Tokyo – Yokohama (21 tuyến có giờ tàu)</td><td><span class="tag g">Đã crawl 05/12/2026</span></td></tr>
       </tbody>
     </table>
     <div class="callout" style="margin-top:22px">
@@ -375,24 +375,27 @@
     <h2>ODPT: giờ tàu, loại tàu, giá vé thật</h2>
     <div class="grid g-6-4 fill">
       <div class="card">
-        <h3>Các API sẽ crawl (cần <code>ODPT_CONSUMER_KEY</code>)</h3>
+        <h3>Các API đã crawl (05/12/2026)</h3>
         <table>
           <tbody>
-            <tr><td><code>odpt:TrainTimetable</code></td><td>Giờ đi từng chuyến → thời gian chạy giữa hai ga dừng liên tiếp = trung vị của mọi chuyến; số chuyến/ngày</td></tr>
+            <tr><td><code>odpt:TrainTimetable</code></td><td>Giờ đi từng chuyến → thời gian chạy giữa hai ga dừng liên tiếp = trung vị mọi chuyến; số chuyến/ngày. Tách truy vấn theo hướng → lịch chạy</td></tr>
             <tr><td><code>odpt:TrainType</code></td><td>Loại tàu: 各停 <span class="ro">kakutei</span> <span class="vi">(dừng mọi ga)</span>, 快速 <span class="ro">kaisoku</span> <span class="vi">(nhanh)</span>, 急行 <span class="ro">kyūkō</span> <span class="vi">(tốc hành)</span>…</td></tr>
-            <tr><td><code>odpt:RailwayFare</code></td><td>Giá vé IC / vé giấy chính thức giữa hai ga</td></tr>
+            <tr><td><code>odpt:RailwayFare</code></td><td>Giá vé IC / vé giấy chính thức giữa hai ga; tách theo ga đi</td></tr>
             <tr><td><code>odpt:Railway</code>, <code>odpt:Station</code></td><td>Thứ tự ga, ghép ga ODPT ↔ HeartRails theo tên + tọa độ</td></tr>
           </tbody>
         </table>
       </div>
       <div class="grid" style="align-content:start">
-        <div class="card warn">
-          <h3>Trạng thái hiện tại</h3>
-          <p>Tài khoản ODPT <b>đang chờ duyệt</b>. Script đã viết sẵn: thiếu key thì in thông báo và thoát, pipeline vẫn chạy.</p>
+        <div class="card accent">
+          <h3>Kết quả</h3>
+          <ul class="small">
+            <li>42 hãng · 94 tuyến · 720 ga · 31 loại tàu.</li>
+            <li>Giờ tàu 21 tuyến → <b>881 cạnh</b> có thời gian (800 rail + 81 <code>service</code>).</li>
+            <li><b>49.182 cặp giá vé</b>, 7 hãng; chuẩn hóa 6 tên ga viết khác (麴町 / 麹町 <span class="ro">Kōjimachi</span>…) → khớp 100%.</li>
+          </ul>
         </div>
-        <div class="card">
-          <h3>Ảnh hưởng</h3>
-          <p>Cột <code>run_time_min</code>, <code>train_types</code>, <code>fares.csv</code> đang trống; cạnh <code>service</code> (tàu nhanh bỏ ga) = 0. Khi có key: chạy 03 → 04 → 05 → 06, web tự hiện dữ liệu mà không sửa code.</p>
+        <div class="card warn">
+          <p class="small">API trả ≤ 1.000 bản ghi / lần, không phân trang (tuyến Asakusa: 1.000 → 1.260 chuyến) → script tự tách truy vấn. JR không có trên ODPT.</p>
         </div>
       </div>
     </div>
@@ -451,8 +454,8 @@
         <tr><td><span class="tag">rail</span></td><td>Tàu chạy từ ga sang ga kế tiếp (từ <code>prev</code>/<code>next</code>), tạo <b>cả hai chiều</b>; mỗi cạnh ghi ga cuối theo hướng chạy (<code>direction_terminal</code>) và khoảng cách km. Nhánh chỉ có một chiều trong dữ liệu được bổ sung cạnh ngược.</td><td class="num">19.594</td></tr>
         <tr><td><span class="tag">transfer</span></td><td>Chuyển tuyến trong cùng một ga vật lý (giữa các node cùng <code>group_id</code>), 2 chiều.</td><td class="num">4.398</td></tr>
         <tr><td><span class="tag">walk</span></td><td>Đi bộ giữa hai ga <b>khác tên</b> cách nhau ≤ 1 km (tính từ tọa độ).</td><td class="num">18.058</td></tr>
-        <tr><td><span class="tag a">service</span></td><td>Tàu nhanh chạy thẳng A → C bỏ qua ga giữa, có thời gian thật — lấy từ ODPT.</td><td class="num">0 <span class="xs muted">(chờ ODPT)</span></td></tr>
-        <tr class="hl"><td colspan="2"><b>Tổng cạnh</b> · cộng 10.390 node = <b>52.440 bản ghi</b> (mục tiêu ≈ 50k)</td><td class="num"><b>42.050</b></td></tr>
+        <tr><td><span class="tag a">service</span></td><td>Tàu nhanh chạy thẳng A → C bỏ qua ga giữa, có thời gian thật — lấy từ ODPT.</td><td class="num">81</td></tr>
+        <tr class="hl"><td colspan="2"><b>Tổng cạnh</b> · cộng 10.390 node = <b>52.521 bản ghi</b> (mục tiêu ≈ 50k)</td><td class="num"><b>42.131</b></td></tr>
       </tbody>
     </table>
     <p class="small muted" style="margin-top:16px">Cột của cạnh: <code>source, target, edge_type, line, distance_km, track_km, km_source, run_time_min, time_source, train_types, trains_per_weekday, direction_terminal</code>. <code>track_km</code> = km theo đường ray thật (MLIT N02, đo dọc ray giữa hai ga kề); <code>distance_km</code> = đường chim bay, dùng cho cạnh đi bộ và 1,1% cạnh tàu chưa ghép được ray.</p>
@@ -471,8 +474,8 @@
             <tr><td>Sau bỏ trống / trùng</td><td class="num">10.390</td></tr>
             <tr><td>Ga vật lý (group_id)</td><td class="num">9.075</td></tr>
             <tr><td>Tuyến có thông tin MLIT</td><td class="num">596 / 598</td></tr>
-            <tr><td>Cạnh có thời gian chính thức</td><td class="num">0 <span class="xs muted">(chờ ODPT)</span></td></tr>
-            <tr><td>Cặp ga có giá vé chính thức</td><td class="num">0 <span class="xs muted">(chờ ODPT)</span></td></tr>
+            <tr><td>Cạnh có thời gian chính thức</td><td class="num">881 <span class="xs muted">(800 rail + 81 service)</span></td></tr>
+            <tr><td>Cặp ga có giá vé chính thức</td><td class="num">49.182 <span class="xs muted">(7 hãng)</span></td></tr>
           </tbody>
         </table>
         <p class="small muted" style="margin-top:10px">Kiểm tra: không có cạnh trỏ tới node không tồn tại; mọi cạnh <code>rail</code> đều có cạnh ngược.</p>
@@ -499,7 +502,7 @@
         <span class="tag">Cấp A · <code>05_calculate_sna.py</code></span>
         <h3 style="margin-top:6px">Ga theo tuyến, có hướng, không trọng số</h3>
         <ul class="small">
-          <li>10.390 node; <b>23.992 cạnh</b> = rail + transfer.</li>
+          <li>10.390 node; <b>24.073 cạnh</b> = rail + service + transfer.</li>
           <li>Bỏ 18.058 cạnh đi bộ (không phải tàu chạy).</li>
           <li>Độ đo: in/out-degree, betweenness, closeness, PageRank, HITS, clustering, SCC/WCC, Louvain.</li>
           <li>Kết quả <code>metrics_nodes.csv</code>, <code>metrics_global.json</code>.</li>
@@ -513,6 +516,7 @@
           <li>Trọng số = <b>km đường ray thật</b> (MLIT N02); đường ngắn nhất bằng Dijkstra.</li>
           <li>Độ đo: degree, betweenness theo <b>bước</b> và theo <b>km</b>, closeness theo bước và theo km.</li>
           <li>Lý do: một chặng Shinkansen 30 km ≠ một chặng tàu thường 1 km.</li>
+          <li>Chỉ dùng cạnh rail, bỏ <code>service</code>: tàu nhanh vẫn chạy trên ray qua ga giữa.</li>
         </ul>
       </div>
     </div>
@@ -533,9 +537,9 @@
       <div class="stat"><div class="n">0,0002</div><div class="l">mật độ (density)</div></div>
       <div class="stat"><div class="n">49</div><div class="l">thành phần liên thông (SCC = WCC)</div></div>
       <div class="stat"><div class="n">94,7%</div><div class="l">node thuộc thành phần lớn nhất (9.842)</div></div>
-      <div class="stat"><div class="n">1,0</div><div class="l">reciprocity (tỉ lệ cạnh có chiều ngược)</div></div>
-      <div class="stat"><div class="n">0,031</div><div class="l">clustering trung bình</div></div>
-      <div class="stat"><div class="n">0,959</div><div class="l">modularity · 122 cộng đồng Louvain</div></div>
+      <div class="stat"><div class="n">0,99996</div><div class="l">reciprocity (tỉ lệ cạnh có chiều ngược)</div></div>
+      <div class="stat"><div class="n">0,033</div><div class="l">clustering trung bình</div></div>
+      <div class="stat"><div class="n">0,960</div><div class="l">modularity · 124 cộng đồng Louvain</div></div>
       <div class="stat"><div class="n">≈ 57</div><div class="l">chặng TB giữa hai ga · ≈ 624 km</div></div>
       <div class="stat"><div class="n">≈ 241</div><div class="l">chặng đường kính · 2.736 km</div></div>
     </div>
@@ -635,16 +639,16 @@
         <p class="small muted" style="margin-top:10px">Top toàn là ga trung tâm Nagoya: tâm hình học của mạng nằm ở vùng Chubu. Tính trên thành phần lớn nhất.</p>
       </div>
       <div class="card">
-        <h3>Louvain: 122 cộng đồng, modularity 0,959</h3>
+        <h3>Louvain: 124 cộng đồng, modularity 0,960</h3>
         <table>
           <thead><tr><th>Cụm</th><th class="num">Số node</th><th>Tỉnh chiếm đa số</th></tr></thead>
           <tbody>
-            <tr><td>#12</td><td class="num">306</td><td>Tokyo (303)</td></tr>
-            <tr><td>#47</td><td class="num">265</td><td>Osaka (241), Nara (24)</td></tr>
-            <tr><td>#41</td><td class="num">254</td><td>Fukuoka (245)</td></tr>
-            <tr><td>#61</td><td class="num">246</td><td>Chiba (167), Tokyo (43)</td></tr>
-            <tr><td>#24</td><td class="num">241</td><td>Hyogo (170), Osaka (71)</td></tr>
-            <tr><td>#13</td><td class="num">230</td><td>Tokyo (180), Saitama (37)</td></tr>
+            <tr><td>#6</td><td class="num">321</td><td>Tokyo (314)</td></tr>
+            <tr><td>#54</td><td class="num">278</td><td>Osaka (277)</td></tr>
+            <tr><td>#7</td><td class="num">240</td><td>Kanagawa (237)</td></tr>
+            <tr><td>#27</td><td class="num">221</td><td>Miyagi (162), Iwate (59)</td></tr>
+            <tr><td>#12</td><td class="num">220</td><td>Aichi (220)</td></tr>
+            <tr><td>#35</td><td class="num">210</td><td>Iwate (129), Akita (58)</td></tr>
           </tbody>
         </table>
         <p class="small muted" style="margin-top:10px">Cộng đồng khớp với <b>vùng đô thị</b> và <b>hệ thống tuyến</b>; vùng lớn như Tokyo bị chia thành nhiều cụm theo hướng tuyến tỏa ra.</p>
@@ -665,11 +669,11 @@
       <div class="card">
         <h3>HITS (hub / authority)</h3>
         <p>Hub = authority cho mọi ga.</p>
-        <p class="small muted">Mọi cạnh đều có chiều ngược nên “ga phát” và “ga nhận” trùng nhau.</p>
+        <p class="small muted">Gần như mọi cạnh có chiều ngược (chỉ 1 / 24.073 không có) nên “ga phát” và “ga nhận” trùng nhau.</p>
       </div>
       <div class="card">
         <h3>Clustering</h3>
-        <p>Trung bình chỉ 0,031.</p>
+        <p>Trung bình chỉ 0,033.</p>
         <p class="small muted">Đường sắt có dạng chuỗi, rất ít tam giác; chỉ dùng để chứng minh cấu trúc chuỗi, không để xếp hạng ga.</p>
       </div>
     </div>
@@ -679,7 +683,7 @@
   <!-- 17. Có hướng? -->
   <section class="slide" data-title="Có hướng hay vô hướng">
     <p class="kicker"><i></i>Thảo luận</p>
-    <h2>Đồ thị có hướng — vì sao reciprocity = 1?</h2>
+    <h2>Đồ thị có hướng — vì sao reciprocity ≈ 1?</h2>
     <table>
       <thead><tr><th style="width:24%">Mô hình</th><th>Cạnh A → B nghĩa là</th><th style="width:24%">Đối xứng?</th></tr></thead>
       <tbody>
@@ -689,8 +693,8 @@
       </tbody>
     </table>
     <div class="grid g2" style="margin-top:18px">
-      <div class="card"><h3>Kết luận đúng</h3><p class="small">Đồ thị được định nghĩa <b>có hướng</b>. Khi gộp cả ngày, tuyến nào có tàu A→B cũng có tàu B→A, nên reciprocity = 1 và độ đo có hướng trùng bản vô hướng. Đây là <b>phát hiện về dữ liệu</b>, không phải bỏ qua hướng.</p></div>
-      <div class="card warn"><h3>Muốn hướng có ý nghĩa</h3><p class="small">Cần giờ tàu thật (<code>odpt:TrainTimetable</code>) để làm mô hình 2–3: hub/authority theo giờ cao điểm, “đến sớm nhất nếu đi lúc 7:30”, temporal closeness.</p></div>
+      <div class="card"><h3>Kết luận đúng</h3><p class="small">Đồ thị được định nghĩa <b>có hướng</b>. Khi gộp cả ngày, tuyến nào có tàu A→B cũng có tàu B→A, nên reciprocity = 0,99996 (chỉ 1 / 24.073 cạnh, một chặng tàu nhanh, không có chiều ngược) và độ đo có hướng vẫn trùng bản vô hướng. Đây là <b>phát hiện về dữ liệu</b>, không phải bỏ qua hướng.</p></div>
+      <div class="card warn"><h3>Muốn hướng có ý nghĩa</h3><p class="small">Dùng giờ tàu thật (<code>odpt:TrainTimetable</code>, đã có 21 tuyến) để làm mô hình 2–3: hub/authority theo giờ cao điểm, “đến sớm nhất nếu đi lúc 7:30”, temporal closeness.</p></div>
     </div>
   </section>
 
@@ -784,9 +788,9 @@
     <div class="grid g-6-4 fill">
       <figure><img class="shot" src="slide-art/rail-web-route.jpg" width="800" height="500" alt="Lộ trình Tokyo đến Himeji: 19 chặng, 1 lần chuyển tuyến, 599,9 km theo đường ray" loading="lazy" /><figcaption>Tokyo → Himeji: 19 chặng, 1 lần chuyển tuyến tại Shin-Osaka, 599,9 km theo đường ray; lộ trình vẽ theo ray thật.</figcaption></figure>
       <div class="grid" style="align-content:start">
-        <div class="card"><h3>Dijkstra, 4 tiêu chí</h3><p class="small">Ít chặng nhất · ít chuyển tuyến nhất · ngắn nhất (km đường ray) · nhanh nhất (chỉ khi có thời gian chính thức).</p></div>
+        <div class="card"><h3>Dijkstra, 4 tiêu chí</h3><p class="small">Ít chặng nhất · ít chuyển tuyến nhất · ngắn nhất (km đường ray) · nhanh nhất (theo giờ tàu ODPT).</p></div>
         <div class="card"><h3>Từng chặng</h3><p class="small">Tuyến, loại tuyến, công ty, hướng về terminal nào, số ga, thời gian, loại tàu, giá vé; vẽ lộ trình lên bản đồ.</p></div>
-        <div class="card warn"><h3>Trung thực với dữ liệu</h3><p class="small">Chặng chưa có dữ liệu ODPT ghi “Chưa có dữ liệu chính thức” và không cộng vào tổng.</p></div>
+        <div class="card warn"><h3>Ví dụ có dữ liệu ODPT</h3><p class="small">Shinjuku → Otemachi: nhanh nhất 11 phút, ¥398; ít chuyển 20 phút, ¥209.</p></div>
       </div>
     </div>
   </section>
@@ -836,7 +840,7 @@
       <div class="card warn">
         <h3>Hạn chế</h3>
         <ul class="small">
-          <li>Chưa có thời gian chạy, loại tàu, giá vé chính thức (chờ ODPT; ODPT cũng chủ yếu phủ Kanto).</li>
+          <li>Giờ tàu, giá vé chính thức chỉ có ở Tokyo – Yokohama (ODPT, chưa có JR); thời gian chỉ là lúc tàu chạy (chưa gồm chờ, đi bộ chuyển tuyến); giá nhiều hãng = cộng giá từng hãng, chưa trừ 乗継割引 <span class="ro">noritsugi waribiki</span> <span class="vi">(giảm giá chuyển hãng)</span>.</li>
           <li>Km đường ray là km thực, khác km tính giá vé (営業キロ <span class="ro">eigyō kiro</span>); 1,1% cạnh tàu vẫn là đường chim bay.</li>
           <li>Mạng tĩnh gộp cả ngày → không thấy được chiều đi theo giờ.</li>
           <li>Betweenness cấp A lấy mẫu k = 300; romaji tự động có thể sai một số địa danh.</li>
@@ -846,7 +850,7 @@
       <div class="card accent">
         <h3>Hướng phát triển</h3>
         <ul class="small">
-          <li>Có key ODPT: chạy 03 → 06, thêm cạnh <code>service</code> (tàu nhanh), thời gian và giá vé thật.</li>
+          <li>Đã crawl ODPT (81 cạnh <code>service</code>, giờ tàu và giá vé thật); tiếp theo: trừ 乗継割引, thêm thời gian chờ và đi bộ chuyển tuyến.</li>
           <li>Mô hình có trọng số theo khung giờ và mạng theo thời gian (temporal): tìm đường theo giờ xuất phát.</li>
           <li>Dữ liệu điểm đi – điểm đến (大都市交通センサス <span class="ro">Daitoshi Kōtsū Census</span>) cho 3 vùng đô thị: tính số người thật sự đi qua ga sự cố.</li>
         </ul>
@@ -861,7 +865,7 @@
     <ul style="max-width:1050px">
       <li><b>Q1:</b> Cầu nối Đông ↔ Tây là cửa ngõ Kyoto (Yamashina, Kyoto) và hành lang San'yo (Okayama, Himeji, Nishi-Akashi) khi đo theo km đường ray; đo theo số chặng thì lệch sang Tokaido Shinkansen.</li>
       <li><b>Q2:</b> Đầu mối trung chuyển: Tokyo (13 tuyến), Omiya, Yokohama, Shinjuku.</li>
-      <li><b>Q3:</b> 122 cộng đồng, modularity 0,96, khớp vùng đô thị. <b>Q4:</b> 94,7% ga liên thông; TB ≈ 57 chặng / 624 km.</li>
+      <li><b>Q3:</b> 124 cộng đồng, modularity 0,96, khớp vùng đô thị. <b>Q4:</b> 94,7% ga liên thông; TB ≈ 57 chặng / 624 km.</li>
       <li><b>Sự cố:</b> ga quan trọng nhất là cửa ngõ duy nhất giữa các vùng — Kokura (Kyushu), Okayama (Shikoku) — không phải ga đông nhất Tokyo.</li>
     </ul>
     <p class="small muted" style="margin-top:20px">Nguồn: HeartRails Express · 国土数値情報 N02, S12 <span class="ro">(Kokudo Sūchi Jōhō)</span>, MLIT, CC BY 4.0 · ODPT · OpenStreetMap. Độ đo tính bằng NetworkX và python-louvain.</p>
