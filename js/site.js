@@ -293,7 +293,8 @@
         return;
       }
       const s = document.createElement("script");
-      s.src = jsSrc;
+      // listings.js đổi mỗi khi thêm bài nhưng URL không đổi → thêm tham số đổi mỗi 5 phút để tránh bản cache cũ
+      s.src = jsSrc + (jsSrc.includes("?") ? "&" : "?") + "t=" + Math.floor(Date.now() / 300000);
       s.async = true;
       s.onload = () => {
         const data = globalThis.__THS_LISTINGS;
