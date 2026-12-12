@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đọc hiểu đồ án: Kết hợp LLM và GNN trong phân tích mạng xã hội</title>
-<meta name="description" content="Tài liệu đọc hiểu đồ án môn Phân tích mạng xã hội: thuật ngữ, ý chính và lời nói cho từng slide, các điểm phải nói đúng mức và câu hỏi có thể gặp.">
+<meta name="description" content="Tài liệu đọc hiểu đồ án môn Phân tích mạng xã hội, hai chế độ: theo thứ tự slide để chuẩn bị trình bày, và đọc hiểu toàn bộ báo cáo theo từng chương.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -123,6 +123,17 @@ body{padding-top:28px}
 .onslide .fg{display:grid;grid-template-columns:56px repeat(5,1fr);gap:4px;align-items:center;font-size:13px;margin:6px 0}.onslide .fg i{height:18px;border-radius:3px;background:#bfd3ea}.onslide .fg i.p{background:#d9682b}
 .onslide .cv-top,.onslide .cv-bot{color:#56606c;font-size:14px}.onslide h1{font-size:20px;margin:6px 0}.onslide h1 em{font-style:normal;color:#d9622b}.onslide .cv-sub{color:#3f6fb5;font-weight:600}
 @media (max-width:700px){.onslide .three{grid-template-columns:1fr}}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.modes button{flex:1 1 220px;cursor:pointer;padding:10px 14px;border-radius:11px;font:700 15px/1.3 inherit;font-family:inherit;color:var(--head);background:linear-gradient(180deg,#fff,#eef3fb);border:1px solid #d3ddeb;box-shadow:0 1px 0 #fff inset,0 2px 5px rgba(40,60,90,.12);text-align:left}
+.modes button small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+.modes button[aria-selected=true]{background:linear-gradient(180deg,#e2f0e8,var(--sage));border-color:#9fcdb5;color:var(--sage2);box-shadow:0 1px 0 #fff inset,0 3px 8px rgba(47,82,67,.18)}
+.mode{display:none}.mode.on{display:block}
+#bc nav a{white-space:normal}
+.bc .gist{margin:6px 0 4px;padding:10px 16px;border-radius:10px;background:var(--mint);border:1px solid #c4e6d4;border-left:6px solid #8fd0ae;font-weight:600}
+.bc .add p{margin:8px 0}.bc .add ul,.bc .add ol{margin:8px 0;padding-left:22px}
+.bc .fig img{max-height:380px}
+h2.chap{margin-top:56px}
+@media (max-width:700px){.slide .body{padding:6px 12px 16px 16px}.slide::before{display:none}.slide>header{flex-wrap:wrap;gap:8px}}
 </style>
 </head>
 
@@ -130,6 +141,8 @@ body{padding-top:28px}
 <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Quay lại</a>
 <main>
 <h1>Đọc hiểu đồ án: Kết hợp LLM và GNN trong phân tích mạng xã hội</h1>
+<div class="modes" role="tablist" aria-label="Chế độ đọc"><button type="button" role="tab" data-m="slide" aria-controls="slide">Theo slide<small>Chuẩn bị trình bày, đi đúng thứ tự 19 slide</small></button><button type="button" role="tab" data-m="bc" aria-controls="bc">Toàn bộ báo cáo<small>Đọc hiểu từng chương, từng mục của báo cáo</small></button></div>
+<div class="mode" id="slide" role="tabpanel">
 <p class="sub">Tài liệu chuẩn bị trình bày, đi theo đúng thứ tự 19 slide của <a href="DoAn_Slide.html">slide trình bày</a>. Mỗi slide có ba phần: <b>Trên slide</b> (slide đang hiện gì), <b>Nói gì</b> (lời nói gợi ý, khoảng 1 phút) và <b>Bổ sung từ báo cáo</b> (chi tiết trong báo cáo mà slide không ghi, dùng khi bị hỏi). Một số slide có thêm ô <b>Nhớ</b>: điều không được nói sai. Mọi số liệu lấy từ báo cáo đồ án; số trong ngoặc ở cột "Mục" là mục của báo cáo.</p>
 <nav><b>Chuẩn bị</b><a href="#tomtat">Tóm tắt một phút</a><a href="#thuatngu">Thuật ngữ</a><a href="#chuy">Những điểm phải nói đúng mức</a>
 <b>Theo slide</b><a href="#s1">1. Tiêu đề</a><a href="#s2">2. Bài toán</a><a href="#s3">3. Câu hỏi nghiên cứu</a><a href="#s4">4. Ba cách dùng LLM</a><a href="#s5">5. Sơ đồ phương pháp</a><a href="#s6">6. Năm nguồn tín hiệu</a><a href="#s7">7. Gộp công bằng</a><a href="#s8">8. Dữ liệu</a><a href="#s9">9. Câu hỏi 1: kết quả</a><a href="#s10">10. Reddit: đọc thận trọng</a><a href="#s11">11. Câu hỏi 2: văn bản và LLM</a><a href="#s12">12. Theo số kết nối</a><a href="#s13">13. Qwen3-Embedding và bge-large</a><a href="#s14">14. Tinh chỉnh LoRA</a><a href="#s15">15. Kích thước LLM</a><a href="#s16">16. Hướng không đạt</a><a href="#s17">17. Kết luận</a><a href="#s18">18. Hạn chế, hướng phát triển</a><a href="#s19">19. Cảm ơn</a>
@@ -351,6 +364,367 @@ body{padding-top:28px}
 </div></section>
 <h2 id="hoi">Câu hỏi có thể gặp</h2><details><summary>Đóng góp &quot;LLM + GNN&quot; cụ thể là gì, khi kết quả tích cực lớn nhất đến từ bge-small?</summary><p>Đồ án đo trung thực: văn bản qua một mô hình ngôn ngữ nhỏ đóng góp lớn; trên bài toán lập trường, bộ nhúng lớn hơn bge-small giúp, nhưng bge-large không xây trên LLM tăng ngang Qwen3-Embedding nên chưa thấy lợi ích riêng của LLM; LLM tinh chỉnh từ 1.5B đến 7B chưa giúp cả hệ. Báo cáo ghi rõ kết luận này chỉ đúng với các cấu hình cụ thể đã thử.</p></details><details><summary>Vậy LLM có giúp không?</summary><p>Chưa thấy lợi ích riêng. Trên TwiUSD-Biden, thêm Qwen3-Embedding tăng ở cả 5 lần chia, nhưng bge-large tăng ngang (+0.60 so với +0.52); ngưỡng cho đối chứng này được đưa lên git trước khi chạy. Trên 5 bộ, thêm mô hình nhúng xây trên LLM không đạt ngưỡng chung; LLM tinh chỉnh, kể cả 7B, chỉ thêm dưới 0.3 điểm.</p></details><details><summary>Vì sao không so với GCN do nhóm tự tinh chỉnh?</summary><p>Báo cáo có so. Reddit: hệ hơn GCN tự tinh chỉnh (69.97) 1.28 điểm và hơn GCN chạy lại khoảng 1.1 điểm, McNemar p &lt; 0.001 ở cả hai giá trị khởi tạo. Cora: hệ thấp hơn (83.05 so với 83.40). Citeseer: GCN 72.84 cao hơn hệ 72.19. Lợi ích của việc gộp so với một GNN đã chỉnh tốt, nếu có, là nhỏ.</p></details><details><summary>Vì sao bỏ MGTAB?</summary><p>Các phép so với RGT trên MGTAB dùng số loại quan hệ khác nhau giữa các phiên bản (hai hoặc bảy loại), khó trình bày thành một so sánh cùng đầu vào. Kết quả vẫn được ghi ở Phụ lục A để người đọc đối chiếu.</p></details><details><summary>Mã nguồn có tiêu chí &quot;vượt GLBench trên ít nhất 4 bộ&quot; nhưng không thấy trong phần chính?</summary><p>Có, ghi ở Phụ lục A. Tiêu chí này đặt khi bộ gộp còn học trên tập kiểm định; sau khi sửa rò rỉ nhãn thì không đạt.</p></details><details><summary>Vì sao không tinh chỉnh LLM trên TwiUSD-Biden?</summary><p>Báo cáo ghi đây là việc chưa làm: LLM tinh chỉnh chỉ chạy trên 4 bộ của GLBench, chưa chạy trên TwiUSD-Biden (mục 5.3, Hạn chế). Đây là hướng tiếp theo gần nhất, và cũng vì vậy không được so mức tăng của mô hình nhúng trên TwiUSD với LLM tinh chỉnh.</p></details><details><summary>Khác gì TAPE, BotMoE?</summary><p>Không khác về ý tưởng tách nguồn. Khác ở cách gộp dự đoán chéo chỉ học trên tập huấn luyện, áp dụng thống nhất trên nhiều bộ mạng xã hội, và phép đo đóng góp của LLM có đối chứng ngẫu nhiên.</p></details><details><summary>Làm sao tránh rò nhãn ở bộ gộp?</summary><p>Mỗi tài khoản trong tập huấn luyện được đoán bởi mô hình chưa thấy nhãn của nó (dự đoán chéo), và bộ gộp chỉ học trên tập huấn luyện. Bản đầu cho bộ gộp học trên tập kiểm định; khi sửa, Cora ở tập mô hình con lúc đó giảm từ 85.12 xuống 81.37.</p></details><details><summary>Nguyên mẫu lớp có rò nhãn không?</summary><p>Nhãn của một nút không vào đặc trưng của chính nó. Nhưng đặc trưng nguyên mẫu dùng cách chia khác với dự đoán chéo, nên có rò rỉ gián tiếp nhỏ; báo cáo ghi là hạn chế và chưa đo.</p></details><details><summary>&quot;Không văn bản&quot; có thật không dùng văn bản?</summary><p>Không mô hình con nào nhận vectơ văn bản, nhưng tập đặc trưng cấu trúc còn một cột độ tương đồng văn bản với lân cận. Vì vậy mức lợi từ văn bản là cận dưới của đóng góp thật.</p></details><details><summary>Bước kiểm tra trên tập kiểm định có phải thêm sau khi thấy kết quả?</summary><p>Có, sau khi thấy Instagram kém GCN trên tập kiểm tra; báo cáo ghi rõ nên Instagram không phải đánh giá độc lập của quy tắc này. Quy tắc áp dụng y hệt cho mọi bộ.</p></details><details><summary>Riêng bậc của nút đoán được Reddit đến đâu?</summary><p>Hồi quy logistic chỉ trên logarit của bậc đạt 65.75% (lớp đông nhất 50.05%); thêm bốn đặc trưng vai trò đạt 66.68%, gần LLaGA 67.19. Vì vậy khoảng cách với GLBench trên Reddit chủ yếu đến từ đặc trưng cấu trúc, nhãn lân cận và việc chọn siêu tham số.</p></details><details><summary>Đã so với mô hình có dùng nhãn lân cận chưa?</summary><p>Có, với Correct &amp; Smooth trên cả sáu bộ. Hệ cao hơn ở Reddit (71.25 so với 62.12, nhưng do lưới đặt trước của C&amp;S không có lựa chọn tắt lan truyền; so với MLP nền của C&amp;S, 68.34, chỉ hơn khoảng 2.9) và Instagram (66.78 so với 65.43); ngang ở bốn bộ còn lại (TwiUSD +0.55, p = 0.10). Trên TwiUSD, riêng lan truyền nhãn đã đưa MLP từ 82.42 lên 91.07.</p></details><details><summary>Fox8 gần 100% có phải do văn bản lộ nhãn?</summary><p>Chưa kết luận được, nhưng không thấy dấu hiệu phụ thuộc vào các câu tự lộ: bỏ 312 bài đăng kiểu "as an AI" của 277 trên 1 140 bot rồi chạy lại vẫn đạt 99.85. Phép thử yếu vì cấu trúc đã gần tách được hai lớp (99% cạnh cùng nhãn, lan truyền nhãn một mình 98.81%). Fox8 không đủ khó để phân biệt phương pháp.</p></details><details><summary>Macro-F1 bao nhiêu?</summary><p>Cresci-15 98.41, Reddit 71.24, Instagram 58.42 (C&amp;S 53.55); Fox8 99.82, BotSim 99.60, TwiUSD 88.64. Instagram thấp hơn độ chính xác khoảng 8 điểm: lớp tài khoản thương mại vẫn khó.</p></details><details><summary>Có thật chạy được trên máy cá nhân?</summary><p>Có. Trên Mac M1 16 GB, hệ chính chạy Reddit (33 434 nút) mất 7 phút 16 giây, tối đa khoảng 1.9 GB; một lần chia TwiUSD-Biden mất 70 giây, khoảng 0.55 GB. Chỉ phần tinh chỉnh LLM ở chương 5 cần GPU (Kaggle 2×T4 cho 1.5B, 3B; 2×RTX 5090 thuê cho 7B).</p></details><details><summary>Kiểm định t trên 5 lần chia có tin được không?</summary><p>Các lần chia có tập huấn luyện chồng lấn nên p có xu hướng thấp hơn thực tế. Báo cáo ghi là hạn chế và nêu thêm bản hiệu chỉnh của Nadeau và Bengio.</p></details><details><summary>Tách nguồn có hơn ghép tất cả vào một mô hình không?</summary><p>So với MLP nhận cùng lúc văn bản, cấu trúc và nhãn lân cận: Reddit +4.21 và Instagram +1.04 (một lần chia, chưa kiểm định), TwiUSD +0.80 và BotSim +0.31 (chưa có ý nghĩa sau hiệu chỉnh, p = 0.13 và 0.22), Cresci-15 và Fox8 ngang. Nhưng MLP ghép đặc trưng nguyên mẫu với cấu trúc và nhãn đạt 70.83 trên Reddit, chỉ kém hệ 0.42: lợi ích chủ yếu là không để vectơ văn bản nhiều chiều lấn át.</p></details><details><summary>Cresci-15 có hơn BotRGCN không?</summary><p>Không phân biệt được: McNemar ở hai giá trị khởi tạo, hai mô hình chỉ khác nhau ở 2 và 7 nút (p = 1.0 và 0.13).</p></details><details><summary>Vì sao LLM tự đoán yếu trên Cora, Citeseer?</summary><p>LLM dùng riêng chỉ đạt 44 đến 62%, kém xa mô hình con có dùng kết nối (khoảng 72 đến 83). Một lý do có thể là mỗi lần học chỉ có khoảng 100 văn bản; đây là giả thuyết, chưa kiểm tra riêng.</p></details>
 <h2 id="vitri">Vị trí trong báo cáo</h2><div class="wrap"><table><tr><th>Nội dung</th><th>Mục trong báo cáo</th></tr><tr><td>Bài toán, lý do chọn đề tài, câu hỏi nghiên cứu, tính mới</td><td>1.1 đến 1.5</td></tr><tr><td>Cơ sở lý thuyết: GNN, lan truyền nhãn, C&amp;S, mô hình nhúng, LoRA, nguyên mẫu lớp</td><td>2.1 đến 2.3</td></tr><tr><td>Ba hướng kết hợp LLM và đồ thị</td><td>2.4</td></tr><tr><td>Phát hiện bot, xác định lập trường, phân loại kiểu người dùng</td><td>2.5</td></tr><tr><td>Bộ dữ liệu, stacking, kiểm định thống kê, khoảng trống nghiên cứu</td><td>2.6 đến 2.9</td></tr><tr><td>Phương pháp: nguồn tín hiệu, mô hình con, bộ gộp, chống rò nhãn, ghi ngưỡng trước (Hình 3.1)</td><td>3.1 đến 3.5</td></tr><tr><td>Dữ liệu, môi trường, mô hình so sánh</td><td>4.1 đến 4.3</td></tr><tr><td>Kết quả câu hỏi 1 (Bảng 4.2), C&amp;S, McNemar, macro-F1</td><td>4.4, 4.5</td></tr><tr><td>Đóng góp của văn bản; theo bậc nút</td><td>5.1, 5.2</td></tr><tr><td>Mô hình nhúng xây trên LLM, đối chứng bge-large</td><td>5.3</td></tr><tr><td>LLM giữ nguyên trọng số, LLM tinh chỉnh, kích thước (Hình 5.1)</td><td>5.4</td></tr><tr><td>Thảo luận; các hướng không thành công</td><td>5.5, 5.6</td></tr><tr><td>Kết luận, hạn chế, hướng phát triển</td><td>Kết luận và hướng phát triển</td></tr><tr><td>Toàn bộ ngưỡng đặt trước và kết quả; MGTAB</td><td>Phụ lục A</td></tr><tr><td>Mã nguồn và siêu tham số</td><td>Phụ lục B</td></tr></table></div>
+</div>
+<div class="mode bc" id="bc" role="tabpanel">
+<p class="sub">Đi lại toàn bộ báo cáo đồ án theo thứ tự chương, mục, bằng lời dễ hiểu. Mỗi mục có <b>Ý chính</b> và <b>Giải thích dễ hiểu</b> kèm số liệu; ô <b>Nhớ</b> ghi điều dễ nói quá. Mọi số liệu lấy từ báo cáo. Muốn chuẩn bị nói theo slide, chọn chế độ <a href="#slide">Theo slide</a>.</p>
+<nav aria-label="Mục lục báo cáo"><b>Đọc trước</b><a href="#bc-dau">Bản đồ báo cáo, cách đọc số</a><b>Mở đầu</b><a href="#bc-mo">Toàn bộ đồ án trong một trang</a><b>Chương 1. Tổng quan</b><a href="#bc-c11">Đặt vấn đề và lý do chọn đề tài</a><a href="#bc-c13">Tổng quan: ba cách dùng LLM trên đồ thị</a><a href="#bc-c14">Hai câu hỏi nghiên cứu và tính mới</a><b>Chương 2. Cơ sở lý thuyết</b><a href="#bc-c21">Đồ thị mạng xã hội và bài toán phân loại nút</a><a href="#bc-c22">Mạng nơ-ron đồ thị, lan truyền nhãn và C&amp;S</a><a href="#bc-c23">Mô hình ngôn ngữ và biểu diễn văn bản</a><a href="#bc-c24">Các hướng kết hợp LLM và đồ thị</a><a href="#bc-c25">Bài toán, dữ liệu và bộ đánh giá chuẩn</a><a href="#bc-c27">Gộp mô hình: stacking và hỗn hợp chuyên gia</a><a href="#bc-c28">Kiểm định thống kê khi so sánh mô hình</a><a href="#bc-c29">Ba khoảng trống nghiên cứu</a><b>Chương 3. Phương pháp đề xuất</b><a href="#bc-c32">Năm nguồn tín hiệu và các mô hình con</a><a href="#bc-c33">Stacking chỉ học trên tập huấn luyện</a><a href="#bc-c34">Chống rò rỉ nhãn và ghi ngưỡng trước khi chạy</a><b>Chương 4. Thực nghiệm và đánh giá</b><a href="#bc-c41">Dữ liệu và thiết lập thực nghiệm</a><a href="#bc-c43">Các mô hình so sánh</a><a href="#bc-c44">Kết quả chính trên sáu bộ</a><a href="#bc-c44r">Reddit: vì sao cao hơn LLaGA, và đọc thận trọng</a><a href="#bc-c44c">So với Correct &amp; Smooth</a><a href="#bc-c45">Kiểm định thống kê và phân tích bổ sung</a><b>Chương 5. Vai trò của văn bản và LLM</b><a href="#bc-c50">Cách chương 5 đo đóng góp</a><a href="#bc-c51">Đóng góp của văn bản</a><a href="#bc-c52">Văn bản giúp nhiều hơn ở nút ít kết nối</a><a href="#bc-c53">Mô hình nhúng xây trên LLM: Qwen3-Embedding và đối chứng bge-large</a><a href="#bc-c54">LLM giữ nguyên trọng số, LLM tinh chỉnh và kích thước</a><a href="#bc-c55">Thảo luận</a><a href="#bc-c56">Các hướng đã thử nhưng không thành công</a><b>Kết luận và hướng phát triển</b><a href="#bc-kl1">Kết quả đạt được</a><a href="#bc-kl2">Hạn chế và hướng phát triển</a><b>Phụ lục</b><a href="#bc-pl">Bảng ngưỡng đặt trước và mã nguồn</a></nav>
+<h2 id="bc-dau">Đọc trước</h2>
+<div class="ok"><p><b>Cách dùng chế độ này.</b> Báo cáo được đi lại từ đầu đến cuối, theo đúng thứ tự chương và mục. Mỗi mục có ba phần: <b>Ý chính</b> (một hai câu để nhớ), <b>Giải thích dễ hiểu</b> (diễn lại bằng lời thường, kèm số liệu) và đôi khi ô <b>Nhớ</b> (điều dễ nói quá). Nhãn ở góc phải mỗi khung là số mục trong báo cáo, để mở báo cáo gốc khi cần.</p></div>
+<h3>Bản đồ báo cáo</h3>
+<div class="wrap"><table><tr><th>Phần</th><th>Trả lời câu hỏi gì</th></tr>
+<tr><td>Mở đầu, Chương 1</td><td>Bài toán là gì, vì sao chọn, nhóm muốn trả lời hai câu hỏi nào, điểm mới ở đâu</td></tr>
+<tr><td>Chương 2</td><td>Kiến thức nền: đồ thị, GNN, mô hình ngôn ngữ, các cách ghép LLM với đồ thị, dữ liệu, cách gộp mô hình, kiểm định thống kê</td></tr>
+<tr><td>Chương 3</td><td>Phương pháp: năm nguồn tín hiệu, gộp bằng stacking, chống rò rỉ nhãn, ghi ngưỡng trước khi chạy</td></tr>
+<tr><td>Chương 4</td><td>Câu hỏi 1: phương pháp so với các kết quả khác trên sáu bộ mạng xã hội</td></tr>
+<tr><td>Chương 5</td><td>Câu hỏi 2 (câu hỏi chính): văn bản và LLM đóng góp bao nhiêu, ở đâu</td></tr>
+<tr><td>Kết luận, Phụ lục</td><td>Trả lời hai câu hỏi, hạn chế, hướng phát triển; bảng các ngưỡng đặt trước; mã nguồn</td></tr></table></div>
+<h3>Cách đọc các con số</h3>
+<ul>
+<li><b>Độ chính xác</b> (%) là tỉ lệ nút trong tập kiểm tra được đoán đúng nhãn. "Tăng 1 điểm" nghĩa là tăng 1 điểm phần trăm, ví dụ 70.00 lên 71.00.</li>
+<li><b>Hoà</b> (bộ có một cách chia): khoảng tin cậy 95% vẫn chứa số so sánh. <b>Ngang</b> (bộ có 5 lần chia): kiểm định không cho khác biệt có ý nghĩa. Cả hai chỉ có nghĩa là <i>không phát hiện được khác biệt</i>, không phải đã chứng minh hai bên bằng nhau.</li>
+<li><b>p</b> là giá trị p của kiểm định; báo cáo coi p &lt; 0.05 là có ý nghĩa thống kê.</li>
+<li><b>Ngưỡng đặt trước</b>: tiêu chí thành công (thường là mức tăng tối thiểu) được ghi vào mã nguồn trước khi chạy. Kết quả chỉ được đọc theo ngưỡng này. Việc ghi trước phần lớn do nhóm tự ghi nhận, và một số ngưỡng được bổ sung sau khi đã thấy một phần kết quả (mục 3.5).</li>
+</ul>
+<h2 class="chap">Mở đầu</h2>
+<section class="slide" id="bc-mo"><header><span class="no">Mở đầu</span><span class="tt">Toàn bộ đồ án trong một trang</span><span class="who">Mục Mở đầu</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Đồ án phân loại tài khoản mạng xã hội bằng cách tách thông tin theo nguồn, mỗi nguồn một mô hình con, rồi gộp lại; đồng thời đo xem văn bản và LLM thực sự giúp bao nhiêu. Kết quả: trong sáu bộ mạng xã hội, vượt rõ mức công bố tốt nhất chỉ trên Reddit; văn bản giúp ích; chưa thấy lợi ích riêng của LLM.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p>Dữ liệu mạng xã hội có hai lớp thông tin: <b>quan hệ</b> (ai theo dõi ai, ai trả lời ai) và <b>nội dung</b> (tiểu sử, bài đăng). GNN khai thác quan hệ, LLM hiểu văn bản, nên từ năm 2023 nhiều nhóm tìm cách ghép hai loại mô hình này.</p>
+<p>Đồ án làm bài toán <b>phân loại nút</b>: đoán một tài khoản là bot hay người, ủng hộ hay phản đối, người dùng thường hay thương mại. Trong ba cách dùng LLM trên đồ thị, nhóm chọn cách <b>LLM chỉ làm giàu thông tin văn bản</b>; quyết định cuối cùng do các mô hình đồ thị và bộ gộp đảm nhận. Mục tiêu có hai phần: một phương pháp đủ nhẹ để chạy trên máy cá nhân mà vẫn cạnh tranh với kết quả đã công bố, và đo rõ LLM đóng góp bao nhiêu.</p>
+<p>Kết quả tóm tắt:</p>
+<ul><li><b>Câu hỏi 1</b>: trên Reddit cao hơn mức tốt nhất trong GLBench (khoảng tin cậy không chứa số công bố), nhưng chỉ hơn GCN do nhóm tự chọn siêu tham số khoảng 1.1 đến 1.3 điểm. Năm bộ còn lại: hoà với số công bố hoặc ngang các mô hình nhóm chạy lại.</li>
+<li><b>Câu hỏi 2</b>, ba kết quả: (1) văn bản qua một mô hình ngôn ngữ nhỏ giúp tăng ở cả năm bộ được phân tích, trung bình 2.8 điểm trên ba mạng xã hội, gần 9 điểm khi tính cả hai mạng trích dẫn, và theo phân tích mô tả giúp nhiều hơn ở nút gần như không có kết nối (trừ Reddit); (2) thêm mô hình nhúng xây trên LLM (Qwen3-Embedding-0.6B) giúp TwiUSD-Biden tăng ở cả năm lần chia, 0.52 điểm (0.87 khi có câu hướng dẫn), nhưng bge-large không xây trên LLM cũng tăng 0.60, nên chưa thấy phần lợi riêng của LLM; đây là kết quả khám phá trên một bộ; (3) trên bốn bộ của GLBench, LLM dạng sinh (Qwen2.5, Llama) chỉ thêm 0.08 đến 0.27 điểm so với hệ đã có văn bản, dù làm bộ phân loại hay nguồn đặc trưng, được tinh chỉnh, tăng từ 1.5 lên 7 tỷ tham số hay đưa vào trong GNN (cách cuối chỉ thử trên Instagram và Reddit).</li></ul></div>
+<div class="warn"><b>Nhớ:</b> Phương pháp không vượt mọi kết quả: chỉ vượt rõ trên Reddit. Và &quot;chưa thấy lợi ích riêng của LLM&quot; khác với &quot;LLM vô dụng&quot;.</div>
+</div></section>
+<h2 class="chap">Chương 1. Tổng quan</h2>
+<section class="slide" id="bc-c11"><header><span class="no">Chương 1</span><span class="tt">Đặt vấn đề và lý do chọn đề tài</span><span class="who">Mục 1.1, 1.2</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Mỗi tài khoản vừa là một điểm trong mạng quan hệ vừa chứa nội dung. GNN và LLM bổ sung cho nhau, nhưng thông tin có ích nằm ở chỗ khác nhau tuỳ bộ dữ liệu.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p>Nhiều bài toán mạng xã hội đưa được về phân loại nút: tài khoản do người hay máy điều khiển, người dùng ủng hộ hay phản đối, cá nhân hay thương mại. GNN (GCN, GraphSAGE, GAT, R-GCN) học từ lân cận nhưng chỉ dùng được văn bản khi văn bản đã thành vectơ; LLM hiểu văn bản nhưng không thấy đồ thị.</p>
+<p>Quan sát quan trọng: <b>tín hiệu tốt nhất khác nhau theo bộ</b>. Ở BotSim là độ giống văn bản với văn bản điển hình của từng lớp; ở Cresci-15 là quan hệ theo dõi và bạn bè (BotRGCN); ở Reddit là cấu trúc mạng. Nếu ghép tất cả vào một GNN, vectơ văn bản hàng trăm chiều dễ lấn át các tín hiệu ít chiều; nhóm thử cách này trên Reddit và không thấy tốt hơn cách gộp đơn giản. Từ đó có hai câu hỏi: tách theo nguồn rồi gộp có tốt hơn không, và LLM đóng góp bao nhiêu.</p>
+<p><b>Lý do chọn đề tài</b>: các bài toán này gắn với vấn đề thực tế (bot làm sai lệch thông tin, lập trường ảnh hưởng cách thông tin lan truyền) và có cả cấu trúc lẫn văn bản. Ngoài ra, khi tái lập, nhóm thấy mô hình nền GCN trong GLBench có thể đạt cao hơn khá nhiều khi đổi bộ mã hoá văn bản và chọn lại siêu tham số, và ít công trình dùng nhánh đối chứng để tách riêng phần đóng góp của LLM.</p></div>
+</div></section>
+<section class="slide" id="bc-c13"><header><span class="no">Chương 1</span><span class="tt">Tổng quan: ba cách dùng LLM trên đồ thị</span><span class="who">Mục 1.3</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Đồ án thuộc nhóm &quot;LLM làm giàu thông tin cho nút&quot;. Một phát hiện sớm: GCN của GLBench có thể tăng từ 63.19 lên 69.97 trên Reddit khi đổi bộ mã hoá văn bản và chọn lại siêu tham số.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p>Theo cách chia của Li và cộng sự, có ba nhóm: (1) LLM làm giàu thông tin cho nút rồi GNN dự đoán; (2) LLM trực tiếp dự đoán, như LLaGA; (3) căn chỉnh biểu diễn của LLM với GNN, như GLEM. Đồ án thuộc nhóm (1).</p>
+<p>Nhóm thấy ba điểm còn thiếu: phần lớn phương pháp đưa mọi tín hiệu qua một mô hình; mô hình so sánh thường không ghi rõ cách chọn siêu tham số và ít kèm kiểm định; phần đóng góp của LLM ít được tách riêng.</p>
+<p>Để kiểm tra điểm thứ hai, nhóm tự chọn siêu tham số cho một GCN hai tầng trên vectơ bge-small: đạt <b>69.97</b> trên Reddit, trong khi GCN trong GLBench chỉ đạt <b>63.19</b> và phương pháp tốt nhất trong GLBench đạt <b>67.19</b> (phần chênh gồm cả tác dụng của việc đổi sang bge-small). Trên Cora, GCN của nhóm đạt 83.40, cao hơn mức tốt nhất 82.11 của GLBench. Vì vậy đồ án so với <i>cả</i> số công bố <i>lẫn</i> GNN do nhóm tự tinh chỉnh.</p>
+<p>Lưu ý từ ngữ: "tinh chỉnh một GNN" là chọn siêu tham số trên tập kiểm định; "tinh chỉnh một LLM" là huấn luyện thêm trọng số (fine-tune).</p></div>
+</div></section>
+<section class="slide" id="bc-c14"><header><span class="no">Chương 1</span><span class="tt">Hai câu hỏi nghiên cứu và tính mới</span><span class="who">Mục 1.4, 1.5</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Câu hỏi 1: tách tín hiệu theo nguồn rồi gộp có vượt GNN đã tinh chỉnh và kết quả công bố không. Câu hỏi 2 (chính): văn bản và LLM đóng góp bao nhiêu, ở đâu. Tính mới nằm ở cách thực hiện, cách đánh giá và phân tích LLM, không phải ở ý tưởng gộp.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p><b>Câu hỏi 2</b> được đo theo từng bước: đóng góp của văn bản trên toàn bộ dữ liệu và theo số kết nối của nút; rồi lần lượt mô hình nhúng xây trên LLM (có và không có câu hướng dẫn), LLM giữ nguyên trọng số, LLM tinh chỉnh, LLM tăng kích thước, LLM đưa vào trong GNN.</p>
+<p><b>Tính mới</b>. Huấn luyện mô hình riêng trên từng loại thông tin rồi gộp không phải ý tưởng mới (TAPE, BotMoE đã làm). Báo cáo nêu ba điểm:</p>
+<ol><li><b>Cách thực hiện</b>: tập mô hình con theo tối đa năm nguồn, gộp bằng stacking dự đoán chéo với bộ gộp chỉ học trên tập huấn luyện, áp dụng thống nhất trên nhiều bộ. Vì một số MLP dùng chung nhiều nguồn và nhóm chưa bỏ lần lượt từng nguồn, đây <i>chưa phải</i> phép đo đóng góp riêng của từng nguồn.</li>
+<li><b>Cách đánh giá</b>: sáu bộ về bot, lập trường, loại người dùng; so với cả số công bố lẫn mô hình chạy lại trên cùng cách chia; phần lớn kết luận chương 4 có kiểm định hoặc khoảng tin cậy.</li>
+<li><b>Phân tích LLM</b> qua nhiều mức độ sử dụng; phần lớn cấu hình có nhánh đối chứng ngẫu nhiên để phân biệt cải thiện thật với dao động do bộ gộp.</li></ol></div>
+<div class="warn"><b>Nhớ:</b> Không nhận &quot;ý tưởng gộp nhiều mô hình là mới&quot;. Điểm mới là cách làm thống nhất, cách đánh giá có kiểm định và phân tích LLM có đối chứng.</div>
+</div></section>
+<h2 class="chap">Chương 2. Cơ sở lý thuyết</h2>
+<section class="slide" id="bc-c21"><header><span class="no">Chương 2</span><span class="tt">Đồ thị mạng xã hội và bài toán phân loại nút</span><span class="who">Mục 2.1</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Mạng xã hội là đồ thị: nút là tài khoản, cạnh là quan hệ. Vai trò của nút đo bằng bậc, PageRank, hệ số phân cụm, k-core. Tính đồng chất cho biết lân cận có cùng nhãn hay không.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ul><li><b>Đồ thị có thuộc tính văn bản</b>: mỗi nút gắn một đoạn văn bản (tiểu sử, bài đăng, tóm tắt bài báo). Thuộc tính số như số người theo dõi, tuổi tài khoản gọi là <b>đặc trưng hồ sơ</b>. Khi cạnh có nhiều loại (theo dõi, bạn bè) thì là đồ thị nhiều quan hệ.</li>
+<li><b>Vai trò của nút</b> (dùng làm nguồn "cấu trúc" ở chương 3): <b>bậc</b> = số kết nối; <b>PageRank</b>: nút quan trọng nếu được nhiều nút quan trọng trỏ tới; <b>hệ số phân cụm</b>: tỉ lệ các cặp bạn của nút cũng là bạn nhau; <b>k-core</b>: nút ở lõi hay rìa mạng; <b>độ trung tâm vectơ riêng</b>.</li>
+<li><b>Tính đồng chất</b> (homophily): tỉ lệ cạnh nối hai nút cùng nhãn. Gần 1 thì GCN và lan truyền nhãn làm tốt; thấp thì đồ thị dị chất, khi đó GNN thông thường có thể kém cả MLP không dùng cấu trúc.</li>
+<li><b>Bán giám sát truyền dẫn</b>: thấy toàn bộ đồ thị, kể cả nút kiểm tra, chỉ giấu nhãn của nút kiểm tra. Vì thứ hạng giữa các GNN có thể đổi hẳn khi chỉ dùng một lần chia, đồ án chạy nhiều lần chia khi bộ dữ liệu cho phép.</li>
+<li><b>Chỉ số</b>: độ chính xác là chính; <b>macro-F1</b> phản ánh lớp ít nút tốt hơn. Ở bộ mất cân bằng, độ chính xác phải đọc cùng mức "đoán tất cả là lớp đông nhất".</li></ul></div>
+</div></section>
+<section class="slide" id="bc-c22"><header><span class="no">Chương 2</span><span class="tt">Mạng nơ-ron đồ thị, lan truyền nhãn và C&amp;S</span><span class="who">Mục 2.2</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">GNN cho mỗi nút nhận và gộp thông tin từ lân cận qua nhiều tầng. Lan truyền nhãn và Correct &amp; Smooth khai thác nhãn lân cận mà không cần GNN.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p><b>Truyền thông điệp</b>: ở mỗi tầng, nút nhận thông điệp từ lân cận, gộp lại, cập nhật biểu diễn; sau L tầng, nút có thông tin từ các nút cách nó tối đa L bước.</p>
+<div class="wrap"><table><tr><th>Mô hình</th><th>Ý tưởng</th><th>Vai trò trong đồ án</th></tr>
+<tr><td>GCN</td><td>Lấy trung bình có trọng số trên lân cận (có cạnh tự nối)</td><td>Mô hình con chính trên văn bản; mô hình so sánh</td></tr>
+<tr><td>GraphSAGE</td><td>Ghép biểu diễn của chính nút với phần gộp từ lân cận lấy mẫu</td><td>Mô hình so sánh</td></tr>
+<tr><td>GAT</td><td>Học trọng số riêng cho từng cạnh bằng cơ chế chú ý</td><td>Mô hình so sánh</td></tr>
+<tr><td>R-GCN (lõi của BotRGCN)</td><td>Trọng số riêng cho từng loại quan hệ</td><td>Nguồn "loại quan hệ" trên Cresci-15</td></tr>
+<tr><td>Lan truyền nhãn</td><td>Nhãn lan dần từ nút đã biết sang lân cận; không có tham số học</td><td>Nguồn "nhãn lân cận"</td></tr>
+<tr><td>Correct &amp; Smooth</td><td>Mô hình không dùng đồ thị, rồi sửa sai số và làm mượt theo đồ thị</td><td>Mô hình so sánh có dùng nhãn lân cận</td></tr></table></div></div>
+</div></section>
+<section class="slide" id="bc-c23"><header><span class="no">Chương 2</span><span class="tt">Mô hình ngôn ngữ và biểu diễn văn bản</span><span class="who">Mục 2.3</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Văn bản được biến thành vectơ bằng mô hình nhúng (bge-small, khoảng 33 triệu tham số, 384 chiều). LLM được tinh chỉnh tiết kiệm bằng LoRA/QLoRA. Nguyên mẫu lớp nén vectơ dài thành vài con số.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ul><li><b>Transformer</b> là nền của các mô hình ngôn ngữ hiện nay. BERT đọc hai chiều (phần mã hoá); GPT đoán token tiếp theo (phần giải mã). "LLM" thường chỉ mô hình giải mã từ hàng tỷ tham số. Đồ án dùng hai họ: <b>Qwen2.5</b> và <b>Llama 3</b> (bản Llama-3.2-3B).</li>
+<li><b>Mô hình nhúng câu</b> cho mỗi đoạn văn một vectơ độ dài cố định, hai câu cùng nghĩa thì vectơ gần nhau. <b>bge-small</b> là mô hình nhúng chính. Mô hình nhúng xây từ LLM như <b>Qwen3-Embedding</b> (bản 0.6 tỷ tham số) nhận thêm <b>câu hướng dẫn nhiệm vụ</b>, nên cùng một văn bản có thể cho vectơ khác nhau tuỳ nhiệm vụ.</li>
+<li><b>LoRA</b>: giữ nguyên trọng số gốc, chỉ học thêm một phần nhỏ (hạng thấp; đồ án dùng hạng 16). <b>QLoRA</b>: thêm việc nén trọng số gốc xuống 4 bit để tiết kiệm bộ nhớ. Đồ án dùng LoRA cho Qwen2.5-1.5B và 3B, QLoRA cho 7B.</li>
+<li><b>Nguyên mẫu lớp</b>: trung bình vectơ của các ví dụ thuộc một lớp. Đồ án đo độ tương đồng cosin giữa vectơ của nút và nguyên mẫu từng lớp, nén hàng trăm chiều thành C con số (C = số lớp).</li></ul></div>
+</div></section>
+<section class="slide" id="bc-c24"><header><span class="no">Chương 2</span><span class="tt">Các hướng kết hợp LLM và đồ thị</span><span class="who">Mục 2.4</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Phần lớn công trình đưa mọi tín hiệu qua một mô hình hoặc cho hai mô hình học lẫn nhau; trong bảng tóm tắt chỉ TAPE gộp nhiều mô hình huấn luyện riêng (ngoài bảng còn BotMoE). ENGINE và LLaGA là hai mốc so sánh trên Instagram và Reddit.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Công trình</th><th>Vai trò LLM</th><th>Liên quan đến đồ án</th></tr>
+<tr><td>Chen và cộng sự (2023)</td><td>Làm giàu, dự đoán</td><td>Chỉ cần vectơ của một mô hình nhúng câu tốt là GNN đã tăng rõ; vectơ từ LLM giải mã không tốt hơn rõ</td></tr>
+<tr><td>TAPE (2024)</td><td>Làm giàu</td><td>LLM viết lời giải thích; ba GNN trên ba loại đặc trưng, lấy trung bình. Gần ý tưởng tách nguồn nhưng cả ba nguồn đều từ văn bản</td></tr>
+<tr><td>ENGINE (2024)</td><td>Làm giàu</td><td>Mạng phụ có GNN gắn cạnh LLM giữ nguyên trọng số; tốt nhất trên Instagram trong GLBench</td></tr>
+<tr><td>GraphAdapter (2024)</td><td>Dự đoán</td><td>GNN nhỏ làm bộ chuyển đổi cho LLM; công bố bộ Instagram và Reddit</td></tr>
+<tr><td>GraphGPT (2024)</td><td>Dự đoán</td><td>Đưa biểu diễn đồ thị vào không gian token của LLM</td></tr>
+<tr><td>LLaGA (2024)</td><td>Dự đoán</td><td>Sắp lân cận thành chuỗi theo khuôn mẫu, chiếu vào LLM; tốt nhất trên Reddit trong GLBench</td></tr>
+<tr><td>GLEM (2023)</td><td>Căn chỉnh</td><td>Huấn luyện xen kẽ LLM và GNN bằng nhãn giả; tốn chi phí</td></tr></table></div>
+<p>Nhóm "LLM trực tiếp dự đoán" có chi phí lớn. BotMoE (ngoài bảng) cũng gộp các chuyên gia riêng cho hồ sơ, văn bản và đồ thị.</p></div>
+</div></section>
+<section class="slide" id="bc-c25"><header><span class="no">Chương 2</span><span class="tt">Bài toán, dữ liệu và bộ đánh giá chuẩn</span><span class="who">Mục 2.5, 2.6</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Ba loại bài toán: phát hiện bot, xác định lập trường, phân loại kiểu người dùng. GLBench là bộ chuẩn cung cấp số so sánh cho Cora, Citeseer, Instagram, Reddit.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ul><li><b>Phát hiện bot</b>: từ đặc trưng tài khoản chuyển sang khai thác cấu trúc mạng (BotRGCN, RGT). Fox8-23 là một mạng bot thật, hơn một nghìn tài khoản dùng ChatGPT; BotSim-24 là mạng bot do LLM điều khiển trong mô phỏng. Hai bộ này có văn bản trôi chảy gần như người thật.</li>
+<li><b>Xác định lập trường</b> ở mức người dùng: kết nối là tín hiệu quan trọng vì người ta hay tương tác với người cùng quan điểm. TwiUSD là bộ về bầu cử Mỹ; đồ án dùng phần lập trường với Biden.</li>
+<li><b>Kiểu người dùng</b>: Instagram (thường hay thương mại, văn bản là tiểu sử), Reddit (phổ biến hay thường, văn bản là các bài đăng gần nhất).</li>
+<li><b>GLBench</b> so các phương pháp LLM trên đồ thị theo cùng cách chia; trong thiết lập có giám sát, nhóm "làm giàu thông tin" ổn định nhất.</li>
+<li><b>Cora, Citeseer</b>: mạng trích dẫn (nút là bài báo có tiêu đề và tóm tắt, nhãn là chủ đề), đồng chất cao, rất ít nhãn (20 nút mỗi lớp). Đồ án dùng ở chương 5 <b>để đối chiếu với các mạng xã hội</b>.</li></ul></div>
+</div></section>
+<section class="slide" id="bc-c27"><header><span class="no">Chương 2</span><span class="tt">Gộp mô hình: stacking và hỗn hợp chuyên gia</span><span class="who">Mục 2.7</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Stacking học một bộ gộp trên dự đoán của các mô hình con. Bộ gộp phải học trên dự đoán cho dữ liệu mà mô hình con chưa thấy, nếu không mô hình học thuộc nhãn sẽ trông đáng tin nhất.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p><b>Stacking</b>: bộ gộp (ở đây là hồi quy logistic) nhận xác suất dự đoán của các mô hình con và học cách cân nhắc. Cách làm tiêu chuẩn để bộ gộp không bị lừa là <b>dự đoán chéo K phần</b>. Trên đồ thị điều này khó hơn, vì nhãn của một nút có thể lọt vào dự đoán của nút khác qua cạnh (ví dụ qua lan truyền nhãn). Cách chọn dần mô hình theo tập kiểm định (Caruana) thì dễ quá khớp khi tập này nhỏ.</p>
+<p><b>Hỗn hợp chuyên gia</b>: một mạng điều phối cho trọng số khác nhau theo từng đầu vào. BotMoE huấn luyện chuyên gia và mạng điều phối cùng nhau. Đồ án có thử bộ gộp có trọng số khác nhau theo bậc nút (không thành công, mục 5.6).</p></div>
+</div></section>
+<section class="slide" id="bc-c28"><header><span class="no">Chương 2</span><span class="tt">Kiểm định thống kê khi so sánh mô hình</span><span class="who">Mục 2.8</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Có 5 lần chia thì dùng kiểm định t ghép cặp (hiệu chỉnh Nadeau và Bengio được áp dụng thêm ở mục 4.5 và 5.3). Chỉ có một cách chia thì dùng khoảng tin cậy bootstrap; hai mô hình trên cùng tập kiểm tra thì dùng McNemar.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Công cụ</th><th>Dùng khi nào</th><th>Đọc thế nào</th></tr>
+<tr><td>Kiểm định t ghép cặp</td><td>Có kết quả hai mô hình trên cùng n lần chia</td><td>Xét chênh lệch ở từng lần chia; p &lt; 0.05 là có ý nghĩa</td></tr>
+<tr><td>Hiệu chỉnh Nadeau và Bengio</td><td>Các lần chia dùng chung dữ liệu huấn luyện</td><td>t thường cho p thấp hơn thực tế; hiệu chỉnh làm p lớn lên</td></tr>
+<tr><td>Bootstrap</td><td>Chỉ có một cách chia chính thức</td><td>Khoảng tin cậy 95% chỉ phản ánh sự ngẫu nhiên của tập kiểm tra</td></tr>
+<tr><td>McNemar (dạng chính xác)</td><td>Hai mô hình dự đoán trên cùng các nút kiểm tra</td><td>Đếm số nút chỉ mô hình này đúng và chỉ mô hình kia đúng</td></tr>
+<tr><td>Bonferroni</td><td>Làm nhiều phép so sánh</td><td>Chia mức ý nghĩa cho số phép so</td></tr></table></div>
+<p>Kiểm định Wilcoxon không dùng làm căn cứ chính vì với 5 cặp, p nhỏ nhất có thể là 0.0625.</p></div>
+</div></section>
+<section class="slide" id="bc-c29"><header><span class="no">Chương 2</span><span class="tt">Ba khoảng trống nghiên cứu</span><span class="who">Mục 2.9</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Ba khoảng trống ứng với ba chương: đưa mọi tín hiệu vào một mô hình (chương 3), mô hình so sánh chưa được chọn siêu tham số kỹ và ít kiểm định (chương 4), đóng góp riêng của LLM chưa được tách (chương 5).</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ol><li>Phần lớn phương pháp đưa mọi tín hiệu vào một mô hình, trong khi cấu trúc, nhãn lân cận và đặc trưng nút có ích theo cách khác nhau tuỳ bộ. Các phương pháp gộp nhiều nguồn đã có nhưng chưa được đánh giá thống nhất trên nhiều loại bài toán mạng xã hội.</li>
+<li>Mô hình so sánh có thể chưa được chọn siêu tham số kỹ, làm sai thứ hạng (như ví dụ GCN ở mục 1.3); kết quả công bố hiếm khi kèm kiểm định.</li>
+<li>Chen và cộng sự thấy một mô hình nhúng câu nhỏ đã cho phần lớn lợi ích, nhưng LLM lớn hơn, được tinh chỉnh hay được cho biết nhiệm vụ thêm được bao nhiêu trên dữ liệu mạng xã hội vẫn chưa rõ.</li></ol></div>
+</div></section>
+<h2 class="chap">Chương 3. Phương pháp đề xuất</h2>
+<section class="slide" id="bc-c32"><header><span class="no">Chương 3</span><span class="tt">Năm nguồn tín hiệu và các mô hình con</span><span class="who">Mục 3.1, 3.2</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Thông tin được tách thành tối đa năm nguồn: văn bản, độ tương đồng với nguyên mẫu lớp, cấu trúc mạng, nhãn lân cận, loại quan hệ (chỉ Cresci-15). Hệ chính chỉ dùng bge-small; các mô hình con có LLM chỉ xuất hiện ở chương 5.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p><b>Bài toán</b>: đồ thị có N nút; mỗi nút có thể có văn bản và đặc trưng hồ sơ; tập nút chia thành huấn luyện (biết nhãn), kiểm định (chọn siêu tham số) và kiểm tra (báo cáo kết quả).</p>
+<figure class="fig"><img src="doan-ptmxh/hinh_quytrinh.webp" width="1745" height="902" alt="Sơ đồ quy trình gộp các mô hình con theo nguồn tín hiệu" loading="lazy"></figure>
+<div class="wrap"><table><tr><th>Nguồn</th><th>Nội dung</th><th>Mô hình con</th></tr>
+<tr><td>1. Văn bản</td><td>Mã hoá bằng bge-small thành vectơ 384 chiều (Cresci-15 dùng vectơ có sẵn của bộ)</td><td>GCN trên văn bản; MLP nhận thêm cấu trúc và nhãn lân cận</td></tr>
+<tr><td>2. Nguyên mẫu lớp</td><td>Độ tương đồng cosin giữa vectơ của nút (lan truyền 0, 1, 2 bước) và nguyên mẫu từng lớp. Chỉ từ 6 đến khoảng 100 đặc trưng thay cho hàng trăm, hàng nghìn chiều, để văn bản không lấn át tín hiệu khác</td><td>GCN; MLP nhận thêm cấu trúc và nhãn lân cận</td></tr>
+<tr><td>3. Cấu trúc</td><td>Bậc, bậc trung bình của lân cận, hệ số phân cụm, PageRank, k-core, độ trung tâm vectơ riêng; bậc vào, bậc ra, tỉ lệ cạnh hai chiều; đặc trưng hồ sơ ở bộ Twitter; thêm một cột độ tương đồng văn bản với lân cận</td><td>MLP</td></tr>
+<tr><td>4. Nhãn lân cận</td><td>Lan truyền nhãn; nhãn của phần đang dự đoán luôn bị che</td><td>Lan truyền nhãn</td></tr>
+<tr><td>5. Loại quan hệ</td><td>Chỉ Cresci-15: theo dõi và bạn bè</td><td>BotRGCN</td></tr></table></div>
+<p>Chương 5 thêm bốn loại mô hình con dùng LLM: GCN và MLP trên nguyên mẫu tính từ tầng ẩn Llama-3.2-3B giữ nguyên trọng số; GCN trên vectơ Qwen3-Embedding (có hoặc không có câu hướng dẫn); Qwen2.5 tinh chỉnh bằng LoRA để phân loại trực tiếp từ văn bản; GCN nhận thêm xác suất dự đoán của LLM tinh chỉnh.</p></div>
+<div class="warn"><b>Nhớ:</b> Hệ chính ở chương 4 không có LLM; chỉ có bge-small. LLM chỉ dùng trong phân tích ở chương 5.</div>
+</div></section>
+<section class="slide" id="bc-c33"><header><span class="no">Chương 3</span><span class="tt">Stacking chỉ học trên tập huấn luyện</span><span class="who">Mục 3.3</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Mỗi mô hình con được huấn luyện 5 lần, mỗi lần bỏ ra một phần tập huấn luyện, để mọi nút huấn luyện có một dự đoán &quot;chưa thấy nhãn&quot; (dự đoán chéo). Bộ gộp học trên các dự đoán này. Có thêm một bước kiểm tra: nếu bộ gộp kém mô hình con tốt nhất trên tập kiểm định thì dùng mô hình con đó.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ul><li>Tập huấn luyện chia 5 phần cùng tỉ lệ nhãn. Nút thuộc phần k nhận dự đoán từ mô hình không học phần k. Nút kiểm định và kiểm tra nhận trung bình của cả 5 mô hình.</li>
+<li>Bộ gộp là hồi quy logistic, <b>không học trọng số trên tập kiểm định</b>. Tập kiểm định chỉ dùng để chọn hệ số chuẩn hoá của bộ gộp, chọn giữa bộ gộp và mô hình con tốt nhất, và chọn số epoch khi tinh chỉnh LLM.</li>
+<li><b>Bước kiểm tra</b> chọn mô hình con thay bộ gộp ở cả 3 giá trị khởi tạo của Instagram, 4/5 lần chia của Fox8, 1/5 của BotSim, 2/5 của TwiUSD (ở mỗi lần chia này chỉ xảy ra ở một trong hai giá trị khởi tạo); ở chương 5 có thêm Citeseer.</li></ul></div>
+<div class="warn"><b>Nhớ:</b> Bước kiểm tra được thêm sau khi thấy bộ gộp kém GCN trên văn bản ở tập kiểm tra Instagram, nên kết quả Instagram không phải đánh giá độc lập của quy tắc này.</div>
+</div></section>
+<section class="slide" id="bc-c34"><header><span class="no">Chương 3</span><span class="tt">Chống rò rỉ nhãn và ghi ngưỡng trước khi chạy</span><span class="who">Mục 3.4, 3.5</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Phiên bản đầu học bộ gộp trên tập kiểm định, tức dùng thêm nhãn mà mô hình so sánh không dùng; sửa lại thì Cora giảm từ 85.12 xuống 81.37. Các thí nghiệm có ngưỡng thành công ghi trong mã nguồn trước khi chạy, phần lớn do nhóm tự ghi nhận, và một số ngưỡng được bổ sung sau khi đã thấy một phần kết quả.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p><b>Rò rỉ nhãn.</b> Ở Cora, tập kiểm định có 500 nhãn so với 140 nhãn huấn luyện, nên học bộ gộp trên tập kiểm định là lợi thế không công bằng. Sau khi sửa, mức tăng trên Cora không còn: 85.12 xuống 81.37 (phiên bản thử nghiệm ban đầu, không so trực tiếp với bảng chương 5). Mọi kết quả trong báo cáo dùng phiên bản đã sửa. Nguyên mẫu lớp, nhãn lân cận và lan truyền nhãn cũng được che theo phần. Còn một dạng <b>rò rỉ gián tiếp, nhỏ</b>: các đặc trưng này dùng cách chia phần cố định khác với 5 phần của dự đoán chéo, nên nhãn của một nút vẫn có thể có mặt gián tiếp qua đặc trưng của nút khác; nhóm chưa đo ảnh hưởng của nó.</p>
+<p><b>Ghi ngưỡng trước.</b> Cấu hình và ngưỡng thành công được ghi vào chú thích tệp mã chính trước khi chạy; không đạt thì ghi nhận là không thành công, kể cả khi chỉ số khác tăng. Giới hạn: kho mã chỉ lên git ở giai đoạn cuối, nên phần lớn là nhóm tự ghi nhận; thời điểm commit trước khi chạy chỉ có ở các thí nghiệm ngày 06/12, 07/12 và đợt kiểm tra cuối. Một số ngưỡng được bổ sung sau khi đã thấy một phần kết quả (có ghi chú). Cấu hình cuối hình thành qua nhiều vòng thử trên cùng các lần chia, nên kết quả trên bộ một lần chia có thể lạc quan hơn thực tế.</p></div>
+</div></section>
+<h2 class="chap">Chương 4. Thực nghiệm và đánh giá</h2>
+<section class="slide" id="bc-c41"><header><span class="no">Chương 4</span><span class="tt">Dữ liệu và thiết lập thực nghiệm</span><span class="who">Mục 4.1, 4.2</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Sáu bộ mạng xã hội, cộng Cora và Citeseer cho chương 5. Ba bộ có cách chia chính thức, ba bộ chia ngẫu nhiên 5 lần. Phần lớn thí nghiệm chạy trên Mac M1 không GPU rời: với một giá trị khởi tạo và 6 luồng CPU, Reddit mất khoảng 7 phút, tối đa khoảng 1.9 GB.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Bộ</th><th>Tác vụ</th><th>Số nút</th><th>Đồng chất</th><th>Cách chia</th><th>Văn bản gốc</th></tr>
+<tr><td>Cresci-15</td><td>Bot</td><td>5 301</td><td>0.98</td><td>Chính thức</td><td>Không</td></tr>
+<tr><td>Fox8-23</td><td>Bot dùng LLM</td><td>2 280</td><td>0.99</td><td>5 lần ngẫu nhiên 60/20/20</td><td>Có</td></tr>
+<tr><td>BotSim-24</td><td>Bot dùng LLM</td><td>2 907</td><td>0.57</td><td>5 lần ngẫu nhiên</td><td>Có</td></tr>
+<tr><td>TwiUSD-Biden</td><td>Lập trường</td><td>5 531</td><td>0.91</td><td>5 lần ngẫu nhiên</td><td>Có (mất một phần)</td></tr>
+<tr><td>Instagram</td><td>Loại người dùng</td><td>11 339</td><td>0.59</td><td>Chính thức</td><td>Có</td></tr>
+<tr><td>Reddit</td><td>Loại người dùng</td><td>33 434</td><td>0.59</td><td>Chính thức</td><td>Có</td></tr>
+<tr><td>Cora (chương 5)</td><td>Chủ đề bài báo</td><td>2 708</td><td>0.81</td><td>Cách chia của GLBench (140 / 500 / 2 068)</td><td>Có</td></tr>
+<tr><td>Citeseer (chương 5)</td><td>Chủ đề bài báo</td><td>3 186</td><td>0.74</td><td>Cách chia của GLBench (120 / 500 / 2 566)</td><td>Có</td></tr></table></div>
+<ul><li>Đồng chất chia hai nhóm: Cresci-15, Fox8, TwiUSD cao (0.91 đến 0.99), nhãn lân cận có ích; BotSim, Instagram, Reddit chỉ 0.57 đến 0.59, gần mức ngẫu nhiên. Trên Cresci-15 khoảng 64% nút không có cạnh nào.</li>
+<li>Cresci-15 dùng bản đã xử lý của BotRGCN, chỉ có vectơ, không có văn bản gốc, nên không thử LLM. Dữ liệu không đưa vào kho mã nguồn vì giấy phép.</li>
+<li>Mỗi lần chia chạy 2 giá trị khởi tạo (Instagram 3). LLM tinh chỉnh chạy trên Kaggle (2 GPU T4) cho 1.5B, 3B và GPU thuê (2 RTX 5090) cho 7B.</li>
+<li>Mức đoán lớp đông nhất: TwiUSD khoảng 75%, Instagram 63.6%.</li></ul></div>
+</div></section>
+<section class="slide" id="bc-c43"><header><span class="no">Chương 4</span><span class="tt">Các mô hình so sánh</span><span class="who">Mục 4.3</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Bốn loại: trên Cresci-15 là RGT (công bố và tái lập) và BotRGCN (tái lập); mức tốt nhất GLBench (ENGINE 67.62 trên Instagram, LLaGA 67.19 trên Reddit); MLP, GCN, GraphSAGE, GAT do nhóm chọn siêu tham số; Correct &amp; Smooth trên cả sáu bộ.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ul><li>MLP, GCN, GraphSAGE, GAT được chọn siêu tham số trên tập kiểm định cho Fox8, BotSim, TwiUSD, trên lưới 8 cấu hình. Các mô hình này không dùng nhãn lân cận.</li>
+<li>Vì vậy thêm <b>Correct &amp; Smooth</b>: MLP trên văn bản và cấu trúc, rồi lan truyền sai số và làm mượt theo đồ thị; hai hệ số lan truyền chọn trong {0.5, 0.8, 0.9} trên tập kiểm định.</li>
+<li>Nhóm <b>chưa</b> so với các phương pháp trong bài gốc của Fox8, BotSim, TwiUSD; đây là một hạn chế.</li></ul></div>
+</div></section>
+<section class="slide" id="bc-c44"><header><span class="no">Chương 4</span><span class="tt">Kết quả chính trên sáu bộ</span><span class="who">Mục 4.4 (Bảng 4.2)</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Chỉ Reddit cao hơn rõ (71.25 so với LLaGA 67.19). Cresci-15 và Instagram hoà (thấp hơn về số); Fox8, BotSim, TwiUSD ngang. Mô hình con tốt nhất thay đổi theo bộ; bộ gộp chênh với mô hình con tốt nhất từ khoảng -0.2 đến +0.5 điểm.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Bộ</th><th>Đề xuất</th><th>So sánh mạnh nhất</th><th>Kết luận</th></tr>
+<tr><td>Cresci-15</td><td>98.53 [97.83, 99.20]</td><td>BotRGCN tái lập 98.77 (RGT công bố 98.6, tái lập 98.03)</td><td>Hoà (thấp hơn về số)</td></tr>
+<tr><td>Reddit</td><td>71.25 [70.73, 71.76]</td><td>LLaGA 67.19; GCN tự tinh chỉnh 69.97</td><td>Cao hơn LLaGA có ý nghĩa; hơn GCN tự tinh chỉnh 1.28; so với GCN chạy lại khoảng 1.1 (McNemar p &lt; 0.001)</td></tr>
+<tr><td>Instagram</td><td>66.78 [65.84, 67.69]</td><td>ENGINE 67.62</td><td>Hoà (thấp hơn về số)</td></tr>
+<tr><td>Fox8-23</td><td>99.82</td><td>GAT 99.87</td><td>Ngang (-0.04)</td></tr>
+<tr><td>BotSim-24</td><td>99.64</td><td>MLP / GraphSAGE 99.30</td><td>Ngang (+0.34, p = 0.08 so với MLP)</td></tr>
+<tr><td>TwiUSD-Biden</td><td>91.63</td><td>GAT 91.20</td><td>Ngang (+0.42, p = 0.29)</td></tr></table></div>
+<ul><li>Mô hình con tốt nhất: MLP (nguyên mẫu, cấu trúc, nhãn lân cận) ở BotSim và Reddit; BotRGCN ở Cresci-15; GCN trên văn bản ở Instagram và TwiUSD. Ở Instagram bước kiểm tra chọn chính GCN này, nên kết quả Instagram thực chất là của một GCN.</li>
+<li>Lợi ích quan sát được của việc tách nguồn: <b>không cần biết trước nguồn nào quan trọng</b>; phần cộng thêm của bộ gộp nhỏ và không phải lúc nào cũng có.</li>
+<li><b>Fox8, BotSim gần bão hoà.</b> Bỏ các bài đăng có câu tự lộ của ChatGPT ("as an AI", "OpenAI"…) rồi chạy lại: 99.85 so với 99.82, không giảm. Nhưng phép thử yếu vì riêng lan truyền nhãn đã đạt 98.81%. Trên Fox8, 99% cạnh nối hai nút cùng nhãn; trong 684 nút không có cạnh chỉ 1.3% là bot, nhiều khả năng do cách thu thập.</li>
+<li><b>Hai mạng trích dẫn</b> (chương 5, không đưa vào bảng vì không phải mạng xã hội): Cora 83.05, cao hơn GLBench 82.11 nhưng thấp hơn GCN tự tinh chỉnh 83.40; Citeseer 72.19, thấp hơn cả GLBench 73.04 lẫn GCN tự tinh chỉnh 72.84.</li></ul></div>
+<div class="warn"><b>Nhớ:</b> Cresci-15: BotRGCN tái lập (98.77) cao hơn phương pháp (98.53) dù đã là một mô hình con của hệ; ở bộ này phương pháp không có lợi thế.</div>
+</div></section>
+<section class="slide" id="bc-c44r"><header><span class="no">Chương 4</span><span class="tt">Reddit: vì sao cao hơn LLaGA, và đọc thận trọng</span><span class="who">Mục 4.4</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Mức hơn LLaGA 4.06 điểm phần lớn không đến từ văn bản mà từ đặc trưng cấu trúc, nhãn lân cận và việc chọn siêu tham số. So với GCN tự tinh chỉnh, chỉ hơn khoảng 1.1 đến 1.3 điểm.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Cấu hình trên Reddit</th><th>Độ chính xác</th></tr>
+<tr><td>Đoán theo lớp đông nhất</td><td>50.05</td></tr>
+<tr><td>Chỉ bậc của nút (hồi quy logistic trên logarit bậc)</td><td>65.75</td></tr>
+<tr><td>Bậc cộng bốn đặc trưng vai trò</td><td>66.68 (thấp hơn LLaGA 0.51)</td></tr>
+<tr><td>LLaGA (GLBench)</td><td>67.19</td></tr>
+<tr><td>Chỉ cấu trúc và nhãn lân cận (vẫn còn một cột độ tương đồng văn bản với lân cận)</td><td>69.66</td></tr>
+<tr><td>GCN hai tầng trên bge-small, tự tinh chỉnh</td><td>69.97</td></tr>
+<tr><td>MLP tự tinh chỉnh (giai đoạn thăm dò)</td><td>70.14</td></tr>
+<tr><td>Phương pháp đề xuất</td><td>71.25</td></tr></table></div>
+<p>Trên Instagram, hệ chỉ hơn GCN tự tinh chỉnh 0.36 điểm (GCN đạt 66.42, chưa kiểm định).</p>
+<ul><li>Riêng bậc của nút đã chiếm khoảng ba phần tư mức mà hệ vượt được so với đoán lớp đông nhất.</li>
+<li>Văn bản qua bge-small chỉ thêm 1.59 điểm; LLM tinh chỉnh thêm dưới 0.3 điểm.</li>
+<li>Kết quả Reddit chủ yếu cho thấy GCN trong GLBench có thể được cải thiện khoảng 6.8 điểm (63.19 lên 69.97) khi đổi bộ mã hoá và chọn lại siêu tham số.</li>
+<li>Vì các mô hình so sánh (trừ C&amp;S) không dùng nhãn lân cận, và cấu hình của hệ hình thành qua nhiều vòng thử, các phép so có phần nghiêng về phía phương pháp đề xuất.</li></ul></div>
+</div></section>
+<section class="slide" id="bc-c44c"><header><span class="no">Chương 4</span><span class="tt">So với Correct &amp; Smooth</span><span class="who">Mục 4.4 (Bảng 4.3)</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Cao hơn C&amp;S trên Reddit và Instagram (một lần chia, chưa kiểm định), ngang trên bốn bộ còn lại. Con số +9.13 trên Reddit chủ yếu do điểm yếu của lưới C&amp;S; so với MLP nền của C&amp;S chỉ khoảng +2.9.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Bộ</th><th>MLP nền</th><th>C&amp;S</th><th>Đề xuất</th><th>Chênh</th><th>Kết luận</th></tr>
+<tr><td>Cresci-15</td><td>98.16</td><td>98.25</td><td>98.53</td><td>+0.28</td><td>Ngang</td></tr>
+<tr><td>Reddit</td><td>68.34</td><td>62.12</td><td>71.25</td><td>+9.13</td><td>Cao hơn (chưa kiểm định)</td></tr>
+<tr><td>Instagram</td><td>63.89</td><td>65.43</td><td>66.78</td><td>+1.35</td><td>Cao hơn (chưa kiểm định)</td></tr>
+<tr><td>Fox8-23</td><td>99.82</td><td>99.82</td><td>99.82</td><td>0.00</td><td>Ngang</td></tr>
+<tr><td>BotSim-24</td><td>99.42</td><td>99.47</td><td>99.64</td><td>+0.17 (p = 0.09)</td><td>Ngang</td></tr>
+<tr><td>TwiUSD-Biden</td><td>82.42</td><td>91.07</td><td>91.63</td><td>+0.55 (p = 0.10)</td><td>Ngang</td></tr></table></div>
+<ul><li>Cách đọc đặt trước: chỉ coi là hơn khi cao hơn ít nhất 0.3 điểm và, với bộ có 5 lần chia, p &lt; 0.05.</li>
+<li><b>TwiUSD</b>: lan truyền nhãn một mình đưa MLP từ 82.42 lên 91.07, nên phần lớn kết quả trên bộ này đến từ nhãn lân cận.</li>
+<li><b>Instagram</b>: mức +1.35 thực chất là của GCN trên văn bản, vì bước kiểm tra đã chọn GCN này thay bộ gộp; trên bộ này lan truyền nhãn không gây hại (C&amp;S hơn MLP nền 1.54 điểm).</li>
+<li><b>Reddit</b>: lưới C&amp;S đặt trước không có lựa chọn tắt lan truyền, nên C&amp;S kém cả MLP nền (62.12 so với 68.34). Hệ không gặp vấn đề này, có lẽ vì nhãn lân cận chỉ là một nguồn và bộ gộp có thể giảm trọng số của nó; đây là chỗ việc tách nguồn có ích (một lần chia, chưa kiểm định).</li>
+</ul></div>
+</div></section>
+<section class="slide" id="bc-c45"><header><span class="no">Chương 4</span><span class="tt">Kiểm định thống kê và phân tích bổ sung</span><span class="who">Mục 4.5</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Không bộ 5 lần chia nào đạt ý nghĩa thống kê. Trên Reddit, McNemar so với GCN tự tinh chỉnh cho p &lt; 0.001. Lợi ích của tách nguồn chủ yếu đến từ việc không để vectơ văn bản lấn át tín hiệu ít chiều.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ul><li><b>Bộ 5 lần chia</b> (Fox8, BotSim, TwiUSD): kiểm định t ghép cặp không đạt ý nghĩa ở bộ nào; BotSim so với GraphSAGE +0.35, p = 0.06. Sau hiệu chỉnh Nadeau và Bengio, p từ 0.18 đến 0.66.</li>
+<li><b>McNemar</b>: Reddit, GCN chạy lại đạt 70.04 và 70.27; hệ đúng ở 1 913 và 1 745 nút mà GCN sai, GCN đúng ở 1 546 và 1 529 nút mà hệ sai: p &lt; 0.001 ở cả hai giá trị khởi tạo. Cresci-15: hai mô hình chỉ khác ở 2 và 7 nút (p = 1.0 và 0.13).</li>
+<li><b>Macro-F1</b>: Cresci-15 98.41, Reddit 71.24, Instagram 58.42 (thấp hơn độ chính xác khoảng 8 điểm, gợi ý lớp thương mại, lớp ít nút, vẫn được phân loại kém; C&amp;S còn thấp hơn, 53.55). Fox8 99.82, BotSim 99.60, TwiUSD 88.64 (GAT 88.09, C&amp;S 87.60).</li>
+<li><b>Tách nguồn so với ghép vào một MLP</b>: hệ cao hơn 4.21 trên Reddit, 1.04 trên Instagram (một lần chia, chưa kiểm định), 0.80 trên TwiUSD và 0.31 trên BotSim (chưa có ý nghĩa sau hiệu chỉnh, p = 0.13 và 0.22), ngang trên Cresci-15 và Fox8. MLP ghép đặc trưng nguyên mẫu (văn bản đã nén) với cấu trúc và nhãn lân cận đạt 70.83 trên Reddit, chỉ thấp hơn hệ 0.42; nên lợi ích đến chủ yếu từ việc <b>nén văn bản</b> để không lấn át, không hẳn từ việc chia nhiều mô hình.</li>
+<li><b>Bỏ lần lượt từng mô hình con</b>: trên ba bộ 5 lần chia, không mô hình con nào làm giảm có ý nghĩa; trên bộ một lần chia, giảm lớn nhất khi bỏ GCN trên văn bản ở Instagram (-0.53), MLP nguyên mẫu ở Reddit (-0.52), BotRGCN ở Cresci-15 (-0.43). Bộ gộp có độ dư: nhiều mô hình con mang thông tin trùng nhau.</li></ul></div>
+<div class="warn"><b>Nhớ:</b> Bootstrap và McNemar chỉ tính dao động do tập kiểm tra, chưa tính dao động do huấn luyện lại.</div>
+</div></section>
+<h2 class="chap">Chương 5. Vai trò của văn bản và LLM</h2>
+<section class="slide" id="bc-c50"><header><span class="no">Chương 5</span><span class="tt">Cách chương 5 đo đóng góp</span><span class="who">Mục Mở đầu chương 5</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Mọi thí nghiệm dùng chung cách chia, giá trị khởi tạo và bộ gộp, chỉ khác tập mô hình con. Mỗi lần thêm mô hình con có LLM thường kèm một đối chứng ngẫu nhiên, vì riêng việc thêm một mô hình con đã có thể làm kết quả dao động khoảng 0.3 điểm.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ul><li><b>Cấu hình không văn bản</b>: chỉ cấu trúc và nhãn lân cận. Vì tập cấu trúc vẫn có một cột độ tương đồng văn bản với lân cận, mức lợi từ văn bản đo được là <b>cận dưới</b> của đóng góp thật.</li>
+<li><b>Hệ chính</b> = không văn bản + các mô hình con dùng bge-small. Ở chương 5 được chạy lại với 2 giá trị khởi tạo, nên số chênh nhẹ so với Bảng 4.2 (ví dụ Instagram 66.83 so với 66.78).</li>
+<li><b>Đối chứng ngẫu nhiên</b>: thêm một mô hình con sinh xác suất ngẫu nhiên (phân phối Dirichlet); với thí nghiệm đưa LLM vào GCN, đối chứng là GCN nhận đặc trưng nhiễu. Một mức tăng chỉ đáng chú ý khi vượt cả hệ chính lẫn đối chứng.</li>
+<li>Lý do có đối chứng: trong một lần thử trên Cora, thêm một mô hình con không mang thông tin đã làm độ chính xác thay đổi 0.32 điểm. Ngưỡng 0.3 là mốc thô; các bảng chưa kèm độ lệch chuẩn, nên chênh dưới khoảng 0.5 điểm cần đọc thận trọng.</li></ul></div>
+</div></section>
+<section class="slide" id="bc-c51"><header><span class="no">Chương 5</span><span class="tt">Đóng góp của văn bản</span><span class="who">Mục 5.1 (Bảng 5.1)</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Văn bản giúp tăng trên cả 5 bộ, trung bình 8.94 điểm, nhưng con số này bị hai mạng trích dẫn kéo lên; trên ba mạng xã hội là 2.84 điểm. Ngưỡng đặt trước (ít nhất +1 điểm, tăng trên ít nhất 4/5 bộ) đạt.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Bộ</th><th>Không văn bản</th><th>Có văn bản (bge-small)</th><th>Lợi từ văn bản</th></tr>
+<tr><td>Cora</td><td>69.00</td><td>83.05</td><td>+14.05</td></tr>
+<tr><td>Citeseer</td><td>50.08</td><td>72.19</td><td>+22.11</td></tr>
+<tr><td>Instagram</td><td>63.55</td><td>66.83</td><td>+3.28</td></tr>
+<tr><td>Reddit</td><td>69.66</td><td>71.25</td><td>+1.59</td></tr>
+<tr><td>TwiUSD-Biden (5 lần chia)</td><td>87.89</td><td>91.55</td><td>+3.65</td></tr>
+<tr><td><b>Trung bình</b></td><td>68.04</td><td>76.97</td><td><b>+8.94</b></td></tr></table></div>
+<ul><li>Nhóm chưa bỏ lần lượt từng nguồn còn lại, nên <b>chưa thể khẳng định văn bản là nguồn đóng góp nhiều nhất</b>. Trên Reddit, không văn bản đã đạt 69.66, tức cấu trúc đóng vai trò chính.</li>
+<li>Trên Instagram, cấu hình không văn bản (63.55) chưa hơn việc đoán tất cả là lớp đông nhất (63.57).</li></ul></div>
+<div class="warn"><b>Nhớ:</b> Số chính là 2.84 (ba mạng xã hội). 8.94 chỉ nêu kèm, phải nói rõ là tính cả Cora và Citeseer.</div>
+</div></section>
+<section class="slide" id="bc-c52"><header><span class="no">Chương 5</span><span class="tt">Văn bản giúp nhiều hơn ở nút ít kết nối</span><span class="who">Mục 5.2 (Bảng 5.2)</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Trên Cora, Citeseer và Instagram, nút có 0 đến 1 kết nối được lợi từ văn bản nhiều nhất. Trên Reddit thì không: nút rất ít và rất nhiều kết nối đã đạt 81 đến 92% chỉ nhờ cấu trúc. Đây là phân tích mô tả.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Bộ</th><th>0-1 kết nối</th><th>2-5</th><th>6-20</th><th>&gt; 20</th></tr>
+<tr><td>Cora</td><td><b>+24.67</b></td><td>+12.98</td><td>+6.31</td><td>(quá ít nút)</td></tr>
+<tr><td>Citeseer</td><td><b>+30.15</b></td><td>+17.71</td><td>+6.55</td><td>(quá ít nút)</td></tr>
+<tr><td>Instagram</td><td><b>+5.82</b></td><td>+3.59</td><td>+1.71</td><td>+2.26</td></tr>
+<tr><td>Reddit</td><td>-0.04</td><td>+1.86</td><td>+1.87</td><td>-0.23</td></tr></table></div>
+<p class="sub">Lợi từ văn bản (điểm) theo nhóm số kết nối, trung bình 2 giá trị khởi tạo.</p>
+<ul><li>Giả thuyết ghi trước (nhóm 0-1 được lợi nhiều hơn nhóm trên 20, trên cả Instagram và Reddit): <b>đạt trên Instagram</b> (5.82 so với 2.26, không hoàn toàn đơn điệu); <b>Reddit chỉ đúng về dấu</b> (-0.04 so với -0.23) nhưng văn bản thực ra không giúp hai nhóm này, nên không được ủng hộ.</li>
+<li>Giả thuyết thứ hai (LLM tinh chỉnh giúp nhóm ít kết nối nhiều hơn): đúng về con số nhưng các mức nhỏ, 2 giá trị khởi tạo, nên chưa kết luận được.</li>
+<li>Lưu ý: chưa kiểm soát tỉ lệ lớp giữa các nhóm, chưa có khoảng tin cậy từng nhóm. Ở nhóm 0-1, hệ không văn bản gần như không có thông tin, nên văn bản giúp nhiều nhất ở đó một phần là điều dự đoán được từ thiết kế.</li></ul></div>
+<div class="warn"><b>Nhớ:</b> Luôn kèm hai điều kiện: &quot;theo phân tích mô tả&quot; và &quot;trừ Reddit&quot;.</div>
+</div></section>
+<section class="slide" id="bc-c53"><header><span class="no">Chương 5</span><span class="tt">Mô hình nhúng xây trên LLM: Qwen3-Embedding và đối chứng bge-large</span><span class="who">Mục 5.3 (Bảng 5.3)</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Trên 5 bộ, thêm Qwen3-Embedding không đạt ngưỡng chung. Trên TwiUSD-Biden tăng ở cả năm lần chia (+0.52; +0.87 khi có câu hướng dẫn), nhưng bge-large không xây trên LLM cũng tăng +0.60, nên chưa thấy lợi riêng của LLM. Đây là kết quả khám phá.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p>Ba cách, mỗi cách có ngưỡng đưa lên git trước khi chạy: (1) thay hẳn bge-small bằng Qwen3-Embedding-0.6B (lớn hơn khoảng 18 lần); (2) giữ hệ chính, thêm một GCN trên vectơ Qwen3-Embedding; (3) như (2) nhưng thêm câu hướng dẫn nhiệm vụ trước mỗi văn bản.</p>
+<div class="wrap"><table><tr><th>Bộ</th><th>Hệ chính</th><th>(1) Thay</th><th>(2) Thêm</th><th>(3) Thêm, có hướng dẫn</th><th>Đối chứng</th></tr>
+<tr><td>Cora</td><td>83.05</td><td>+0.32</td><td>+0.75</td><td>+0.82</td><td>-0.31</td></tr>
+<tr><td>Citeseer</td><td>72.19</td><td>+0.22</td><td>+0.14</td><td>-1.07</td><td>-0.27</td></tr>
+<tr><td>Instagram</td><td>66.83</td><td>-0.94</td><td>-0.36</td><td>-0.65</td><td>-0.16</td></tr>
+<tr><td>Reddit</td><td>71.25</td><td>-0.49</td><td>+0.04</td><td>+0.06</td><td>-0.06</td></tr>
+<tr><td>TwiUSD-Biden</td><td>91.55</td><td>+0.82</td><td>+0.52</td><td><b>+0.87</b></td><td>+0.04</td></tr>
+<tr><td><b>Trung bình</b></td><td>76.97</td><td>-0.01</td><td>+0.22</td><td>+0.01</td><td>-0.15</td></tr></table></div>
+<ul><li><b>Ngưỡng chung</b> (trung bình 5 bộ hơn hệ chính và đối chứng ít nhất 0.3, không bộ nào giảm quá 0.5): không đạt. Cách (2) +0.22 (hơn đối chứng 0.37); cách (3) giảm trên Citeseer và Instagram mà chưa rõ nguyên nhân, và riêng Citeseer có độ lệch chuẩn giữa hai giá trị khởi tạo khoảng 0.9 điểm ngay ở hệ chính, nên cần đọc thận trọng.</li>
+<li><b>Ngưỡng riêng TwiUSD</b> (tăng ít nhất 4/5 lần chia, trung bình ít nhất 0.3): đạt với cả hai cách, nhưng ngưỡng này đặt <i>sau</i> khi thấy cách (1) tăng ở cả năm lần chia, nên là bằng chứng yếu hơn. Kiểm định t: p ≈ 0.01; sau hiệu chỉnh Nadeau và Bengio: p ≈ <b>0.049</b> (không hướng dẫn) và <b>0.057</b> (có hướng dẫn). Với khoảng 15 phép so, nếu hiệu chỉnh Bonferroni thì p ≈ 0.01 không còn ý nghĩa.</li>
+<li><b>Câu hướng dẫn</b> thêm trung bình 0.35 điểm so với cách (2), p = 0.051: chưa có ý nghĩa.</li>
+<li><b>Đối chứng bge-large</b> (335 triệu tham số, không xây trên LLM), cách đọc đặt trước: nếu bge-large tăng ít nhất 0.32 thì mức tăng không riêng của LLM. Kết quả: bge-large +0.60, tăng ở cả năm lần chia; Qwen3-Embedding +0.52, chỉ hơn bge-large ở 1/5 lần chia (p = 0.18). Vậy mức tăng đến từ <b>một bộ nhúng lớn hơn bge-small nói chung</b>.</li>
+<li>Giả thuyết (chưa kiểm chứng): bài đăng của mỗi người dùng TwiUSD xoay quanh một chủ đề gắn trực tiếp với nhãn. Mới thử bản 0.6B; chưa chạy 4B, 8B; LLM tinh chỉnh chưa chạy trên TwiUSD.</li></ul></div>
+<div class="warn"><b>Nhớ:</b> Không so trực tiếp mô hình nhúng với LLM tinh chỉnh trên TwiUSD-Biden: LLM tinh chỉnh chưa chạy trên bộ này. Không nói &quot;câu hướng dẫn giúp có ý nghĩa&quot;.</div>
+</div></section>
+<section class="slide" id="bc-c54"><header><span class="no">Chương 5</span><span class="tt">LLM giữ nguyên trọng số, LLM tinh chỉnh và kích thước</span><span class="who">Mục 5.4 (Bảng 5.4, 5.5, Hình 5.1)</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Trên 4 bộ GLBench, không cách dùng LLM dạng sinh nào đạt ngưỡng: chỉ thêm 0.08 đến 0.27 điểm. Tăng từ 1.5B lên 3B giúp LLM dùng riêng, lên 7B thì không; cả hệ gần như không đổi qua ba kích thước.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Cách dùng LLM</th><th>So với hệ chính</th><th>So với đối chứng</th><th>Ngưỡng đặt trước</th></tr>
+<tr><td>Tầng ẩn Llama-3.2-3B giữ nguyên trọng số</td><td>+0.16</td><td>Không có</td><td>Không đạt</td></tr>
+<tr><td>Tinh chỉnh Qwen2.5-1.5B (LoRA)</td><td>+0.23</td><td>+0.32</td><td>Không đạt</td></tr>
+<tr><td>Tinh chỉnh Qwen2.5-3B</td><td>+0.27</td><td>+0.36</td><td>Bước trung gian để quyết định chạy 7B</td></tr>
+<tr><td>Tinh chỉnh Qwen2.5-7B nén 4 bit (QLoRA)</td><td>+0.08</td><td>+0.17</td><td>Không đạt (-0.15 so với 1.5B)</td></tr>
+<tr><td>Dự đoán LLM làm đặc trưng cho GCN (Instagram, Reddit)</td><td>+0.24</td><td>+0.13</td><td>Không đạt</td></tr></table></div>
+<div class="wrap"><table><tr><th>Trung bình 4 bộ</th><th>1.5B</th><th>3B</th><th>7B</th></tr>
+<tr><td>LLM dùng riêng</td><td>57.47</td><td>59.08</td><td>57.16</td></tr>
+<tr><td>Cả hệ có LLM</td><td>73.56</td><td>73.60</td><td>73.41</td></tr></table></div>
+<p class="sub">Đối chứng ngẫu nhiên: 73.24.</p>
+<figure class="fig"><img src="doan-ptmxh/hinh_kichthuoc.webp" width="2000" height="760" alt="Độ chính xác theo kích thước Qwen2.5: LLM dùng riêng và cả hệ" loading="lazy"></figure>
+<ul><li>Bản 7B chạy trên GPU thuê, 40 lượt huấn luyện mất 2 giờ 44 phút. Vì nén 4 bit và dùng chung siêu tham số chọn cho 1.5B, mức giảm từ 3B lên 7B có thể một phần do nén và do chưa hội tụ, không chỉ do kích thước.</li>
+<li>Từ 1.5B lên 3B, LLM riêng tăng trên Cora (+4.26) và Citeseer (+2.67); từ 3B lên 7B, Cora giảm 5.66.</li>
+<li>Khoảng 0.20 điểm của mức tăng trung bình đến từ Citeseer, nơi bước kiểm tra chọn cùng một mô hình con ở cả ba kích thước; trên ba bộ còn lại bản 3B chỉ tăng khoảng 0.10.</li>
+<li>Lý do có thể: LLM dùng riêng yếu hơn nhiều mô hình dùng đồ thị (Cora: 62.48 so với khoảng 82 đến 83); Cora, Citeseer mỗi mô hình chỉ học từ khoảng 100 văn bản. Trên Instagram, LLM riêng (66.18) gần bằng hệ có văn bản (66.83) nhưng thêm vào không giúp. Trên Reddit, LLM riêng (khoảng 61) thấp hơn cả hệ khoảng 10 điểm.</li>
+<li>Đưa LLM vào GCN: GCN riêng có đặc trưng LLM hơn đối chứng trên Reddit 0.62 đến 0.71 và Instagram 0.10 đến 0.39 (chưa kiểm định); nhưng trên Reddit GCN đối chứng kém GCN thường, nên so với GCN thường chỉ hơn 0.43 đến 0.52, còn trên Cora, Citeseer GCN có đặc trưng LLM thấp hơn đối chứng ở 5/6 cấu hình. Trong bộ gộp, phần tăng gần như biến mất, có thể vì bộ gộp đã có sẵn chính LLM tinh chỉnh cùng các mô hình con dùng đồ thị.</li></ul></div>
+<div class="warn"><b>Nhớ:</b> Bản 3B tăng nhiều nhất nên không loại trừ được một đóng góp nhỏ, nhưng mức này vẫn trong khoảng dao động của bộ gộp. Kết luận &quot;LLM không giúp nhiều&quot; chỉ đúng với các cấu hình cụ thể này.</div>
+</div></section>
+<section class="slide" id="bc-c55"><header><span class="no">Chương 5</span><span class="tt">Thảo luận</span><span class="who">Mục 5.5</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Văn bản có giá trị lớn hơn ở nút thiếu cấu trúc (theo phân tích mô tả, trừ Reddit) và ở bộ có văn bản dài, cùng chủ đề, gắn trực tiếp với nhãn. Về LLM: chưa có bằng chứng lợi ích riêng.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><ul><li>Văn bản dài gắn với nhãn: tóm tắt bài báo ở Cora, Citeseer giúp 14 đến 22 điểm; bài đăng chính trị ở TwiUSD: bộ nhúng lớn hơn bge-small thêm khoảng 0.5 đến 0.9 điểm ở cả năm lần chia.</li>
+<li>Instagram: tiểu sử chỉ khoảng 110 ký tự; Reddit: cấu trúc chiếm ưu thế. Văn bản chỉ thêm 3.3 và 1.6 điểm.</li>
+<li>Trên 4 bộ GLBench: tinh chỉnh LLM thêm 0.08 đến 0.27; mô hình nhúng LLM thêm trung bình 0.14 khi không có câu hướng dẫn và giảm 0.21 khi có.</li>
+<li>Giả thuyết của nhóm (chưa kiểm tra riêng): ít nhãn thì LLM tinh chỉnh không học được nhiều từ khoảng 100 văn bản; nhiều nhãn thì nó lặp lại những gì mô hình nhỏ và mô hình đồ thị đã nắm.</li>
+<li>Hướng nên thử trước: mô hình nhúng lớn hơn trên mạng xã hội có văn bản giàu thông tin và nhiều nút ít kết nối.</li></ul></div>
+</div></section>
+<section class="slide" id="bc-c56"><header><span class="no">Chương 5</span><span class="tt">Các hướng đã thử nhưng không thành công</span><span class="who">Mục 5.6 (Bảng 5.6)</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Mười hai hướng có ngưỡng ghi trước đều không đạt. Báo cáo giữ lại để người đọc thấy nhóm đã thử gì và vì sao dừng.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Hướng</th><th>Kết quả</th></tr>
+<tr><td>Gộp theo bậc nút</td><td>+0.02 trên hai mạng xã hội; Cora -1.14 do quá khớp</td></tr>
+<tr><td>LLM (Qwen2.5-Coder-7B) tự viết hàm đặc trưng</td><td>40-65% mã lỗi; không hơn bộ đặc trưng chuẩn</td></tr>
+<tr><td>GNN nhiều kênh</td><td>Reddit 69.79, không hơn MLP cùng đặc trưng (70.02); chỉ chạy một giá trị khởi tạo</td></tr>
+<tr><td>Chọn tầng LLM không cần nhãn</td><td>Không tầng nào vượt bge-small từ 0.5 điểm</td></tr>
+<tr><td>Nguyên mẫu theo hướng cạnh</td><td>-0.05 trên Cresci-15</td></tr>
+<tr><td>C&amp;S áp lên đầu ra bộ gộp</td><td>+0.00 trên 5 bộ</td></tr>
+<tr><td>Tách nút và lân cận (kiểu H2GCN)</td><td>Instagram 66.83 &lt; 67.14; Reddit 71.50 (+0.25)</td></tr>
+<tr><td>Quan hệ suy ra từ văn bản</td><td>+0.02 trung bình</td></tr>
+<tr><td>Chọn mô hình con tham lam (Caruana)</td><td>-0.51 trên Cresci-15 do quá khớp</td></tr>
+<tr><td>Hỏi LLM trực tiếp (Llama-3.2-3B)</td><td>Instagram 67.09 &lt; 67.62</td></tr>
+<tr><td>Đặc trưng LLM 4096 chiều của GLBench</td><td>67.07 &lt; 67.62</td></tr>
+<tr><td>Tự huấn luyện với 2 320 nhãn giả</td><td>67.07; nhãn giả làm mô hình con kém đi</td></tr></table></div>
+<p>Các số Instagram ở đây (66.83 đến 67.14) là cấu hình thăm dò, chọn khi đã xem tập kiểm tra, chỉ để tham khảo. Các biến thể và mô hình con đều không vượt khoảng 67.4, có thể vì tập kiểm định 1 090 nút không đủ để phân biệt các mô hình con chỉ chênh vài phần mười điểm. Mô hình con tốt nhất (67.41, chọn sau khi đã xem tập kiểm tra) vẫn thấp hơn ENGINE khoảng 0.2.</p></div>
+</div></section>
+<h2 class="chap">Kết luận và hướng phát triển</h2>
+<section class="slide" id="bc-kl1"><header><span class="no">Kết luận</span><span class="tt">Kết quả đạt được</span><span class="who">Mục Kết luận, mục 1</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Câu hỏi 1: khẳng định một phần (vượt rõ chỉ ở Reddit). Câu hỏi 2: ba kết quả tích cực về văn bản và bộ nhúng lớn hơn; chưa tìm thấy lợi ích riêng của LLM.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p><b>Câu hỏi 1.</b> Cao hơn GLBench trên Reddit (khoảng tin cậy không chứa số công bố) và hơn GCN tự tinh chỉnh khoảng 1.1 đến 1.3 điểm (McNemar có ý nghĩa), nhưng phần lớn khoảng cách đến từ cấu trúc và việc chọn siêu tham số. Cresci-15 và Instagram hoà (Instagram thấp hơn ENGINE 0.84 điểm, khoảng tin cậy vẫn chứa số công bố; Cresci-15 BotRGCN chạy lại cao hơn). Fox8, BotSim, TwiUSD ngang. So với C&amp;S: cao hơn trên Reddit (+9.13, nhưng chỉ khoảng +2.9 so với MLP nền) và Instagram (+1.35, thực chất của GCN trên văn bản), ngang ở bốn bộ còn lại.</p>
+<p><b>Câu hỏi 2.</b> (1) Văn bản giúp tăng trên cả năm bộ, trung bình 2.84 điểm trên ba mạng xã hội, 8.94 khi tính cả hai mạng trích dẫn. (2) Theo phân tích mô tả, lớn hơn ở nút ít kết nối trên Instagram, Cora, Citeseer; trên Reddit chỉ giúp nhóm bậc trung bình. (3) Mang tính khám phá: bộ nhúng lớn hơn bge-small giúp TwiUSD ở cả năm lần chia (Qwen3-Embedding +0.52, +0.87 khi có câu hướng dẫn; bge-large +0.60; đối chứng +0.04). Trên 5 bộ, cách thêm mô hình nhúng chưa đạt ngưỡng chung.</p>
+<p><b>LLM dạng sinh</b> chưa giúp cả hệ: tầng ẩn 3B +0.16; tinh chỉnh 1.5B +0.23; 3B giúp LLM riêng +1.61 nhưng 7B thì không; đưa vào GCN chỉ +0.18 so với hệ đã có LLM tinh chỉnh.</p>
+<p><b>Nhìn chung</b>: cấu trúc và nhãn lân cận giải thích phần lớn kết quả trên Reddit và TwiUSD; văn bản giúp thêm, nhiều hơn ở nút ít kết nối; cách gộp chủ yếu giúp không cần biết trước nguồn nào tốt.</p></div>
+</div></section>
+<section class="slide" id="bc-kl2"><header><span class="no">Kết luận</span><span class="tt">Hạn chế và hướng phát triển</span><span class="who">Mục Kết luận, mục 2, 3</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Hạn chế ở bốn mặt: dữ liệu, thí nghiệm LLM, quy trình và thống kê. Hướng gần nhất: so bộ nhúng lớn hơn (có và không xây trên LLM) cùng cỡ, và tinh chỉnh LLM ngay trên TwiUSD.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><div class="wrap"><table><tr><th>Mặt</th><th>Hạn chế chính</th></tr>
+<tr><td>Dữ liệu</td><td>Ba bộ chỉ có một cách chia; Cresci-15 không có văn bản gốc; TwiUSD mất một phần văn bản; Fox8, BotSim gần bão hoà; chỉ Instagram và Reddit vừa có văn bản gốc vừa có số công bố, mà văn bản Instagram ít thông tin còn Reddit bị cấu trúc chi phối</td></tr>
+<tr><td>Thí nghiệm LLM</td><td>Không có GPU rời tại chỗ; LLM giữ nguyên trọng số chỉ đọc 96 token đầu và bị nén 4 bit; LLM tinh chỉnh trên Cora, Citeseer chỉ khoảng 100 bước; 2 giá trị khởi tạo; 7B bị nén 4 bit nên lẫn ảnh hưởng của nén và kích thước; siêu tham số không chỉnh riêng cho từng kích thước</td></tr>
+<tr><td>Quy trình</td><td>Số công bố có thể dùng giao thức khác; một số thí nghiệm thiết kế sau khi có kết quả (đưa LLM vào GNN, gộp theo bậc, ngưỡng riêng TwiUSD); tập kiểm tra của các bộ một cách chia được dùng lại qua nhiều thí nghiệm, làm tăng khả năng gặp một kết quả dương do may mắn (Instagram: khoảng 20 đợt có ghi ngưỡng trước); ghi ngưỡng trước phần lớn do nhóm tự ghi nhận</td></tr>
+<tr><td>Thống kê</td><td>Chương 5 chưa có độ lệch chuẩn hay khoảng tin cậy; McNemar chưa tính dao động do huấn luyện lại; t ghép cặp trên các lần chia chồng lấn cho p thấp hơn thực tế (hiệu chỉnh mới áp dụng ở mục 4.5 và 5.3)</td></tr></table></div>
+<p><b>Hướng phát triển</b>: so Qwen3-Embedding 4B, 8B với bộ nhúng không xây trên LLM cùng cỡ; tinh chỉnh LLM trên TwiUSD để so trực tiếp hai cách dùng; cho LLM đọc cả văn bản của lân cận, viết lời giải thích như TAPE, hoặc huấn luyện LLM và GNN cùng nhau như GLEM; thử trên bộ có văn bản đầy đủ như TwiBot-22; chạy 7B ở fp16 hoặc 3B nén 4 bit để tách ảnh hưởng của nén.</p></div>
+</div></section>
+<h2 class="chap">Phụ lục</h2>
+<section class="slide" id="bc-pl"><header><span class="no">Phụ lục</span><span class="tt">Bảng ngưỡng đặt trước và mã nguồn</span><span class="who">Mục Phụ lục A, B</span></header><div class="body">
+<span class="lbl">Ý chính</span><div class="gist">Phụ lục A liệt kê ngưỡng và kết quả của các thí nghiệm chính, cùng các thí nghiệm có ngưỡng nhưng không đưa vào phần chính (kể cả MGTAB). Phụ lục B chỉ ra tệp mã và siêu tham số LoRA.</div>
+<span class="lbl">Giải thích dễ hiểu</span><div class="add"><p><b>Phụ lục A, phần chính.</b> Đạt: bước kiểm tra trên tập kiểm định (không kém mô hình con tốt nhất quá 0.3; thấp nhất -0.24; quy tắc này thêm sau khi thấy kết quả Instagram); Reddit theo khoảng tin cậy; văn bản (+8.94, 5/5); văn bản theo bậc trên Instagram; ngưỡng riêng TwiUSD cho Qwen3-Embedding; McNemar trên Reddit. Fox8 sau khi bỏ câu tự lộ không giảm (99.85 so với 99.82), tức không thấy phụ thuộc vào các câu này. Không đạt: TwiUSD so với GNN đã tinh chỉnh; các ngưỡng về LLM giữ nguyên trọng số, LLM tinh chỉnh 1.5B, tăng kích thước (-0.31 / -0.15; riêng quy tắc trung gian ở bản 3B, dùng để quyết định chạy tiếp 7B, là đạt), LLM trong GCN, gộp theo bậc; thay hẳn bge-small bằng mô hình nhúng LLM (-0.01; 3/5; -0.20); ngưỡng chung khi thêm mô hình nhúng LLM. Đối chứng bge-large: mức tăng không riêng của LLM.</p>
+<p><b>Phụ lục A, ngoài phần chính.</b> Ngưỡng ban đầu "vượt GLBench trên ít nhất 4 bộ" không đạt (hệ cuối vượt 2/4: Cora và Reddit). Bộ <b>MGTAB</b> và phần thí nghiệm ít nhãn bị bỏ khỏi phần chính vì so với RGT trên bộ này dùng số loại quan hệ khác nhau giữa các phiên bản (hai hoặc bảy), khó trình bày thành so sánh cùng đầu vào; kết quả vẫn được ghi lại (ví dụ MGTAB lập trường 88.93 so với RGT công bố 87.78, p = 0.006 khi dùng đủ bảy quan hệ).</p>
+<p><b>Phụ lục B.</b> Phương pháp chính ở <code>pilot/llmfe/stack2.py</code>; Qwen3-Embedding ở <code>pilot/zeroshot/embed_qwen3.py</code>; tinh chỉnh LLM ở thư mục <code>pilot/llmfe/kaggle/</code>. LoRA: hạng 16, alpha 32, dropout 0.05, tốc độ học 2e-4, lô 8 tích luỹ 2 bước, tối đa 256 token; số epoch tính theo số nút huấn luyện, trong khoảng 3 đến 15, chọn epoch tốt nhất trên tập kiểm định.</p></div>
+</div></section>
+</div>
+<script>
+(function(){
+  var KEY='ptmxh-doan-dochieu-mode';
+  function pick(){var h=location.hash.slice(1);if(h==='bc'||h.indexOf('bc-')===0)return 'bc';if(h)return 'slide';try{return localStorage.getItem(KEY)||'slide'}catch(e){return 'slide'}}
+  function show(m){document.querySelectorAll('.mode').forEach(function(d){d.classList.toggle('on',d.id===m)});
+    document.querySelectorAll('.modes button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.m===m?'true':'false')});
+    try{localStorage.setItem(KEY,m)}catch(e){}}
+  document.querySelectorAll('.modes button').forEach(function(b){b.addEventListener('click',function(){var m=b.dataset.m;show(m);history.replaceState(null,'','#'+m);window.scrollTo({top:0,behavior:'instant'})})});
+  window.addEventListener('hashchange',function(){show(pick());var h=location.hash.slice(1),t=h&&document.getElementById(h);if(h==='bc'||h==='slide')window.scrollTo({top:0,behavior:'instant'});else if(t)t.scrollIntoView({behavior:'instant'})});
+  var m=pick();show(m);
+  var h=location.hash.slice(1);if(h==='bc'||h==='slide'){window.scrollTo({top:0,behavior:'instant'})}else if(h){var t=document.getElementById(h);if(t){t.scrollIntoView({behavior:'instant'});window.addEventListener('load',function(){t.scrollIntoView({behavior:'instant'})})}}
+})();
+</script>
 </main>
 </body>
 </html>

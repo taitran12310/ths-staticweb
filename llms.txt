@@ -31,7 +31,7 @@ Trang tổng hợp tài liệu học tập. Mỗi môn có một trang danh sác
 
 ## Phân tích mạng xã hội
 
-- [Đọc hiểu đồ án: Kết hợp LLM và GNN trong phân tích mạng xã hội](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/DoAn_DocHieu.html): DoAn_DocHieu.html, cập nhật 09/12/2026, 87.7 KB
+- [Đọc hiểu đồ án: Kết hợp LLM và GNN trong phân tích mạng xã hội](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/DoAn_DocHieu.html): DoAn_DocHieu.html, cập nhật 09/12/2026, 164.8 KB
 - [Slide đồ án: Kết hợp LLM và GNN trong phân tích mạng xã hội](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/DoAn_Slide.html): DoAn_Slide.html, cập nhật 09/12/2026, 62.3 KB
 - [Slide (bản đầy đủ) — Mạng ga tàu Nhật Bản: dữ liệu, độ đo SNA và ứng dụng](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/BaiCaNhan_DuongSatNB_Slide.html): BaiCaNhan_DuongSatNB_Slide.html, cập nhật 05/12/2026, 69.0 KB
 - [Slide (ý tưởng & kế hoạch) — Mạng ga tàu Nhật Bản](https://taitran12310.github.io/ths-staticweb/phan-tich-mang-xa-hoi/BaiCaNhan_DuongSatNB_Slide_YTuong.html): BaiCaNhan_DuongSatNB_Slide_YTuong.html, cập nhật 05/12/2026, 29.9 KB
