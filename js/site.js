@@ -251,6 +251,104 @@
     });
   }
 
+  /* ---------- Menu phân cấp: nhóm theo học kỳ (SPEC-1) ---------- */
+  const GROUP_KEY = "ths-nav-groups";
+  const groups = Array.from(document.querySelectorAll(".side-group"));
+  if (groups.length && !window.__thsGroupBound) {
+    window.__thsGroupBound = true;
+    const mobile = window.matchMedia("(max-width: 1000px)");
+
+    function closedSet() {
+      return new Set((root.dataset.navClosed || "").split(/\s+/).filter(Boolean));
+    }
+
+    function saveClosed(set) {
+      const v = Array.from(set).join(" ");
+      if (v) root.dataset.navClosed = v;
+      else delete root.dataset.navClosed;
+      try {
+        if (v) localStorage.setItem(GROUP_KEY, v);
+        else localStorage.removeItem(GROUP_KEY);
+      } catch (e) {
+        /* ignore */
+      }
+    }
+
+    function btnOf(g) {
+      return g.querySelector(":scope > .side-group__btn");
+    }
+
+    function setPop(g, open) {
+      g.classList.toggle("is-pop", open);
+      btnOf(g).setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    // Dải biểu tượng (máy tính, menu thu gọn): môn con luôn hiện nên nút nhóm luôn ở trạng thái mở
+    function railMode() {
+      return !mobile.matches && root.dataset.nav === "collapsed";
+    }
+
+    function syncGroups() {
+      const closed = closedSet();
+      groups.forEach((g) => {
+        g.classList.remove("is-pop");
+        const open = mobile.matches
+          ? false
+          : railMode() || g.hasAttribute("data-current") || !closed.has(g.dataset.navGroup);
+        btnOf(g).setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    function closePops(except) {
+      groups.forEach((g) => {
+        if (g !== except && g.classList.contains("is-pop")) setPop(g, false);
+      });
+    }
+
+    groups.forEach((g) => {
+      btnOf(g).addEventListener("click", () => {
+        if (railMode()) return;
+        const btn = btnOf(g);
+        const open = btn.getAttribute("aria-expanded") !== "true";
+        if (mobile.matches) {
+          closePops(g);
+          setPop(g, open);
+          return;
+        }
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        const closed = closedSet();
+        if (open) closed.delete(g.dataset.navGroup);
+        else closed.add(g.dataset.navGroup);
+        saveClosed(closed);
+      });
+    });
+
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest(".side-group")) closePops(null);
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return;
+      const open = groups.find((g) => g.classList.contains("is-pop"));
+      if (!open) return;
+      setPop(open, false);
+      btnOf(open).focus();
+    });
+
+    let lastMobile = mobile.matches;
+    function onModeChange() {
+      if (mobile.matches === lastMobile) return;
+      lastMobile = mobile.matches;
+      syncGroups();
+    }
+    if (mobile.addEventListener) mobile.addEventListener("change", onModeChange);
+    else if (mobile.addListener) mobile.addListener(onModeChange);
+    window.addEventListener("resize", onModeChange);
+    document.querySelectorAll("[data-nav-toggle]").forEach((btn) => btn.addEventListener("click", syncGroups));
+
+    syncGroups();
+  }
+
   /* ---------- Badge sidebar từ data/listings.js (HTTP + file://) ---------- */
   function fillBadge(el, count, unit) {
     if (!el) return;
@@ -271,6 +369,14 @@
       fillBadge(badge, courseCount, "môn");
       const link = badge.closest("a");
       if (link) link.setAttribute("aria-label", `Trang chủ, ${Number(courseCount) || 0} môn`);
+    });
+
+    document.querySelectorAll("[data-badge='group']").forEach((badge) => {
+      const btn = badge.closest(".side-group__btn");
+      if (!btn) return;
+      const n = (btn.dataset.groupCourses || "").split(/\s+/).filter(Boolean).length;
+      fillBadge(badge, n, "môn");
+      btn.setAttribute("aria-label", `${btn.getAttribute("title") || "Nhóm"}, ${n} môn`);
     });
 
     document.querySelectorAll("[data-badge='course']").forEach((badge) => {

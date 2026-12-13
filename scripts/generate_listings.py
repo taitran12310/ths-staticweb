@@ -17,6 +17,7 @@ import json
 import os
 import re
 import subprocess
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -25,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MENU_JSON = ROOT / "data" / "menu.json"
 LISTINGS_JS = ROOT / "data" / "listings.js"
 SKIP_NAMES = {"index.html", ".DS_Store", "files.json"}
-SKIP_DIRS = {".git", "css", "js", "scripts", ".github", "data", "assets"}
+SKIP_DIRS = {".git", "css", "js", "scripts", ".github", "data", "assets", "docs"}
 DISPLAY_TZ = ZoneInfo("Asia/Ho_Chi_Minh")  # UTC+7
 DEFAULT_SITE_URL = "https://taitran12310.github.io/ths-staticweb/"
 TONES = ("mint", "peach", "butter", "sky")
@@ -37,6 +38,10 @@ UNIVERSITY = {
     "name": "Trường Đại học Công Thương TP. Hồ Chí Minh (HUIT)",
     "url": "https://huit.edu.vn/",
 }
+def site_css_hash() -> str:
+    return hashlib.sha1((ROOT / "css" / "site.css").read_bytes()).hexdigest()[:8]
+
+
 def site_js_hash() -> str:
     return hashlib.sha1((ROOT / "js" / "site.js").read_bytes()).hexdigest()[:8]
 
@@ -234,7 +239,7 @@ SPRITE = """<svg class="sprite" aria-hidden="true" focusable="false">
 
 COURSES_PER_PAGE = 4
 
-THEME_BOOT = """<script>(function(){var d=document.documentElement,t=null,n=null;d.classList.add("js");try{t=localStorage.getItem("ths-theme");n=localStorage.getItem("ths-nav")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;if(n==="collapsed"||n==="expanded")d.dataset.nav=n})();</script>"""
+THEME_BOOT = """<script>(function(){var d=document.documentElement,t=null,n=null,g=null;d.classList.add("js");try{t=localStorage.getItem("ths-theme");n=localStorage.getItem("ths-nav");g=localStorage.getItem("ths-nav-groups")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;if(n==="collapsed"||n==="expanded")d.dataset.nav=n;if(g)d.dataset.navClosed=g})();</script>"""
 
 def icon(name: str, cls: str = "icon") -> str:
     return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
@@ -275,7 +280,7 @@ def head(*, title: str, description: str, canonical: str, prefix: str, site: dic
 <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="{prefix}assets/fonts/nunito-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="{prefix}assets/fonts/nunito-vietnamese.woff2" crossorigin>
-{extra}<link rel="stylesheet" href="{prefix}css/site.css">
+{extra}<link rel="stylesheet" href="{prefix}css/site.css?v={site_css_hash()}">
 <script src="{prefix}js/site.js?v={site_js_hash()}" defer></script>
 {json_ld(ld)}
 </head>"""
@@ -316,6 +321,47 @@ def nav_badge_slot(*, kind: str, course_id: str | None = None) -> str:
     return f'<span class="side-nav__badge side-nav__badge--pending"{attrs} aria-hidden="true"></span>'
 
 
+def slugify(text: str) -> str:
+    text = text.replace("đ", "d").replace("Đ", "D")
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "nhom"
+
+
+def nav_course_item(c: dict, prefix: str, active: str | None) -> str:
+    cur = ' aria-current="page"' if c["id"] == active else ""
+    return (
+        f'<li><a href="{prefix}{c["href"]}"{cur} title="{e(c["title"])}" '
+        f'aria-label="{e(c["title"])}" data-nav-course="{e(c["id"])}">'
+        f'<span class="side-nav__icon tone-{c["tone"]}">'
+        f'{course_tile(c, prefix, 32)}</span>'
+        f'{nav_label(c["title"], c.get("shortTitle"))}'
+        f'{nav_badge_slot(kind="course", course_id=c["id"])}</a></li>'
+    )
+
+
+def nav_groups(courses: list[dict]) -> list[tuple[str | None, list[dict]]]:
+    """Gom môn theo `term` (giữ thứ tự xuất hiện đầu tiên); môn không có term đứng riêng ở cấp ngoài."""
+    out: list[tuple[str | None, list[dict]]] = []
+    by_term: dict[str, list[dict]] = {}
+    for c in courses:
+        term = (c.get("term") or "").strip()
+        if not term:
+            out.append((None, [c]))
+        elif term in by_term:
+            by_term[term].append(c)
+        else:
+            by_term[term] = [c]
+            out.append((term, by_term[term]))
+    return out
+
+
+def closed_style(rules: list[str]) -> str:
+    """Ẩn nhóm người dùng đã đóng ngay từ lần vẽ đầu (đọc html[data-nav-closed] do THEME_BOOT gắn)."""
+    if not rules:
+        return ""
+    return f"<style>@media (min-width:1001px){{{''.join(rules)}}}</style>"
+
+
 def sidebar(prefix: str, courses: list[dict], active: str | None, site: dict) -> str:
     home_cur = ' aria-current="page"' if active is None else ""
     items = [
@@ -323,22 +369,36 @@ def sidebar(prefix: str, courses: list[dict], active: str | None, site: dict) ->
         f'<span class="side-nav__icon tone-sky">{icon("home")}</span>'
         f"{nav_label('Trang chủ')}{nav_badge_slot(kind='home')}</a></li>"
     ]
-    for c in courses:
-        cur = ' aria-current="page"' if c["id"] == active else ""
+    closed_css: list[str] = []
+    for term, members in nav_groups(courses):
+        if term is None:
+            items.append(nav_course_item(members[0], prefix, active))
+            continue
+        gid = slugify(term)
+        has_cur = any(c["id"] == active for c in members)
+        cur_attr = " data-current" if has_cur else ""
+        ids = " ".join(c["id"] for c in members)
+        children = "".join(nav_course_item(c, prefix, active) for c in members)
         items.append(
-            f'<li><a href="{prefix}{c["href"]}"{cur} title="{e(c["title"])}" '
-            f'aria-label="{e(c["title"])}" data-nav-course="{e(c["id"])}">'
-            f'<span class="side-nav__icon tone-{c["tone"]}">'
-            f'{course_tile(c, prefix, 32)}</span>'
-            f'{nav_label(c["title"], c.get("shortTitle"))}'
-            f'{nav_badge_slot(kind="course", course_id=c["id"])}</a></li>'
+            f'<li class="side-group" data-nav-group="{gid}"{cur_attr}>'
+            f'<button type="button" class="side-group__btn" aria-expanded="true" aria-controls="nav-{gid}" '
+            f'title="{e(term)}" data-group-courses="{e(ids)}">'
+            f'<span class="side-nav__icon tone-butter">{icon("calendar")}</span>'
+            f"{nav_label(term, term)}"
+            f'<span class="side-nav__badge" data-badge="group" aria-hidden="true">{len(members)}</span>'
+            f'{icon("chevron", "icon side-group__chev")}</button>'
+            f'<ul class="side-group__list" id="nav-{gid}" aria-label="{e(term)}">{children}</ul></li>'
+        )
+        closed_css.append(
+            f'html[data-nav-closed~="{gid}"]:not([data-nav="collapsed"]) [data-nav-group="{gid}"]:not([data-current]) > .side-group__list{{display:none}}'
+            f'html[data-nav-closed~="{gid}"] [data-nav-group="{gid}"]:not([data-current]) .side-group__chev{{transform:none}}'
         )
     return f"""<aside class="sidebar" aria-label="Điều hướng" data-listings-js="{prefix}data/listings.js">
   <div class="side-top">
     <span class="side-top__label">Danh mục</span>
     <button type="button" class="side-toggle" data-nav-toggle aria-controls="side-nav" aria-expanded="true" aria-label="Thu gọn menu" title="Thu gọn menu">{icon("panel")}</button>
   </div>
-  <nav class="side-nav" id="side-nav" aria-label="Môn học"><ul>
+  {closed_style(closed_css)}<nav class="side-nav" id="side-nav" aria-label="Môn học"><ul>
     {"".join(items)}
   </ul></nav>
   <div class="side-card">
