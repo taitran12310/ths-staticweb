@@ -76,6 +76,66 @@
       "schoolYear": "2026–2027"
     },
     {
+      "id": "phan-tich-du-lieu-lon",
+      "title": "Phân tích dữ liệu lớn",
+      "shortTitle": "Dữ liệu lớn",
+      "description": "Môn học kỳ 2, chưa có tài liệu",
+      "path": "phan-tich-du-lieu-lon/",
+      "icon": "math",
+      "term": "Học kỳ 2",
+      "schoolYear": "2026–2027"
+    },
+    {
+      "id": "cac-van-de-hien-dai-trong-tri-tue-nhan-tao",
+      "title": "Các vấn đề hiện đại trong trí tuệ nhân tạo",
+      "shortTitle": "AI hiện đại",
+      "description": "Môn học kỳ 2, chưa có tài liệu",
+      "path": "cac-van-de-hien-dai-trong-tri-tue-nhan-tao/",
+      "icon": "algorithm",
+      "term": "Học kỳ 2",
+      "schoolYear": "2026–2027"
+    },
+    {
+      "id": "quan-ly-du-an-va-chuyen-doi-so",
+      "title": "Quản lý dự án và Chuyển đổi số",
+      "shortTitle": "QLDA & CĐS",
+      "description": "Môn học kỳ 2, chưa có tài liệu",
+      "path": "quan-ly-du-an-va-chuyen-doi-so/",
+      "icon": "research",
+      "term": "Học kỳ 2",
+      "schoolYear": "2026–2027"
+    },
+    {
+      "id": "hoc-may-nang-cao",
+      "title": "Học máy nâng cao",
+      "shortTitle": "Học máy",
+      "description": "Môn học kỳ 2, chưa có tài liệu",
+      "path": "hoc-may-nang-cao/",
+      "icon": "network",
+      "term": "Học kỳ 2",
+      "schoolYear": "2026–2027"
+    },
+    {
+      "id": "khai-thac-du-lieu-va-ung-dung",
+      "title": "Khai thác dữ liệu và ứng dụng",
+      "shortTitle": "KTDL",
+      "description": "Môn học kỳ 2, chưa có tài liệu",
+      "path": "khai-thac-du-lieu-va-ung-dung/",
+      "icon": "vision",
+      "term": "Học kỳ 2",
+      "schoolYear": "2026–2027"
+    },
+    {
+      "id": "cac-van-de-hien-dai-trong-an-toan-thong-tin",
+      "title": "Các vấn đề hiện đại trong an toàn thông tin",
+      "shortTitle": "ATTT",
+      "description": "Môn học kỳ 2, chưa có tài liệu",
+      "path": "cac-van-de-hien-dai-trong-an-toan-thong-tin/",
+      "icon": "code",
+      "term": "Học kỳ 2",
+      "schoolYear": "2026–2027"
+    },
+    {
       "id": "thong-tin",
       "title": "Thông tin",
       "shortTitle": "Thông tin",
