@@ -74,6 +74,14 @@
       "icon": "math",
       "term": "Học kỳ 1",
       "schoolYear": "2026–2027"
+    },
+    {
+      "id": "thong-tin",
+      "title": "Thông tin",
+      "shortTitle": "Thông tin",
+      "description": "Lịch tiết học và các trang tra cứu nhanh",
+      "path": "thong-tin/",
+      "icon": "folder"
     }
   ]
 }

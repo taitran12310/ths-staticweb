@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thời gian học các buổi sáng, chiều, tối tại HUIT — lịch lý thuyết và thực hành.">
+  <title>Thời gian học | HUIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0c1a24;
+      --bg-mid: #143044;
+      --accent: #3ecfbf;
+      --accent-soft: rgba(62, 207, 191, 0.18);
+      --text: #f2f7fa;
+      --text-muted: rgba(242, 247, 250, 0.7);
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --break-bg: rgba(255, 186, 92, 0.16);
+      --break-border: rgba(255, 186, 92, 0.35);
+      --radius: 16px;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Be Vietnam Pro", sans-serif;
+      --pad: clamp(0.6rem, 1.2vh, 1rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg-deep);
+      line-height: 1.35;
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--bg-deep);
+      padding: 0.5rem 0.85rem;
+      z-index: 100;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, rgba(62, 207, 191, 0.28), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 10%, rgba(88, 140, 255, 0.22), transparent 50%),
+        radial-gradient(ellipse 60% 50% at 70% 85%, rgba(255, 160, 90, 0.18), transparent 55%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 50%, #0e2433 100%);
+    }
+
+    .page {
+      width: min(1100px, calc(100% - 1.25rem));
+      height: 100dvh;
+      margin: 0 auto;
+      padding: var(--pad) 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-height: 0;
+    }
+
+    .topbar {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem 1rem;
+      padding: 0.55rem 0.85rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+    }
+
+    .brand {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.4vh, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #fff 20%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 0.3rem;
+      padding: 0.2rem;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+    }
+
+    .tab {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: clamp(0.78rem, 1.6vh, 0.9rem);
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      color: var(--text);
+    }
+
+    .tab[aria-selected="true"] {
+      color: var(--bg-deep);
+      background: var(--accent);
+    }
+
+    .tab .nw {
+      white-space: nowrap;
+    }
+
+    .tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.65rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+    }
+
+    .panel.is-active {
+      display: flex;
+    }
+
+    .panel-meta {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0.4rem 0.65rem;
+      font-size: clamp(0.72rem, 1.5vh, 0.82rem);
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+    }
+
+    .panel-meta.note {
+      color: #ffe0b0;
+      background: var(--break-bg);
+      border-color: var(--break-border);
+    }
+
+    .schedule {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      gap: 0.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+    }
+
+    .block {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .block-head {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.4rem 0.65rem;
+      background: rgba(62, 207, 191, 0.14);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .block-head h2 {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: clamp(0.78rem, 1.7vh, 0.9rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .block-head .range {
+      font-size: clamp(0.68rem, 1.4vh, 0.78rem);
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .block--chieu .block-head {
+      background: rgba(88, 140, 255, 0.16);
+    }
+
+    .block--toi .block-head {
+      background: rgba(255, 160, 90, 0.16);
+    }
+
+    .table-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: clamp(0.78rem, 1.7vh, 0.92rem);
+    }
+
+    tbody {
+      height: 100%;
+    }
+
+    tbody tr:not(.break-row) {
+      height: calc(100% / 7);
+    }
+
+    .block--toi tbody tr {
+      height: calc(100% / 4);
+    }
+
+    tbody td {
+      padding: 0.2rem 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+      color: var(--text);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even):not(.break-row) td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    td.period {
+      text-align: center;
+      width: 3.4rem;
+    }
+
+    .period-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.55rem;
+      height: 1.55rem;
+      padding: 0 0.2rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--bg-deep);
+      background: var(--accent);
+    }
+
+    .block--chieu .period-badge {
+      background: #7aa2ff;
+    }
+
+    .block--toi .period-badge {
+      background: #ffb45c;
+    }
+
+    td.time {
+      text-align: right;
+    }
+
+    .time-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: inherit;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      color: #d8fff9;
+      background: rgba(62, 207, 191, 0.16);
+      border: 1px solid rgba(62, 207, 191, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .block--chieu .time-chip {
+      color: #dce8ff;
+      background: rgba(122, 162, 255, 0.16);
+      border-color: rgba(122, 162, 255, 0.42);
+    }
+
+    .block--toi .time-chip {
+      color: #ffe7c4;
+      background: rgba(255, 180, 92, 0.16);
+      border-color: rgba(255, 180, 92, 0.42);
+    }
+
+    tr.break-row td {
+      padding: 0.15rem 0.5rem;
+      background: var(--break-bg);
+      color: #ffd9a0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-align: center;
+      border-bottom-color: var(--break-border);
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    /* Màn hẹp hoặc thấp (điện thoại dọc/ngang, tablet dọc): cuộn cả trang như bình thường,
+       cỡ chữ theo rem thay vì theo chiều cao màn hình, nút đủ lớn để bấm. */
+    @media (max-width: 820px), (max-height: 559px) {
+      html,
+      body {
+        height: auto;
+      }
+
+      body {
+        overflow: visible;
+        min-height: 100dvh;
+      }
+
+      .page {
+        width: min(1100px, calc(100% - 1rem));
+        height: auto;
+        min-height: 100dvh;
+        padding: 0.5rem 0 calc(0.75rem + env(safe-area-inset-bottom, 0px));
+        gap: 0.6rem;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.7rem 0.75rem;
+      }
+
+      .brand {
+        font-size: 1.5rem;
+      }
+
+      .tabs {
+        display: flex;
+        width: 100%;
+      }
+
+      .tab {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 44px;
+        padding: 0.45rem 0.6rem;
+        font-size: 0.95rem;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+      }
+
+      .panel {
+        padding: 0.6rem;
+        gap: 0.6rem;
+      }
+
+      .panel-meta {
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+
+      .schedule {
+        flex: 0 0 auto;
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 0.6rem;
+      }
+
+      .block-head {
+        padding: 0.55rem 0.75rem;
+      }
+
+      .block-head h2 {
+        font-size: 1rem;
+      }
+
+      .block-head .range {
+        font-size: 0.85rem;
+      }
+
+      .table-scroll {
+        overflow: visible;
+      }
+
+      table {
+        height: auto;
+        font-size: 1rem;
+      }
+
+      tbody {
+        height: auto;
+      }
+
+      tbody tr:not(.break-row),
+      .block--toi tbody tr {
+        height: auto;
+      }
+
+      tbody td {
+        padding: 0.45rem 0.75rem;
+      }
+
+      .period-badge {
+        min-width: 1.9rem;
+        height: 1.9rem;
+        font-size: 0.9rem;
+      }
+
+      tr.break-row td {
+        padding: 0.35rem 0.5rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Đủ rộng thì vẫn để 3 buổi cạnh nhau (tablet dọc, điện thoại ngang). */
+    @media (min-width: 720px) and (max-width: 820px), (min-width: 720px) and (max-height: 559px) {
+      .schedule {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+      }
+
+      tbody td {
+        padding: 0.45rem 0.55rem;
+      }
+
+      td.period {
+        width: 3rem;
+      }
+
+      .time-chip {
+        padding: 0.22rem 0.5rem;
+        font-size: 0.92rem;
+      }
+    }
+
+    /* Màn rất hẹp (≤ 360px): thu bớt khoảng đệm để giờ không bị cắt. */
+    @media (max-width: 360px) {
+      tbody td {
+        padding: 0.4rem 0.5rem;
+      }
+
+      td.period {
+        width: 2.9rem;
+      }
+
+      .time-chip {
+        padding: 0.2rem 0.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <h1 class="brand">Thời gian học</h1>
+      <div class="tabs" role="tablist" aria-label="Loại lịch học">
+        <button
+          class="tab"
+          role="tab"
+          id="tab-ly-thuyet"
+          aria-selected="true"
+          aria-controls="panel-ly-thuyet"
+          tabindex="0"
+          type="button"
+          data-tab="ly-thuyet"
+        ><span class="nw">Lý thuyết /</span> <span class="nw">Zoom</span></button>
+        <button
+          class="tab"
+          role="tab"
+          id="tab-thuc-hanh"
+          aria-selected="false"
+          aria-controls="panel-thuc-hanh"
+          tabindex="-1"
+          type="button"
+          data-tab="thuc-hanh"
+        ><span class="nw">Phòng máy /</span> <span class="nw">thực hành</span></button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section
+        class="panel is-active"
+        id="panel-ly-thuyet"
+        role="tabpanel"
+        aria-labelledby="tab-ly-thuyet"
+        data-panel="ly-thuyet"
+      >
+        <p class="panel-meta">Học phần lý thuyết, thực hành tại phòng lý thuyết / Zoom — có nghỉ giải lao 30 phút.</p>
+
+        <div class="schedule">
+          <div class="block block--sang">
+            <div class="block-head">
+              <h2>Buổi sáng</h2>
+              <span class="range">06h30 – 12h00</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="period"><span class="period-badge">1</span></td>
+                    <td class="time"><span class="time-chip">06h30 – 07h20</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">2</span></td>
+                    <td class="time"><span class="time-chip">07h20 – 08h10</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">3</span></td>
+                    <td class="time"><span class="time-chip">08h10 – 09h00</span></td>
+                  </tr>
+                  <tr class="break-row">
+                    <td colspan="2">Nghỉ giải lao 30 phút</td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">4</span></td>
+                    <td class="time"><span class="time-chip">09h30 – 10h20</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">5</span></td>
+                    <td class="time"><span class="time-chip">10h20 – 11h10</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">6</span></td>
+                    <td class="time"><span class="time-chip">11h10 – 12h00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="block block--chieu">
+            <div class="block-head">
+              <h2>Buổi chiều</h2>
+              <span class="range">12h30 – 18h00</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="period"><span class="period-badge">7</span></td>
+                    <td class="time"><span class="time-chip">12h30 – 13h20</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">8</span></td>
+                    <td class="time"><span class="time-chip">13h20 – 14h10</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">9</span></td>
+                    <td class="time"><span class="time-chip">14h10 – 15h00</span></td>
+                  </tr>
+                  <tr class="break-row">
+                    <td colspan="2">Nghỉ giải lao 30 phút</td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">10</span></td>
+                    <td class="time"><span class="time-chip">15h30 – 16h20</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">11</span></td>
+                    <td class="time"><span class="time-chip">16h20 – 17h10</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">12</span></td>
+                    <td class="time"><span class="time-chip">17h10 – 18h00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="block block--toi">
+            <div class="block-head">
+              <h2>Buổi tối</h2>
+              <span class="range">18h10 – 21h30</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="period"><span class="period-badge">13</span></td>
+                    <td class="time"><span class="time-chip">18h10 – 19h00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">14</span></td>
+                    <td class="time"><span class="time-chip">19h00 – 19h50</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">15</span></td>
+                    <td class="time"><span class="time-chip">19h50 – 20h40</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">16</span></td>
+                    <td class="time"><span class="time-chip">20h40 – 21h30</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="panel"
+        id="panel-thuc-hanh"
+        role="tabpanel"
+        aria-labelledby="tab-thuc-hanh"
+        data-panel="thuc-hanh"
+        hidden
+      >
+        <p class="panel-meta note">Phòng máy / thực hành / thí nghiệm / GDQP–AN / GDTC — không nghỉ giải lao.</p>
+
+        <div class="schedule">
+          <div class="block block--sang">
+            <div class="block-head">
+              <h2>Buổi sáng</h2>
+              <span class="range">07h00 – 12h00</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="period"><span class="period-badge">1</span></td>
+                    <td class="time"><span class="time-chip">07h00 – 07h50</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">2</span></td>
+                    <td class="time"><span class="time-chip">07h50 – 08h40</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">3</span></td>
+                    <td class="time"><span class="time-chip">08h40 – 09h30</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">4</span></td>
+                    <td class="time"><span class="time-chip">09h30 – 10h20</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">5</span></td>
+                    <td class="time"><span class="time-chip">10h20 – 11h10</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">6</span></td>
+                    <td class="time"><span class="time-chip">11h10 – 12h00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="block block--chieu">
+            <div class="block-head">
+              <h2>Buổi chiều</h2>
+              <span class="range">12h30 – 17h30</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="period"><span class="period-badge">7</span></td>
+                    <td class="time"><span class="time-chip">12h30 – 13h20</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">8</span></td>
+                    <td class="time"><span class="time-chip">13h20 – 14h10</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">9</span></td>
+                    <td class="time"><span class="time-chip">14h10 – 15h00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">10</span></td>
+                    <td class="time"><span class="time-chip">15h00 – 15h50</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">11</span></td>
+                    <td class="time"><span class="time-chip">15h50 – 16h40</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">12</span></td>
+                    <td class="time"><span class="time-chip">16h40 – 17h30</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="block block--toi">
+            <div class="block-head">
+              <h2>Buổi tối</h2>
+              <span class="range">18h00 – 21h20</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="period"><span class="period-badge">13</span></td>
+                    <td class="time"><span class="time-chip">18h00 – 18h50</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">14</span></td>
+                    <td class="time"><span class="time-chip">18h50 – 19h40</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">15</span></td>
+                    <td class="time"><span class="time-chip">19h40 – 20h30</span></td>
+                  </tr>
+                  <tr>
+                    <td class="period"><span class="period-badge">16</span></td>
+                    <td class="time"><span class="time-chip">20h30 – 21h20</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activate(tabId) {
+        tabs.forEach((tab) => {
+          const selected = tab.dataset.tab === tabId;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+
+        panels.forEach((panel) => {
+          const active = panel.dataset.panel === tabId;
+          panel.classList.toggle("is-active", active);
+          panel.hidden = !active;
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activate(tab.dataset.tab));
+
+        tab.addEventListener("keydown", (event) => {
+          const key = event.key;
+          if (key !== "ArrowLeft" && key !== "ArrowRight" && key !== "Home" && key !== "End") {
+            return;
+          }
+
+          event.preventDefault();
+          let nextIndex = index;
+          if (key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          if (key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (key === "Home") nextIndex = 0;
+          if (key === "End") nextIndex = tabs.length - 1;
+
+          const next = tabs[nextIndex];
+          next.focus();
+          activate(next.dataset.tab);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
