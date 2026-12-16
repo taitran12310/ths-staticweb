@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toán cho tin học — Ôn kiểm tra Chương 1 &amp; 2</title>
+<meta name="description" content="Tổng hợp bài tập Chương 1 (phân tích ma trận) và Chương 2 (tối ưu hóa): đề, lời giải từng bước, công thức và giải thích thêm. Có bản PDF để in.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:light;--ink:#2e2a26;--muted:#7a6f64;--head:#5a3a24;--accent:#b5622f;--peach:#fbe7d6;--line:#eadfd3;--paper:#fffdf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ background:#f3e9dd radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.2px) 0 0/8px 8px fixed}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;
+ background:rgba(243,233,221,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;border:1px solid #dcc7b2;background:linear-gradient(180deg,#fff,#f8eee4);
+ color:var(--head);font:600 14px/1.2 system-ui,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;box-shadow:0 1px 0 #fff inset,0 2px 5px rgba(90,58,36,.12)}
+.btn--primary{background:linear-gradient(180deg,#c9733d,#a9572a);border-color:#94491f;color:#fff}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:900px;margin:76px auto 64px;padding:40px 52px 52px;background:var(--paper);border-radius:16px;
+ box-shadow:0 1px 2px rgba(90,58,36,.08),0 18px 40px rgba(90,58,36,.14)}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px;color:var(--head)}
+.sub{color:var(--muted);margin:0 0 18px}
+nav.toc{margin:18px 0 8px;padding:14px 18px;border-radius:14px;background:#fbf4ec;border:1px solid var(--line)}
+nav.toc summary{cursor:pointer;font-weight:700;color:var(--head)}
+nav.toc a{display:block;padding:3px 6px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.45}
+nav.toc a:hover{background:var(--peach)}
+nav.toc a.t2{margin-top:8px;font-weight:700;color:var(--head)}
+nav.toc a.t3,nav.toc a.t4{padding-left:20px}
+@media (min-width:1400px){main{margin-left:calc(50% - 330px)}
+ nav.toc{position:fixed;top:72px;left:calc(50% - 700px);width:320px;max-height:calc(100vh - 92px);overflow:auto;margin:0}}
+h2{margin:44px -18px 8px;padding:10px 18px;border-radius:12px;font-size:21px;line-height:1.35;color:var(--head);background:linear-gradient(180deg,#fdf0e4,var(--peach))}
+h3{margin:30px 0 8px;padding-bottom:4px;font-size:18.5px;line-height:1.4;color:var(--head);border-bottom:2px solid var(--line)}
+h4{margin:22px 0 6px;font-size:16.5px;color:var(--head)}
+p{margin:0 0 10px}
+.de{margin:10px 0;padding:10px 14px;border:1px solid #9c8b7c;border-radius:6px;background:#fff}
+.kq{margin:12px 0;padding:10px 14px;border:2.5px solid #4a3426;border-radius:6px;background:#fff}
+.de p:last-child,.kq p:last-child,.hieu p:last-child{margin-bottom:0}
+.de>b+p,.kq>b+p{display:inline}
+.lg{margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid #4a3426;color:var(--head)}
+.buoc{color:var(--head)}
+.ct{margin:4px 0 6px 16px}
+.hieu{margin:12px 0 12px 14px;padding:8px 14px;border:1.5px dotted #b09a86;border-radius:8px;background:#fbf7f1;font-size:15px;color:#4a423b}
+.hieu-h{font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.center{text-align:center;margin:8px 0}
+.tbl{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;margin:0 auto;font-size:15px}
+th,td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{border-bottom:2px solid #b8a594}
+pre{overflow-x:auto;padding:12px 14px;border-radius:8px;background:#2b2622;color:#f4ece4;font-size:13.5px;line-height:1.5}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{font-size:1.05em}
+.top{position:fixed;right:16px;bottom:16px;z-index:20;width:42px;height:42px;padding:0;justify-content:center;border-radius:50%}
+footer{margin-top:32px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:640px){main{margin:64px 0 40px;padding:24px 16px 32px;border-radius:0}h1{font-size:23px}
+ h2{margin:34px -8px 6px;padding:9px 10px;font-size:18px}.btn .lbl{display:none}body{font-size:16px}.hieu{margin-left:0}}
+@media print{.topbar,.top,nav.toc{display:none}main{margin:0;box-shadow:none;padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="topbar" role="toolbar" aria-label="Công cụ">
+  <a class="btn" href="index.html" aria-label="Quay lại danh sách môn Toán cho tin học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span class="lbl">Quay lại</span></a>
+  <span class="spacer"></span>
+  <a class="btn btn--primary" href="OnTap_KiemTra.pdf" download title="Tải bản PDF để in (A4, in trắng đen)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="lbl">Tải PDF</span></a>
+</div>
+<main>
+<h1>Toán cho tin học — Tổng hợp bài tập</h1>
+<p class="sub">Chương 1: Phân tích ma trận · Chương 2: Tối ưu hóa. Tài liệu ôn kiểm tra (được mở tài liệu giấy): đề, lời giải từng bước, công thức và phần giải thích thêm. <a href="OnTap_KiemTra.pdf" download>Tải bản PDF để in</a>.</p>
+<nav class="toc" aria-label="Mục lục"><details open><summary>Mục lục</summary>
+<a class="t2" href="#s1">Phần 0A. Kiến thức nền</a>
+<a class="t2" href="#s15">Phần 0B. Tóm tắt công thức và quy trình giải từng dạng</a>
+<a class="t2" href="#s18">Phần I. Bài tập Chương 1 (đề Buổi 2)</a>
+<a class="t3" href="#s19">Bài 1.5 — Chéo hóa trực giao ma trận đối xứng</a>
+<a class="t3" href="#s20">Bài 1.6 — Ma trận không chéo hóa được</a>
+<a class="t3" href="#s21">Bài 1.7 — Sylvester và Cholesky cấp 2</a>
+<a class="t3" href="#s22">Bài 1.8 — Hai phép thế tam giác</a>
+<a class="t3" href="#s23">Bài 1.9 — SVD đầy đủ và SVD gọn</a>
+<a class="t3" href="#s24">Bài 1.10 — Chuẩn và xấp xỉ hạng một</a>
+<a class="t3" href="#s25">Bài 1.11 — Năng lượng được giữ lại</a>
+<a class="t3" href="#s26">Bài 1.18 — Phân tích QR rút gọn</a>
+<a class="t3" href="#s27">Bài 1.19 — Bình phương tối thiểu bằng QR</a>
+<a class="t3" href="#s28">Bài 1.20 — Nghiệm có chuẩn nhỏ nhất</a>
+<a class="t3" href="#s29">Bài 1.21 — Điều kiện Moore–Penrose</a>
+<a class="t2" href="#s30">Phần II. Bài tập thêm Buổi 2 (T.1–T.4)</a>
+<a class="t3" href="#s31">Bài T.1 — SVD ma trận \(3\times2\)</a>
+<a class="t3" href="#s32">Bài T.2 — Compact SVD</a>
+<a class="t3" href="#s33">Bài T.3 — Phân tích Cholesky cấp 3</a>
+<a class="t3" href="#s34">Bài T.4 — Giải hệ bằng Cholesky</a>
+<a class="t2" href="#s35">Phần III. Bài làm trên lớp Buổi 3</a>
+<a class="t3" href="#s36">BT1 — Phân tích SVD ma trận \(3\times2\)</a>
+<a class="t3" href="#s37">BT2 — Xác định dương và phân rã Cholesky</a>
+<a class="t2" href="#s38">Phần IV. Bài tự xem thêm Buổi 3 (11 câu)</a>
+<a class="t3" href="#s39">Câu 1 — Định thức, hạng, nghịch đảo, xác định dương</a>
+<a class="t3" href="#s40">Câu 2 — Phân rã LU (Doolittle)</a>
+<a class="t3" href="#s41">Câu 3 — Phân rã \(LDL\T\)</a>
+<a class="t3" href="#s42">Câu 4 — Phân rã Cholesky \(A=CC\T\)</a>
+<a class="t3" href="#s43">Câu 5 — Phân rã QR bằng Gram–Schmidt</a>
+<a class="t3" href="#s44">Câu 7 — SVD và xấp xỉ hạng 2</a>
+<a class="t3" href="#s45">Câu 8 — Giải \(AX=b\) bằng Cholesky</a>
+<a class="t3" href="#s46">Câu 9 — Cực tiểu hàm bậc hai</a>
+<a class="t3" href="#s47">Câu 10 — PCA</a>
+<a class="t3" href="#s48">Câu 11 — Mô phỏng \(N_3(0,A)\) bằng Cholesky</a>
+<a class="t2" href="#s49">Phần V. Chương 2 — Tối ưu hóa</a>
+<a class="t3" href="#s50">V.1 Các ví dụ giải trên lớp (Buổi 5) — mẫu trình bày</a>
+<a class="t4" href="#s51">Ví dụ Lagrange 1 — ràng buộc tuyến tính</a>
+<a class="t4" href="#s52">Ví dụ Lagrange 2 — ràng buộc đường tròn</a>
+<a class="t4" href="#s53">Ví dụ giảm dốc một biến (VD 2.4.1)</a>
+<a class="t4" href="#s54">Ví dụ giảm dốc hai biến (VD 2.4.2)</a>
+<a class="t3" href="#s55">V.2 Bài tập Chương 2</a>
+<a class="t3" href="#s56">Bài 2.9 — Hàm lồi</a>
+<a class="t3" href="#s57">Bài 2.15 — Giảm dốc một biến</a>
+<a class="t3" href="#s58">Bài 2.16 — Ổn định bước</a>
+<a class="t3" href="#s59">Bài 2.17 — Giảm dốc hai biến</a>
+</details></nav>
+<h2 id="s1">Phần 0A. Kiến thức nền</h2>
+<p><em>Phần này để tra cứu khi đọc lời giải gặp chỗ chưa hiểu. Mỗi mục có một ví dụ nhỏ tính tay.</em></p>
+<h3 id="s2">A.1 Ký hiệu thường gặp</h3>
+<div class="center"><div class="tbl"><table><tr><th>Ký hiệu</th><th>Nghĩa</th></tr><tr><td>\(\Rightarrow\)</td><td>``suy ra''.   \(\iff\): ``tương đương'' (hai điều kiện đúng cùng lúc).</td></tr><tr><td>\(\forall x\)</td><td>``với mọi \(x\)''.   \(x\in\mathbb R^n\): \(x\) là vectơ có \(n\) số thực.</td></tr><tr><td>\(\sum_{i=1}^n a_i\)</td><td>tổng \(a_1+a_2+\dots+a_n\).</td></tr><tr><td>\(a_{ij}\)</td><td>phần tử ở hàng \(i\), cột \(j\) của ma trận \(A\).</td></tr><tr><td>\(A\T\)</td><td>ma trận chuyển vị (đổi hàng thành cột).</td></tr><tr><td>\(I\), \(I_n\)</td><td>ma trận đơn vị: số 1 trên đường chéo, 0 ở mọi chỗ khác.</td></tr><tr><td>\(\det A\), \(|A|\)</td><td>định thức của ma trận vuông \(A\).</td></tr><tr><td>\(\|x\|\), \(\|x\|_2\)</td><td>độ dài (chuẩn) của <em>vectơ</em> \(x\) (A.5).</td></tr><tr><td>\(\|A\|_2\), \(\|A\|_F\)</td><td>chuẩn của <em>ma trận</em>: \(\|A\|_2=\sigma_1\) (giá trị kỳ dị lớn nhất, Bài 1.10); \(\|A\|_F\) xem A.5.</td></tr><tr><td>\(\rank A\)</td><td>hạng của \(A\): số <em>tối đa</em> các hàng (hoặc cột) độc lập tuyến tính (A.8).</td></tr><tr><td>\(\diag(a,b,c)\)</td><td>ma trận chéo có \(a,b,c\) trên đường chéo.</td></tr><tr><td>\(A\succ0\)</td><td>\(A\) xác định dương.   \(A\succeq0\): nửa xác định dương (A.12).</td></tr><tr><td>\(\operatorname{span}\), \(\dim\)</td><td>tập mọi tổ hợp tuyến tính; số chiều (A.8).</td></tr><tr><td>\(\mathcal C(A)\), \(N(A)\)</td><td>không gian cột, không gian không (A.8).</td></tr><tr><td>cấp \(n\)</td><td>ma trận vuông cỡ \(n\times n\).</td></tr><tr><td>\(\checkmark\)</td><td>``kiểm tra đúng''.</td></tr></table></div></div>
+<h3 id="s3">A.2 Ma trận, vectơ, chuyển vị</h3>
+<p>Ma trận cỡ \(m\times n\) là bảng số có \(m\) hàng, \(n\) cột. Vectơ (cột) là ma trận \(n\times1\); để tiết kiệm chỗ ta viết \(x=(1,2,3)\T\) nghĩa là cột \(\begin{pmatrix}1\\2\\3\end{pmatrix}\).</p>
+<p><b>Chuyển vị</b> \(A\T\): hàng 1 của \(A\) thành cột 1 của \(A\T\), … 
+\(A=\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{pmatrix}\ (2\times3)\ \Rightarrow\ A\T=\begin{pmatrix}1&amp;4\\2&amp;5\\3&amp;6\end{pmatrix}\ (3\times2)\).
+Tính chất: \((A\T)\T=A\), \((AB)\T=B\T A\T\) (đảo thứ tự).</p>
+<h3 id="s4">A.3 Cộng, nhân với một số, nhân ma trận</h3>
+<p><b>Cộng/trừ</b> hai ma trận cùng cỡ: cộng/trừ từng phần tử cùng vị trí. <b>Nhân một số</b> \(k\) với ma trận: nhân \(k\) vào từng phần tử.
+Ví dụ quan trọng: \(A-3I=\begin{pmatrix}4&amp;1\\1&amp;4\end{pmatrix}-\begin{pmatrix}3&amp;0\\0&amp;3\end{pmatrix}=\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\) (chỉ trừ trên đường chéo); 
+\(\tfrac1{\sqrt2}(1,1)\T=(\tfrac1{\sqrt2},\tfrac1{\sqrt2})\T\).</p>
+<p><b>Nhân hai ma trận.</b>
+\(A\) cỡ \(m\times n\) nhân \(B\) cỡ \(n\times p\) (số cột của \(A\) = số hàng của \(B\)) được \(AB\) cỡ \(m\times p\).
+Phần tử \((i,j)\) của \(AB\) = <b>hàng \(i\) của \(A\) ``nhân'' cột \(j\) của \(B\)</b>: nhân từng cặp rồi cộng.
+\[
+\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\begin{pmatrix}5\\6\end{pmatrix}=\begin{pmatrix}1\cdot5+2\cdot6\\3\cdot5+4\cdot6\end{pmatrix}=\begin{pmatrix}17\\39\end{pmatrix},\qquad
+\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}=\begin{pmatrix}2&amp;1\\4&amp;3\end{pmatrix}.
+\]
+Lưu ý: thường \(AB\ne BA\). \(AI=IA=A\). Nhân ma trận với vectơ \(x\): \(Ax=x_1(\text{cột 1})+x_2(\text{cột 2})+\dots\) (tổ hợp các cột).</p>
+<p><b>\(Ax=b\) chính là một hệ phương trình</b>: \(\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}5\\6\end{pmatrix}\iff\begin{cases}x_1+2x_2=5\\3x_1+4x_2=6\end{cases}\).</p>
+<p><b>Vectơ cột nhân vectơ hàng</b> \(uv\T\) (cỡ \(n\times n\), dùng trong SVD, phân rã phổ):
+\(\begin{pmatrix}1\\2\end{pmatrix}(3\ \ 4)=\begin{pmatrix}3&amp;4\\6&amp;8\end{pmatrix}\) (phần tử \((i,j)=u_iv_j\)).</p>
+<h3 id="s5">A.4 Các loại ma trận đặc biệt</h3>
+<ul><li><p><b>Vuông</b>: số hàng = số cột. <b>Đường chéo chính</b>: \(a_{11},a_{22},\dots,a_{nn}\).</p></li><li><p><b>Chéo</b>: ngoài đường chéo toàn 0. <b>Tam giác trên</b>: dưới đường chéo toàn 0. <b>Tam giác dưới</b>: trên đường chéo toàn 0.</p></li><li><p><b>Đối xứng</b>: \(A\T=A\), tức \(a_{ij}=a_{ji}\) (gương qua đường chéo). Ví dụ \(\begin{pmatrix}4&amp;1\\1&amp;4\end{pmatrix}\).</p></li><li><p><b>Trực giao</b>: ma trận <em>vuông</em> \(Q\) với \(Q\T Q=I\) (các cột dài 1, đôi một vuông góc — ``trực chuẩn'', xem A.5). Khi đó \(Q^{-1}=Q\T\). Nếu \(Q\) không vuông (như \(Q\) cỡ \(3\times2\) của QR rút gọn) thì \(Q\T Q=I\) chỉ có nghĩa ``cột trực chuẩn'': không có \(Q^{-1}\) và \(QQ\T\ne I\).</p></li></ul>
+<h3 id="s6">A.5 Tích vô hướng, độ dài, chuẩn hóa, vuông góc</h3>
+<p>Với \(x=(x_1,\dots,x_n)\T\), \(y=(y_1,\dots,y_n)\T\):</p>
+<ul><li><p><b>Tích vô hướng</b>: \(x\T y=x_1y_1+x_2y_2+\dots+x_ny_n\) (một số).</p></li><li><p><b>Độ dài (chuẩn 2)</b>: \(\|x\|=\sqrt{x\T x}=\sqrt{x_1^2+\dots+x_n^2}\).</p></li><li><p><b>Chuẩn hóa</b> (đưa về độ dài 1, giữ hướng): \(q=\dfrac{x}{\|x\|}\).</p></li><li><p><b>Vuông góc (trực giao)</b>: \(x\perp y\iff x\T y=0\). <b>Trực chuẩn</b>: vuông góc đôi một và mỗi vectơ dài 1.</p></li></ul>
+<p>Ví dụ: \(x=(1,2,2)\T\): \(\|x\|=\sqrt{1+4+4}=3\), \(q=(\tfrac13,\tfrac23,\tfrac23)\T\). \(x\T(2,-1,0)\T=2-2+0=0\) nên vuông góc.</p>
+<p><b>Chuẩn Frobenius</b> của ma trận: \(\|A\|_F=\sqrt{\text{tổng bình phương mọi phần tử}}\).</p>
+<h3 id="s7">A.6 Định thức</h3>
+<p><b>Cấp 2:</b> \(\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc\). Ví dụ \(\begin{vmatrix}4&amp;1\\1&amp;4\end{vmatrix}=16-1=15\).</p>
+<p><b>Cấp 3 — khai triển theo hàng 1</b> (dấu xen kẽ \(+,-,+\); mỗi số nhân với định thức cấp 2 còn lại khi xóa hàng và cột của nó):
+\[
+\begin{vmatrix}a&amp;b&amp;c\\d&amp;e&amp;f\\g&amp;h&amp;i\end{vmatrix}=a\begin{vmatrix}e&amp;f\\h&amp;i\end{vmatrix}-b\begin{vmatrix}d&amp;f\\g&amp;i\end{vmatrix}+c\begin{vmatrix}d&amp;e\\g&amp;h\end{vmatrix}.
+\]
+Ví dụ: \(\begin{vmatrix}4&amp;2&amp;2\\2&amp;5&amp;3\\2&amp;3&amp;6\end{vmatrix}=4\begin{vmatrix}5&amp;3\\3&amp;6\end{vmatrix}-2\begin{vmatrix}2&amp;3\\2&amp;6\end{vmatrix}+2\begin{vmatrix}2&amp;5\\2&amp;3\end{vmatrix}=4(30-9)-2(12-6)+2(6-10)=84-12-8=64\).</p>
+<p><b>Cấp 3 — quy tắc Sarrus</b> (cách khác): \(aei+bfg+cdh-ceg-afh-bdi\).</p>
+<p><b>Tính chất hay dùng</b>: ma trận tam giác/chéo: \(\det=\) tích đường chéo; \(\det(AB)=\det A\det B\); \(\det A\T=\det A\); \(A\) khả nghịch (có ma trận nghịch đảo, A.9) \(\iff\det A\ne0\). Ma trận có \(\det A=0\) gọi là <b>suy biến</b>.</p>
+<p><b>Định thức con chính đầu</b> \(\Delta_k\): định thức của góc trên-trái cỡ \(k\times k\). Với \(A\) cấp 3: \(\Delta_1=a_{11}\), \(\Delta_2=\begin{vmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\end{vmatrix}\), \(\Delta_3=\det A\).</p>
+<h3 id="s8">A.7 Hệ phương trình, khử Gauss, hạng</h3>
+<p>Hệ \(Ax=b\). <b>Khử Gauss</b>: dùng 3 phép biến đổi hàng (đổi chỗ hai hàng; nhân một hàng với số \(\ne0\); cộng vào một hàng bội của hàng khác, viết \(h_2\leftarrow h_2-2h_1\)) để đưa về <b>dạng bậc thang</b>: số khác 0 đầu tiên của mỗi hàng (<b>phần tử trụ</b>) nằm lùi dần sang phải, dưới trụ toàn 0.</p>
+<p><b>Hạng</b> \(\rank A\) = số hàng khác 0 của dạng bậc thang = số trụ.
+Ví dụ \(\begin{pmatrix}1&amp;2\\2&amp;4\end{pmatrix}\xrightarrow{h_2-2h_1}\begin{pmatrix}1&amp;2\\0&amp;0\end{pmatrix}\): hạng 1.</p>
+<p><b>Hệ tam giác</b> giải rất dễ:</p>
+<ul><li><p>Tam giác <em>dưới</em> — <b>thế xuôi</b> (từ trên xuống): \(\begin{cases}2y_1=4\\y_1+3y_2=8\end{cases}\Rightarrow y_1=2\Rightarrow 3y_2=8-2\Rightarrow y_2=2\).</p></li><li><p>Tam giác <em>trên</em> — <b>thế ngược</b> (từ dưới lên): \(\begin{cases}x_1+x_2=3\\2x_2=2\end{cases}\Rightarrow x_2=1\Rightarrow x_1=2\).</p></li></ul>
+<h3 id="s9">A.8 Độc lập tuyến tính, span, số chiều, hai không gian của \(A\)</h3>
+<ul><li><p><b>Tổ hợp tuyến tính</b> của \(a_1,\dots,a_k\): \(c_1a_1+\dots+c_ka_k\). \(\operatorname{span}\{a_1,\dots,a_k\}\): tập <em>mọi</em> tổ hợp như vậy.</p></li><li><p><b>Độc lập tuyến tính</b>: \(c_1a_1+\dots+c_ka_k=0\) chỉ khi mọi \(c_i=0\) (không vectơ nào là tổ hợp của các vectơ kia). Ví dụ \((1,2)\) và \((2,4)\) <em>phụ thuộc</em> vì \((2,4)=2(1,2)\).</p></li><li><p><b>Số chiều</b> \(\dim\): số vectơ độc lập tuyến tính tối đa trong tập đó (một đường thẳng: 1, một mặt phẳng: 2).</p></li><li><p><b>Không gian cột</b> \(\mathcal C(A)=\operatorname{span}\{\text{các cột của }A\}\), \(\dim\mathcal C(A)=\rank A\).
+<b>Không gian không</b> \(N(A)=\{x: Ax=0\}\), \(\dim N(A)=n-\rank A\) (\(n\) = số cột).</p></li></ul>
+<h3 id="s10">A.9 Ma trận nghịch đảo</h3>
+<p>\(A^{-1}\) là ma trận thỏa \(AA^{-1}=A^{-1}A=I\). Cấp 2: \(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}\).
+Cấp 3: \(A^{-1}=\dfrac{1}{\det A}\begin{pmatrix}C_{11}&amp;C_{21}&amp;C_{31}\\C_{12}&amp;C_{22}&amp;C_{32}\\C_{13}&amp;C_{23}&amp;C_{33}\end{pmatrix}\), với <b>phần bù đại số</b> \(C_{ij}=(-1)^{i+j}\det M_{ij}\) (\(M_{ij}\): xóa hàng \(i\), cột \(j\)). Chú ý chỉ số bị <em>đảo</em> (\(C_{ji}\) đặt ở vị trí \((i,j)\)).</p>
+<h3 id="s11">A.10 Giá trị riêng và vectơ riêng</h3>
+<p>Số \(\lambda\) là <b>giá trị riêng</b> (trị riêng) của \(A\) nếu có vectơ \(v\ne0\) với \(Av=\lambda v\) (\(A\) chỉ nhân \(v\) với một số \(\lambda\): kéo giãn/co lại, đảo chiều nếu \(\lambda&lt;0\); \(v\) vẫn nằm trên cùng một đường thẳng); \(v\) là <b>vectơ riêng</b>.</p>
+<p><b>Cách tìm:</b></p>
+<ol><li><p>Giải <b>phương trình đặc trưng</b> \(\det(A-\lambda I)=0\) (\(A-\lambda I\): trừ \(\lambda\) vào các số trên đường chéo).
+Cấp 2: \(\lambda^2-(\tr A)\lambda+\det A=0\).
+Cấp 3: \(\lambda^3-(\tr A)\lambda^2+S_2\lambda-\det A=0\), với \(S_2\) = tổng ba định thức con chính cấp 2 (giữ hàng/cột \(\{1,2\}\), \(\{1,3\}\), \(\{2,3\}\)):
+\(S_2=\begin{vmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\end{vmatrix}+\begin{vmatrix}a_{11}&amp;a_{13}\\a_{31}&amp;a_{33}\end{vmatrix}+\begin{vmatrix}a_{22}&amp;a_{23}\\a_{32}&amp;a_{33}\end{vmatrix}\).</p></li><li><p>Với mỗi \(\lambda\), giải hệ \((A-\lambda I)v=0\). Vì \(\det(A-\lambda I)=0\) nên các phương trình <em>phụ thuộc nhau</em> (cấp 2: hai phương trình tỉ lệ, thực chất còn 1 phương trình 2 ẩn), do đó hệ luôn có vô số nghiệm; chọn một nghiệm gọn, rồi chuẩn hóa nếu cần.</p></li></ol>
+<p>Ví dụ \(A=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}\): \(\lambda^2-4\lambda+3=0\Rightarrow\lambda=3,1\).
+\(\lambda=3\): \(\begin{pmatrix}-1&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=0\Rightarrow -a+b=0\) (hàng 2 là hàng 1 nhân \(-1\)) \(\Rightarrow v=(1,1)\T\).
+\(\lambda=1\): \(\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=0\Rightarrow a+b=0\Rightarrow v=(1,-1)\T\).</p>
+<p><b>Mẹo giải \((A-\lambda I)v=0\) cấp 2:</b> hai hàng tỉ lệ nhau, chỉ cần một hàng \((p\ \ q)\): nghiệm \(v=(q,-p)\T\) (hoặc \((-q,p)\T\)). Ví dụ hàng \((-1\ \ 1)\Rightarrow v=(1,1)\T\).
+<b>Cấp 3:</b> đa thức bậc 3, thử nghiệm nguyên là ước của hằng số (\(\pm1,\pm2,\dots\)); tìm được một nghiệm \(\lambda_0\) thì chia đa thức cho \((\lambda-\lambda_0)\) bằng <b>sơ đồ Horner</b> còn bậc 2. Ví dụ \(\lambda^3-16\lambda^2+68\lambda-80\), \(\lambda_0=2\): hạ hệ số \(1\); \(-16+2\cdot1=-14\); \(68+2\cdot(-14)=40\); \(-80+2\cdot40=0\) (dư 0 \(\checkmark\)) \(\Rightarrow\lambda^2-14\lambda+40\).
+<b>Vectơ riêng cấp 3</b>: \((A-\lambda I)v=0\) có hai hàng độc lập \(r_1,r_2\) thì \(v=r_1\times r_2\) (tích có hướng, A.11), hoặc khử Gauss.
+<b>Kiểm tra</b>: tổng các trị riêng \(=\tr A\) (tổng đường chéo); tích các trị riêng \(=\det A\).
+<b>Lưu ý</b>: trị riêng có thể là số phức (vd ma trận quay); ma trận <em>đối xứng</em> thì mọi trị riêng đều thực và các vectơ riêng ứng với trị riêng khác nhau vuông góc nhau.</p>
+<h3 id="s12">A.11 Tích có hướng trong \(\mathbb R^3\)</h3>
+<p>\(u\times v=(u_2v_3-u_3v_2,\ \ u_3v_1-u_1v_3,\ \ u_1v_2-u_2v_1)\T\). Vectơ này vuông góc với cả \(u\) và \(v\). Nếu \(u,v\) trực chuẩn thì \(u\times v\) cũng dài 1. Dùng để bổ sung cột thứ 3 cho \(U\) trong SVD.
+Ví dụ \((1,0,0)\times(0,1,0)=(0\cdot0-0\cdot1,\ 0\cdot0-1\cdot0,\ 1\cdot1-0\cdot0)=(0,0,1)\).</p>
+<h3 id="s13">A.12 Xác định dương</h3>
+<p>\(A\) đối xứng là <b>xác định dương</b> (\(A\succ0\)) nếu \(x\T Ax&gt;0\) với mọi \(x\ne0\); <b>nửa xác định dương</b> (\(A\succeq0\)) nếu \(x\T Ax\ge0\).
+Ví dụ \(A=\begin{pmatrix}3&amp;1\\1&amp;2\end{pmatrix}\): \(x\T Ax=3x_1^2+2x_1x_2+2x_2^2=3\big(x_1+\tfrac{x_2}{3}\big)^2+\tfrac53x_2^2&gt;0\) khi \(x\ne0\) (thêm bớt để thành tổng bình phương).
+Cách kiểm nhanh (<b>Sylvester</b>): mọi \(\Delta_k&gt;0\) (A.6). Ở đây \(\Delta_1=3&gt;0\), \(\Delta_2=5&gt;0\). Tương đương: mọi trị riêng \(&gt;0\).</p>
+<h3 id="s14">A.13 Đạo hàm riêng, gradien, Hessian (Chương 2)</h3>
+<p><b>Đạo hàm một biến</b> cần nhớ: \((x^n)'=nx^{n-1}\), \((c)'=0\), \((ax+b)^2\) có đạo hàm \(2a(ax+b)\).</p>
+<p><b>Đạo hàm riêng</b> \(f_x=\dfrac{\partial f}{\partial x}\): đạo hàm theo \(x\), <b>coi \(y\) là hằng số</b>. Ví dụ \(f=2x^2+xy+y^2\):
+\(f_x=4x+y\) (\(xy\) đạo hàm theo \(x\) được \(y\); \(y^2\) là hằng số nên mất); \(f_y=x+2y\).</p>
+<p><b>Gradien</b> \(\nabla f=(f_x,f_y)\T\): hướng \(f\) tăng nhanh nhất; \(-\nabla f\) là hướng giảm nhanh nhất.</p>
+<p><b>Hessian</b> \(H=\begin{pmatrix}f_{xx}&amp;f_{xy}\\f_{yx}&amp;f_{yy}\end{pmatrix}\): đạo hàm riêng cấp 2 (\(f_{xy}\): lấy \(f_x\) rồi đạo hàm theo \(y\)). Với ví dụ trên: \(f_{xx}=4,\ f_{xy}=f_{yx}=1,\ f_{yy}=2\) (hàm thông thường luôn có \(f_{xy}=f_{yx}\), nên \(H\) đối xứng).</p>
+<p><b>Điểm dừng</b>: điểm có \(\nabla f=0\) (mọi đạo hàm riêng bằng 0) — ứng viên cực trị.</p>
+<h2 id="s15">Phần 0B. Tóm tắt công thức và quy trình giải từng dạng</h2>
+<h3 id="s16">0.1 Chương 1 — Phân tích ma trận</h3>
+<p><b>(a) Vết, định thức, hạng, khả nghịch.</b>
+\(\tr(A)=\sum a_{ii}\). Ma trận tam giác: \(\det A=\) tích đường chéo. Hạng = số hàng khác 0 sau khử Gauss (dạng bậc thang).
+Ma trận vuông cấp \(n\): khả nghịch \(\iff \det A\ne0 \iff \rank A=n\).
+Nghịch đảo: \(A^{-1}=\dfrac{1}{\det A}\operatorname{adj}(A)\) với \(\operatorname{adj}(A)=(C_{ij})\T\), \(C_{ij}=(-1)^{i+j}\det M_{ij}\).</p>
+<p><b>(b) Không gian cột, không gian không.</b>
+Khử Gauss \(A\) về bậc thang. Cột chứa phần tử trụ \(\Rightarrow\) các cột tương ứng <em>của \(A\) ban đầu</em> là cơ sở của \(\mathcal C(A)\).
+Ẩn không trụ là ẩn tự do; cho lần lượt một ẩn tự do \(=1\), các ẩn tự do khác \(=0\) \(\Rightarrow\) cơ sở của \(N(A)\).
+<b>Hệ thức hạng – số chiều:</b> \(\rank A+\dim N(A)=n\) (số cột).</p>
+<p><b>(c) Chiếu trực giao lên vectơ \(u\):</b> \(\operatorname{proj}_u x=\dfrac{u\T x}{u\T u}\,u\). Nếu \(Q\) có cột trực chuẩn: \(P=QQ\T\) chiếu lên \(\mathcal C(Q)\).</p>
+<p><b>(d) Gram–Schmidt.</b> Cách dùng trong các bài giải (chuẩn hóa ngay từng vectơ, tiện cho QR):
+\[
+q_1=\frac{a_1}{\|a_1\|},\qquad v_k=a_k-\sum_{j&lt;k}(q_j\T a_k)\,q_j,\qquad q_k=\frac{v_k}{\|v_k\|}.
+\]
+Cách tương đương (trừ hình chiếu lên \(v_j\) chưa chuẩn hóa rồi mới chuẩn hóa ở cuối): \(v_k=a_k-\sum_{j&lt;k}\frac{a_k\T v_j}{v_j\T v_j}v_j\). Hai cách cho <em>cùng</em> \(q_k\).
+Kiểm tra: \(q_i\T q_j=0\) (\(i\ne j\)), \(\|q_i\|=1\), tức \(Q\T Q=I\).</p>
+<p><b>(e) QR rút gọn</b> (\(A\) cỡ \(m\times n\), cột độc lập tuyến tính \(\Rightarrow R\) khả nghịch): \(A=QR\), \(Q\) cỡ \(m\times n\) cột trực chuẩn, \(R\) cỡ \(n\times n\) tam giác trên:
+\[
+r_{kk}=\|v_k\|_2,\qquad r_{jk}=q_j\T a_k\ (j&lt;k).
+\]
+<b>Bình phương tối thiểu</b> \(\min\|Ax-b\|_2^2\): giải \(R\hat x=Q\T b\) bằng thế ngược. Phần dư \(r=b-A\hat x\) vuông góc với mọi cột của \(A\) (\(A\T r=0\)).
+(Cách khác: phương trình chuẩn \(A\T A\hat x=A\T b\): nhân \(A\T\) vào \(A\hat x=b-r\) và dùng \(A\T r=0\).)</p>
+<p><b>(f) Giá trị riêng, chéo hóa.</b>
+Giải \(\det(A-\lambda I)=0\) (đa thức đặc trưng). Với mỗi \(\lambda\): giải \((A-\lambda I)v=0\).
+Cấp 2: \(\lambda^2-\tr(A)\lambda+\det A=0\). Cấp 3: \(\lambda^3-\tr(A)\lambda^2+S_2\lambda-\det A=0\) (\(S_2\): tổng 3 định thức con chính cấp 2, A.10); tìm một nghiệm nguyên rồi chia Horner.
+\(A\) chéo hóa được trên \(\mathbb R\) \(\iff\) đa thức đặc trưng có đủ \(n\) nghiệm thực (tính cả bội) <em>và</em> với mọi \(\lambda\): \(\dim N(A-\lambda I)\) (bội hình học) \(=\) bội đại số.
+\(A\) <b>đối xứng</b> \(\Rightarrow\) trị riêng thực, luôn chéo hóa trực giao: \(A=Q\Lambda Q\T=\sum\lambda_i q_iq_i\T\) (phân rã phổ), suy ra \(A^n=Q\Lambda^nQ\T\), \(A^{1/2}=Q\Lambda^{1/2}Q\T\) (khi \(\lambda_i\ge0\)).</p>
+<p><b>(g) Xác định dương — tiêu chuẩn Sylvester.</b> \(A\) đối xứng xác định dương \(\iff\) mọi định thức con chính đầu \(\Delta_1,\Delta_2,\dots,\Delta_n&gt;0\)
+\(\iff\) mọi giá trị riêng \(&gt;0\). (Nửa xác định dương: \(x\T Ax\ge0\ \forall x\).)</p>
+<p><b>(h) Cholesky \(A=LL\T\)</b> (\(A\) đối xứng xác định dương, \(\ell_{ii}&gt;0\)). Tính theo thứ tự cột:
+\[
+\ell_{11}=\sqrt{a_{11}},\quad \ell_{i1}=\frac{a_{i1}}{\ell_{11}},\quad
+\ell_{22}=\sqrt{a_{22}-\ell_{21}^2},\quad \ell_{32}=\frac{a_{32}-\ell_{31}\ell_{21}}{\ell_{22}},\quad
+\ell_{33}=\sqrt{a_{33}-\ell_{31}^2-\ell_{32}^2}.
+\]
+Tổng quát: \(\ell_{jj}=\sqrt{a_{jj}-\sum_{k&lt;j}\ell_{jk}^2}\), \(\ell_{ij}=\big(a_{ij}-\sum_{k&lt;j}\ell_{ik}\ell_{jk}\big)/\ell_{jj}\) (\(i&gt;j\)).
+<b>Giải \(Ax=b\):</b> \(LL\T x=b\). Đặt \(y=L\T x\): thế xuôi \(Ly=b\) (từ trên xuống), rồi thế ngược \(L\T x=y\) (từ dưới lên).
+\(\det A=(\ell_{11}\ell_{22}\cdots\ell_{nn})^2\).
+<b>LU (Doolittle)</b> (làm được khi khử Gauss không phải đổi hàng, tức mọi phần tử trụ \(\ne0\)): \(L\) có đường chéo 1, chứa các hệ số nhân khi khử Gauss; \(U\) là ma trận bậc thang. <b>\(LDL\T\):</b> \(D=\diag(u_{11},\dots,u_{nn})\); \(L\) giống LU. Liên hệ: Cholesky \(=L\sqrt D\).</p>
+<p><b>(i) SVD \(A=U\Sigma V\T\)</b> — quy trình 5 bước:</p>
+<ol><li><p>Tính \(A\T A\) (chọn \(A\T A\) nếu nó nhỏ hơn \(AA\T\)).</p></li><li><p>Trị riêng \(\lambda_i\) của \(A\T A\), xếp giảm dần; \(\sigma_i=\sqrt{\lambda_i}\).</p></li><li><p>Vectơ riêng trực chuẩn của \(A\T A\) \(\Rightarrow\) cột của \(V\).</p></li><li><p>\(u_i=\dfrac{Av_i}{\sigma_i}\) với \(\sigma_i&gt;0\); nếu thiếu cột để \(U\) vuông thì bổ sung vectơ đơn vị vuông góc (giải hệ \(u\T u_1=0,\dots\) hoặc tích có hướng trong \(\mathbb R^3\)).</p></li><li><p>Viết \(A=U\Sigma V\T\), \(\Sigma\) cùng cỡ với \(A\). Thử lại.</p></li></ol>
+<p><b>Đường tắt</b>: \(A\) đối xứng xác định dương \(\Rightarrow\) SVD trùng phân rã phổ: \(\sigma_i=\lambda_i\), \(U=V=Q\) (vì \(A\T A=A^2\) có trị riêng \(\lambda_i^2\) và \(Aq_i/\lambda_i=q_i\)).
+Kích thước: SVD đầy đủ \(U_{m\times m}\Sigma_{m\times n}V\T_{n\times n}\); SVD gọn (compact) với \(r=\rank A\): \(U_{m\times r}\Sigma_{r\times r}V\T_{r\times n}\).</p>
+<p><b>(j) Chuẩn và xấp xỉ hạng thấp (Eckart–Young).</b>
+\(\|A\|_2=\sigma_1\), \(\|A\|_F=\sqrt{\sum a_{ij}^2}=\sqrt{\sum\sigma_i^2}\).
+\(A_k=\sum_{i\le k}\sigma_iu_iv_i\T\) là xấp xỉ hạng \(k\) tốt nhất:
+\(\|A-A_k\|_2=\sigma_{k+1}\), \(\|A-A_k\|_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}\).
+Năng lượng giữ lại: \(\dfrac{\sigma_1^2+\dots+\sigma_k^2}{\sum\sigma_i^2}\).</p>
+<p><b>(k) Giả nghịch đảo \(A^+\).</b> \(A^+=V\Sigma^+U\T=\sum_{\sigma_i&gt;0}\frac1{\sigma_i}v_iu_i\T\) (\(\Sigma^+\): nghịch đảo các \(\sigma_i&gt;0\), chuyển vị kích thước).
+Ma trận chéo (vuông): \(A^+\) = nghịch đảo các số khác 0 trên đường chéo, giữ nguyên số 0 (không vuông thì chuyển vị thêm kích thước).
+Hạng hàng đầy đủ: \(A^+=A\T(AA\T)^{-1}\); hạng cột đầy đủ: \(A^+=(A\T A)^{-1}A\T\).
+\(x^+=A^+b\) là nghiệm (bình phương tối thiểu) có chuẩn nhỏ nhất.
+Bốn điều kiện Moore–Penrose: \(AA^+A=A\), \(A^+AA^+=A^+\), \((AA^+)\T=AA^+\), \((A^+A)\T=A^+A\).</p>
+<p><b>(l) Số điều kiện</b> \(\kappa_2(A)=\sigma_{\max}/\sigma_{\min}\) (ma trận đối xứng: \(|\lambda|_{\max}/|\lambda|_{\min}\)).
+\(\dfrac{\|\Delta x\|}{\|x\|}\le\kappa_2(A)\dfrac{\|\Delta b\|}{\|b\|}\): \(\kappa\) lớn \(\Rightarrow\) nghiệm rất nhạy với sai số dữ liệu.</p>
+<h3 id="s17">0.2 Chương 2 — Tối ưu hóa</h3>
+<p><b>(a) Gradien, Hessian.</b> \(\nabla f=(f_x,f_y)\T\); \(H_f=\begin{pmatrix}f_{xx}&amp;f_{xy}\\f_{yx}&amp;f_{yy}\end{pmatrix}\).
+Hàm bậc hai \(f(x)=\tfrac12x\T Qx-c\T x\): \(\nabla f=Qx-c\), \(H_f=Q\).
+<b>Lập \(Q,c\) từ \(f\) khai triển</b> \(f=ax_1^2+bx_1x_2+dx_2^2-c_1x_1-c_2x_2\): \(Q=\begin{pmatrix}2a&amp;b\\b&amp;2d\end{pmatrix}\) (tức \(Q=H_f\)), \(c=(c_1,c_2)\T\).
+Nếu \(Q\succ0\): cực tiểu duy nhất \(x^*=Q^{-1}c\) (giải hệ \(Qx=c\)), \(f_{\min}=-\tfrac12c\T x^*\).</p>
+<p><b>(b) Cực trị không ràng buộc.</b> Giải \(\nabla f=0\) tìm điểm dừng. Tại điểm dừng: \(H\succ0\) (\(\Delta_1&gt;0,\Delta_2&gt;0\)) \(\Rightarrow\) cực tiểu; \(H\prec0\) (\(\Delta_1&lt;0,\Delta_2&gt;0\)) \(\Rightarrow\) cực đại; \(\det H&lt;0\) \(\Rightarrow\) điểm yên ngựa; \(\det H=0\) \(\Rightarrow\) chưa kết luận được (phải xét thêm).
+<b>Lồi:</b> \(H_f(x)\succeq0\ \forall x\) \(\Rightarrow\) lồi; \(H_f(x)\succ0\ \forall x\) \(\Rightarrow\) lồi nghiêm ngặt; hàm lồi nghiêm ngặt có điểm dừng thì đó là cực tiểu toàn cục duy nhất.</p>
+<p><b>(c) Lagrange</b> (\(\min/\max f\) với \(g=0\)) — quy trình:</p>
+<ol><li><p>Lập \(\mathcal L(x,y,\lambda)=f(x,y)+\lambda g(x,y)\).</p></li><li><p>Giải hệ \(\mathcal L_x=0,\ \mathcal L_y=0,\ \mathcal L_\lambda=g=0\) \(\Rightarrow\) điểm dừng \(M_0\) và \(\lambda_0\).</p></li><li><p>Lập <b>Hessian viền</b> tại \((M_0,\lambda_0)\) và tính định thức:
+\(\det H_{\mathcal L}=\begin{vmatrix}0&amp;g_x&amp;g_y\\g_x&amp;\mathcal L_{xx}&amp;\mathcal L_{xy}\\g_y&amp;\mathcal L_{yx}&amp;\mathcal L_{yy}\end{vmatrix}\)
+(hoặc đặt hàng/cột \(\lambda\) ở cuối: \(\begin{vmatrix}\mathcal L_{xx}&amp;\mathcal L_{xy}&amp;g_x\\\mathcal L_{yx}&amp;\mathcal L_{yy}&amp;g_y\\g_x&amp;g_y&amp;0\end{vmatrix}\) — cùng giá trị).</p></li><li><p>\(\det&gt;0\Rightarrow\) <b>cực đại</b> có điều kiện; \(\det&lt;0\Rightarrow\) <b>cực tiểu</b> có điều kiện (hai biến, một ràng buộc; đây là cực trị <em>địa phương</em>).</p></li><li><p>Nếu đề hỏi giá trị lớn/nhỏ nhất và tập ràng buộc đóng, bị chặn (vd đường tròn): \(f\) liên tục nên chắc chắn đạt max, min; so sánh \(f\) tại mọi điểm dừng để kết luận.</p></li></ol>
+<p>Quy ước: \(\mathcal L=f+\lambda g\) (dùng \(f-\lambda g\) chỉ đổi dấu \(\lambda\), kết quả không đổi). \(\lambda\) ở đây là <em>nhân tử Lagrange</em>, không liên quan trị riêng.</p>
+<p><b>(d) Giảm dốc (gradient descent) bước cố định \(\alpha\):</b> \(x^{(k+1)}=x^{(k)}-\alpha\nabla f(x^{(k)})\).</p>
+<ul><li><p>Một biến \(f(x)=a(x-x^*)^2+\dots\): đặt sai số \(e^{(k)}=x^{(k)}-x^*\), được \(e^{(k+1)}=(1-2a\alpha)e^{(k)}\) \(\Rightarrow\) \(e^{(k)}=(1-2a\alpha)^ke^{(0)}\).</p></li><li><p>Hội tụ từ mọi điểm đầu \(\iff |1-\alpha f''|&lt;1 \iff 0&lt;\alpha&lt;\dfrac{2}{f''}\).</p></li><li><p>Hàm bậc hai nhiều biến với \(Q\) <b>đối xứng xác định dương</b>: \(e^{(k+1)}=(I-\alpha Q)e^{(k)}\); hội tụ từ mọi điểm đầu \(\iff 0&lt;\alpha&lt;\dfrac{2}{\lambda_{\max}(Q)}\).</p></li><li><p>Số bước, <b>một biến</b>: \(|e^{(k)}|=|e^{(0)}|\rho^k&lt;\varepsilon\) với \(\rho=|1-\alpha f''|\). Lấy \(\ln\) hai vế: \(k\ln\rho&lt;\ln(\varepsilon/|e^{(0)}|)\); vì \(\ln\rho&lt;0\), chia cho nó phải <em>đổi chiều</em>: \(k&gt;\dfrac{\ln(\varepsilon/|e^{(0)}|)}{\ln\rho}\); số nguyên nhỏ nhất thỏa là đáp số chính xác. (Khi \(\rho=\tfrac12\) có thể viết gọn \(2^k&gt;|e^{(0)}|/\varepsilon\), như Bài 2.15.)</p></li><li><p>Số bước, <b>nhiều biến</b>: \(\|e^{(k)}\|\le\rho^k\|e^{(0)}\|\) với \(\rho=\max_i|1-\alpha\lambda_i(Q)|\); công thức trên cho số bước <em>đủ</em> (chưa chắc nhỏ nhất).</p></li></ul>
+<h2 id="s18">Phần I. Bài tập Chương 1 (đề Buổi 2)</h2>
+<p>Gồm các bài <b>1.5–1.11 và 1.18–1.21</b>.</p>
+<h3 id="s19">Bài 1.5 — Chéo hóa trực giao ma trận đối xứng</h3>
+<div class="de"><b>ĐỀ.</b> <p>Cho \(A=\begin{pmatrix}4&amp;1\\1&amp;4\end{pmatrix}\). Tìm đa thức đặc trưng, giá trị riêng và các vectơ riêng chuẩn hóa. Viết \(A=Q\Lambda Q\T\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>đề hỏi gì</b></div><p><b>Đa thức đặc trưng</b>: \(p(\lambda)=\det(A-\lambda I)\). Nghiệm của nó là <b>giá trị riêng</b> (A.10).
+\(A=Q\Lambda Q\T\): \(\Lambda\) là ma trận chéo chứa các giá trị riêng; \(Q\) có các cột là vectơ riêng <em>đã chuẩn hóa</em>, theo đúng thứ tự của \(\Lambda\). Ma trận <b>đối xứng</b> luôn viết được như vậy với \(Q\) trực giao.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Đa thức đặc trưng.</b></p>
+<div class="ct"><b>Công thức:</b> \(p(\lambda)=\det(A-\lambda I)\).</div>
+<p>\[
+p(\lambda)=\begin{vmatrix}4-\lambda&amp;1\\1&amp;4-\lambda\end{vmatrix}=(4-\lambda)^2-1=\lambda^2-8\lambda+15.
+\]</p>
+<p><b class="buoc">Bước 2 — Giá trị riêng.</b>  \(\lambda^2-8\lambda+15=0\iff(\lambda-5)(\lambda-3)=0\Rightarrow\lambda_1=5,\ \lambda_2=3\).</p>
+<p><b class="buoc">Bước 3 — Vectơ riêng.</b></p>
+<div class="ct"><b>Công thức:</b> giải \((A-\lambda I)v=0\), rồi \(q=v/\|v\|\).</div>
+<p>\(\lambda_1=5\): \(\begin{pmatrix}-1&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=0\Rightarrow -a+b=0\Rightarrow v=(1,1)\T\), \(\|v\|=\sqrt2\), \(q_1=\tfrac1{\sqrt2}(1,1)\T\).<br>
+\(\lambda_2=3\): \(\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=0\Rightarrow a+b=0\Rightarrow v=(1,-1)\T\), \(q_2=\tfrac1{\sqrt2}(1,-1)\T\).</p>
+<p><b class="buoc">Bước 4 — Kết luận.</b> 
+\[
+A=Q\Lambda Q\T,\qquad Q=\frac1{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix},\qquad \Lambda=\begin{pmatrix}5&amp;0\\0&amp;3\end{pmatrix}.
+\]</p>
+<p><b class="buoc">Thử lại.</b>  Hai thừa số \(\tfrac1{\sqrt2}\) (của \(Q\) và \(Q\T\)) nhân lại được \(\tfrac12\): \(Q\Lambda Q\T=\tfrac12\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}5&amp;0\\0&amp;3\end{pmatrix}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}=\tfrac12\begin{pmatrix}5&amp;3\\5&amp;-3\end{pmatrix}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}=\tfrac12\begin{pmatrix}8&amp;2\\2&amp;8\end{pmatrix}=A\). \(\checkmark\)</p>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>kiểm tra nhanh và lưu ý</b></div><p>\(\lambda_1+\lambda_2=8=\tr A\) và \(\lambda_1\lambda_2=15=\det A\) — dùng để soát trị riêng.
+\(q_1\T q_2=\frac12(1-1)=0\): với ma trận đối xứng, vectơ riêng của hai trị riêng khác nhau tự động vuông góc, nên không cần Gram–Schmidt.
+Cột thứ \(k\) của \(Q\) phải ứng với phần tử thứ \(k\) của \(\Lambda\). Đổi dấu một vectơ riêng (\(-q\)) vẫn đúng.</p></div>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(p(\lambda)=\lambda^2-8\lambda+15\); \(\lambda=5,3\); \(q_1=\frac{1}{\sqrt2}(1,1)\T\), \(q_2=\frac1{\sqrt2}(1,-1)\T\); \(A=Q\,\diag(5,3)\,Q\T\).</p></div>
+<h3 id="s20">Bài 1.6 — Ma trận không chéo hóa được</h3>
+<div class="de"><b>ĐỀ.</b> <p>Xét \(A=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\). Ma trận có chéo hóa được trên \(\mathbb R\) không? Trình bày chứng minh bằng số chiều không gian riêng.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>đề hỏi gì</b></div><p><b>Chéo hóa được</b>: viết được \(A=PDP^{-1}\) với \(D\) chéo; điều này cần đủ \(n\) vectơ riêng độc lập (cấp 2 cần 2 vectơ).
+<b>Không gian riêng</b> \(E_\lambda=N(A-\lambda I)\): tập mọi vectơ riêng của \(\lambda\) (thêm vectơ 0; span, dim, \(N(\cdot)\) xem A.8). \(\dim E_\lambda\) = <b>bội hình học</b>; số lần \(\lambda\) lặp trong đa thức đặc trưng = <b>bội đại số</b>.
+<b>Tiêu chuẩn</b> (trên \(\mathbb R\), khi đa thức đặc trưng có đủ \(n\) nghiệm thực): chéo hóa được \(\iff\) với mọi \(\lambda\), bội hình học = bội đại số.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Trị riêng.</b>  \(\det(A-\lambda I)=\begin{vmatrix}1-\lambda&amp;1\\0&amp;1-\lambda\end{vmatrix}=(1-\lambda)^2=0\Rightarrow\lambda=1\) (bội đại số 2).</p>
+<p><b class="buoc">Bước 2 — Không gian riêng.</b>  \(A-I=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\); \((A-I)v=0\iff v_2=0\), \(v_1\) tùy ý.
+\(E_1=\operatorname{span}\{(1,0)\T\}\), \(\dim E_1=1\) (cũng bằng \(2-\rank(A-I)=2-1\)).</p>
+<p><b class="buoc">Bước 3 — Kết luận.</b>  Bội hình học \(1&lt;2=\) bội đại số. Tổng số chiều các không gian riêng là \(1&lt;2\), không đủ 2 vectơ riêng độc lập. Vậy \(A\) <b>không chéo hóa được</b> trên \(\mathbb R\).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>Không chéo hóa được: \(\lambda=1\) bội đại số 2 nhưng \(\dim E_1=1\).</p></div>
+<h3 id="s21">Bài 1.7 — Sylvester và Cholesky cấp 2</h3>
+<div class="de"><b>ĐỀ.</b> <p>Kiểm tra xác định dương của \(A=\begin{pmatrix}3&amp;1\\1&amp;2\end{pmatrix}\) theo tiêu chuẩn Sylvester; tìm \(L\) sao cho \(A=LL\T\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>đề hỏi gì</b></div><p><b>Xác định dương</b>: \(x\T Ax&gt;0\) với mọi \(x\ne0\) (A.12 tính cụ thể cho chính ma trận này: \(x\T Ax=3(x_1+\tfrac{x_2}3)^2+\tfrac53x_2^2&gt;0\)). <b>Sylvester</b>: ma trận <em>đối xứng</em> là xác định dương \(\iff\) mọi định thức con chính đầu \(\Delta_1,\Delta_2,\dots\) dương (A.6).
+<b>Cholesky</b>: viết \(A=LL\T\), \(L\) tam giác dưới, đường chéo dương. Chỉ làm được khi \(A\) đối xứng xác định dương — vì vậy đề bắt kiểm tra trước.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Sylvester.</b>  \(A\T=A\) (đối xứng).
+\(\Delta_1=3&gt;0\); \(\Delta_2=\det A=3\cdot2-1\cdot1=5&gt;0\). Vậy \(A\) xác định dương.</p>
+<p><b class="buoc">Bước 2 — Cholesky.</b>  Đặt \(L=\begin{pmatrix}\ell_{11}&amp;0\\\ell_{21}&amp;\ell_{22}\end{pmatrix}\). Nhân ra:
+\[
+LL\T=\begin{pmatrix}\ell_{11}^2&amp;\ell_{11}\ell_{21}\\\ell_{11}\ell_{21}&amp;\ell_{21}^2+\ell_{22}^2\end{pmatrix}=\begin{pmatrix}3&amp;1\\1&amp;2\end{pmatrix}.
+\]
+So sánh từng phần tử:
+\(\ell_{11}^2=3\Rightarrow\ell_{11}=\sqrt3\); 
+\(\ell_{11}\ell_{21}=1\Rightarrow\ell_{21}=\dfrac{1}{\sqrt3}\); 
+\(\ell_{21}^2+\ell_{22}^2=2\Rightarrow\ell_{22}=\sqrt{2-\tfrac13}=\sqrt{\tfrac53}\).</p>
+<p><b class="buoc">Bước 3 — Thử lại.</b>  \(\ell_{11}^2=3\), \(\ell_{11}\ell_{21}=1\), \(\ell_{21}^2+\ell_{22}^2=\tfrac13+\tfrac53=2\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(A\succ0\) (\(\Delta_1=3,\ \Delta_2=5\)); \(L=\begin{pmatrix}\sqrt3&amp;0\\ \frac{1}{\sqrt3}&amp;\sqrt{\frac53}\end{pmatrix}=\begin{pmatrix}\sqrt3&amp;0\\ \frac{\sqrt3}{3}&amp;\frac{\sqrt{15}}3\end{pmatrix}\).</p></div>
+<h3 id="s22">Bài 1.8 — Hai phép thế tam giác</h3>
+<div class="de"><b>ĐỀ.</b> <p>Giải hệ \(Ax=b\) trong Ví dụ 1.4.2 với \(b=(4,12,16)\T\) bằng hai phép thế tam giác; không dùng phép nghịch đảo ma trận.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>dữ liệu và ý tưởng</b></div><p>Ví dụ 1.4.2 là ví dụ Cholesky cấp 3 trong slide (tr. 71): \(A=\begin{pmatrix}4&amp;12&amp;16\\12&amp;37&amp;43\\16&amp;43&amp;98\end{pmatrix}=LL\T\).
+Ý tưởng: \(Ax=b\iff L(L\T x)=b\). Đặt \(y=L\T x\): giải \(Ly=b\) (tam giác dưới, <b>thế xuôi</b>) rồi \(L\T x=y\) (tam giác trên, <b>thế ngược</b>). Mỗi hệ tam giác giải từng ẩn một, không cần nghịch đảo.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Phân tích Cholesky.</b></p>
+<div class="ct"><b>Công thức:</b> \(\ell_{11}=\sqrt{a_{11}},\ \ell_{i1}=\frac{a_{i1}}{\ell_{11}},\ \ell_{22}=\sqrt{a_{22}-\ell_{21}^2},\ \ell_{32}=\frac{a_{32}-\ell_{31}\ell_{21}}{\ell_{22}},\ \ell_{33}=\sqrt{a_{33}-\ell_{31}^2-\ell_{32}^2}\).</div>
+<p>\(\ell_{11}=\sqrt4=2;\ \ell_{21}=\tfrac{12}2=6;\ \ell_{31}=\tfrac{16}2=8;\ \ell_{22}=\sqrt{37-36}=1;\ \ell_{32}=\tfrac{43-8\cdot6}{1}=-5;\ \ell_{33}=\sqrt{98-64-25}=3\).
+\[
+L=\begin{pmatrix}2&amp;0&amp;0\\6&amp;1&amp;0\\8&amp;-5&amp;3\end{pmatrix},\qquad L\T=\begin{pmatrix}2&amp;6&amp;8\\0&amp;1&amp;-5\\0&amp;0&amp;3\end{pmatrix}.
+\]</p>
+<p><b class="buoc">Bước 2 — Thế xuôi \(Ly=b\).</b> 
+\[
+\begin{cases}2y_1=4\\6y_1+y_2=12\\8y_1-5y_2+3y_3=16\end{cases}
+\Rightarrow\ y_1=2,\quad y_2=12-6\cdot2=0,\quad y_3=\frac{16-8\cdot2+5\cdot0}{3}=0.
+\]</p>
+<p><b class="buoc">Bước 3 — Thế ngược \(L\T x=y\).</b> 
+\[
+\begin{cases}2x_1+6x_2+8x_3=2\\x_2-5x_3=0\\3x_3=0\end{cases}
+\Rightarrow\ x_3=0,\quad x_2=0,\quad x_1=\frac{2-0-0}{2}=1.
+\]</p>
+<p><b class="buoc">Bước 4 — Kiểm tra.</b>  \(A(1,0,0)\T\) = cột 1 của \(A\) \(=(4,12,16)\T=b\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(y=(2,0,0)\T\), \(x=(1,0,0)\T\).</p></div>
+<h3 id="s23">Bài 1.9 — SVD đầy đủ và SVD gọn</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tính SVD đầy đủ và SVD gọn của \(A=\begin{pmatrix}0&amp;2\\0&amp;0\\0&amp;0\end{pmatrix}\). Nêu kích thước của từng ma trận trong hai cách phân tích.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>SVD là gì</b></div><p><b>SVD</b> viết mọi ma trận \(m\times n\) thành \(A=U\Sigma V\T\): \(U\) (\(m\times m\)) và \(V\) (\(n\times n\)) trực giao; \(\Sigma\) (\(m\times n\)) chỉ có số trên ``đường chéo'' là các <b>giá trị kỳ dị</b> \(\sigma_1\ge\sigma_2\ge\dots\ge0\).
+Cách tính (5 bước, xem 0B): \(\sigma_i^2\) = trị riêng của \(A\T A\); \(v_i\) = vectơ riêng của \(A\T A\); \(u_i=Av_i/\sigma_i\).
+<b>SVD gọn</b>: chỉ giữ \(r=\rank A\) giá trị \(\sigma&gt;0\) và các cột \(u,v\) tương ứng.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1.</b>  \(A\T A=\begin{pmatrix}0&amp;0&amp;0\\2&amp;0&amp;0\end{pmatrix}\begin{pmatrix}0&amp;2\\0&amp;0\\0&amp;0\end{pmatrix}=\begin{pmatrix}0&amp;0\\0&amp;4\end{pmatrix}\).</p>
+<p><b class="buoc">Bước 2.</b>  Trị riêng (ma trận chéo, đọc trên đường chéo, xếp giảm): \(\lambda_1=4,\ \lambda_2=0\).</p>
+<div class="ct"><b>Công thức:</b> \(\sigma_i=\sqrt{\lambda_i}\).</div>
+<p>\(\sigma_1=2,\ \sigma_2=0\). \(\rank A\) = số giá trị kỳ dị dương \(=1\) (khớp: \(A\) chỉ có 1 hàng khác 0).</p>
+<p><b class="buoc">Bước 3.</b>  \(\lambda_1=4\): \(A\T A-4I=\begin{pmatrix}-4&amp;0\\0&amp;0\end{pmatrix}\Rightarrow-4a=0\Rightarrow v_1=(0,1)\T\);
+\(\lambda_2=0\): \(A\T A-0I=\begin{pmatrix}0&amp;0\\0&amp;4\end{pmatrix}\Rightarrow4b=0\Rightarrow v_2=(1,0)\T\). \(V=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\).</p>
+<p><b class="buoc">Bước 4.</b></p>
+<div class="ct"><b>Công thức:</b> \(u_i=\dfrac{Av_i}{\sigma_i}\) (với \(\sigma_i&gt;0\)).</div>
+<p>\(u_1=\dfrac{1}{2}A\begin{pmatrix}0\\1\end{pmatrix}=\dfrac12\begin{pmatrix}2\\0\\0\end{pmatrix}=\begin{pmatrix}1\\0\\0\end{pmatrix}\).
+\(U\) cần 3 cột: bổ sung \(u_2=(0,1,0)\T,\ u_3=(0,0,1)\T\) (dài 1, vuông góc với \(u_1\) và với nhau).</p>
+<p><b class="buoc">Bước 5 — SVD đầy đủ.</b> 
+\[
+A=\underbrace{\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}}_{U:\,3\times3}
+\underbrace{\begin{pmatrix}2&amp;0\\0&amp;0\\0&amp;0\end{pmatrix}}_{\Sigma:\,3\times2}
+\underbrace{\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}}_{V\T:\,2\times2}.
+\]</p>
+<p><b class="buoc">SVD gọn</b>  (\(r=1\)):
+\(A=\underbrace{\begin{pmatrix}1\\0\\0\end{pmatrix}}_{U_r:\,3\times1}\underbrace{(2)}_{\Sigma_r:\,1\times1}\underbrace{(0\ \ 1)}_{V_r\T:\,1\times2}\).</p>
+<p><b class="buoc">Thử lại.</b>  \(2\cdot\begin{pmatrix}1\\0\\0\end{pmatrix}(0\ \ 1)=\begin{pmatrix}0&amp;2\\0&amp;0\\0&amp;0\end{pmatrix}=A\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>SVD đầy đủ: \(U=I_3\ (3\times3)\), \(\Sigma=\begin{pmatrix}2&amp;0\\0&amp;0\\0&amp;0\end{pmatrix}\ (3\times2)\), \(V=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\ (2\times2)\).
+SVD gọn: \(U_r=(1,0,0)\T\ (3\times1)\), \(\Sigma_r=(2)\ (1\times1)\), \(V_r\T=(0\ \ 1)\ (1\times2)\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>lưu ý</b></div><p>\(v_1\) phải ứng với \(\sigma\) <em>lớn nhất</em>; vì vậy \(v_1=(0,1)\T\) chứ không phải \((1,0)\T\).
+Với \(\sigma=0\) không chia được, nên các cột còn thiếu của \(U\) được <em>chọn thêm</em> sao cho \(U\) trực chuẩn. SVD gọn bỏ hẳn các cột này, nên gọn hơn mà vẫn đúng.</p></div>
+<h3 id="s24">Bài 1.10 — Chuẩn và xấp xỉ hạng một</h3>
+<div class="de"><b>ĐỀ.</b> <p>Cho \(A=\begin{pmatrix}3&amp;0\\0&amp;2\\0&amp;0\end{pmatrix}\). Tìm các giá trị kỳ dị, \(\|A\|_2\), \(\|A\|_F\) và sai số tối ưu khi xấp xỉ \(A\) bởi ma trận hạng một.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>các khái niệm</b></div><p>\(\|A\|_2\) (chuẩn phổ) = \(\sigma_1\): mức ``kéo giãn'' lớn nhất của \(A\).
+\(\|A\|_F\) (Frobenius) = căn tổng bình phương mọi phần tử \(=\sqrt{\sigma_1^2+\sigma_2^2+\dots}\).
+<b>Định lý Eckart–Young</b>: giữ \(k\) thành phần đầu của SVD, \(A_k=\sum_{i\le k}\sigma_iu_iv_i\T\), là xấp xỉ hạng \(k\) tốt nhất, với sai số \(\|A-A_k\|_2=\sigma_{k+1}\) và \(\|A-A_k\|_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Giá trị kỳ dị.</b>  \(A\T A=\begin{pmatrix}9&amp;0\\0&amp;4\end{pmatrix}\Rightarrow\lambda=9,4\Rightarrow\sigma_1=3,\ \sigma_2=2\).</p>
+<p><b class="buoc">Bước 2 — Chuẩn.</b></p>
+<div class="ct"><b>Công thức:</b> \(\|A\|_2=\sigma_1,\quad \|A\|_F=\sqrt{\textstyle\sum\sigma_i^2}\).</div>
+<p>\(\|A\|_2=3\); \(\|A\|_F=\sqrt{9+4}=\sqrt{13}\approx3{,}606\).</p>
+<p><b class="buoc">Bước 3 — Xấp xỉ hạng một.</b></p>
+<div class="ct"><b>Công thức:</b> \(A_1=\sigma_1u_1v_1\T\); \(\|A-A_1\|_2=\sigma_2\), \(\|A-A_1\|_F=\sqrt{\sigma_2^2+\dots+\sigma_r^2}\).</div>
+<p>\(v_1=(1,0)\T\), \(u_1=\dfrac{Av_1}{3}=(1,0,0)\T\), \(A_1=3\begin{pmatrix}1\\0\\0\end{pmatrix}(1\ \ 0)=\begin{pmatrix}3&amp;0\\0&amp;0\\0&amp;0\end{pmatrix}\).
+\(A-A_1=\begin{pmatrix}0&amp;0\\0&amp;2\\0&amp;0\end{pmatrix}\): \(\|A-A_1\|_2=\sigma_2=2\), \(\|A-A_1\|_F=2\).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(\sigma=3,2\); \(\|A\|_2=3\); \(\|A\|_F=\sqrt{13}\); sai số hạng một tối ưu \(=2\) (theo cả chuẩn 2 và Frobenius).</p></div>
+<h3 id="s25">Bài 1.11 — Năng lượng được giữ lại</h3>
+<div class="de"><b>ĐỀ.</b> <p>Cho \(A=\diag(5,2,1)\). Tìm xấp xỉ SVD hạng hai, tính sai số Frobenius và phần năng lượng được giữ lại. So sánh với xấp xỉ hạng một.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>năng lượng là gì</b></div><p>``Năng lượng'' của \(A\) là \(\|A\|_F^2=\sum\sigma_i^2\). Giữ \(k\) thành phần đầu thì giữ được \(\frac{\sigma_1^2+\dots+\sigma_k^2}{\sum\sigma_i^2}\) — giống ``tỷ lệ phương sai giải thích'' trong PCA (Phân tích thành phần chính, xem Câu 10 Phần IV).
+Ma trận chéo với số dương giảm dần thì SVD có ngay: \(U=V=I\), \(\sigma_i\) = các số trên đường chéo.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — SVD.</b>  \(A=I\cdot\diag(5,2,1)\cdot I\): \(\sigma_1=5,\ \sigma_2=2,\ \sigma_3=1\). Tổng năng lượng \(25+4+1=30\).</p>
+<p><b class="buoc">Bước 2 — Hạng hai.</b></p>
+<div class="ct"><b>Công thức:</b> \(A_2=\sigma_1u_1v_1\T+\sigma_2u_2v_2\T\), \(\|A-A_2\|_F=\sqrt{\sigma_3^2}\), năng lượng \(=\dfrac{\sigma_1^2+\sigma_2^2}{\sum\sigma_i^2}\).</div>
+<p>\(A_2=\diag(5,2,0)\); \(\|A-A_2\|_F=1\); năng lượng giữ \(\dfrac{25+4}{30}=\dfrac{29}{30}\approx96{,}67\%\).</p>
+<p><b class="buoc">Bước 3 — Hạng một.</b>  \(A_1=\diag(5,0,0)\); \(\|A-A_1\|_F=\sqrt{4+1}=\sqrt5\approx2{,}236\); năng lượng \(\dfrac{25}{30}\approx83{,}33\%\).</p>
+<p><b class="buoc">Bước 4 — So sánh.</b>  Thêm thành phần thứ hai: sai số giảm từ \(\sqrt5\) xuống \(1\), năng lượng tăng từ \(83{,}3\%\) lên \(96{,}7\%\).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(A_2=\diag(5,2,0)\), sai số \(1\), giữ \(29/30\approx96{,}7\%\); hạng một: sai số \(\sqrt5\), giữ \(25/30\approx83{,}3\%\).</p></div>
+<h3 id="s26">Bài 1.18 — Phân tích QR rút gọn</h3>
+<div class="de"><b>ĐỀ.</b> <p>Với \(A=\begin{pmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{pmatrix}\), hãy tìm phân tích QR rút gọn, kiểm tra \(Q\T Q=I_2\) và \(QR=A\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>QR là gì</b></div><p>\(A=QR\): \(Q\) có các cột trực chuẩn (làm Gram–Schmidt trên các cột của \(A\)), \(R\) tam giác trên chứa các hệ số. ``Rút gọn'': \(Q\) cùng cỡ \(A\) (\(3\times2\)), \(R\) vuông \(2\times2\).
+Với 2 cột: \(a_1=r_{11}q_1\) và \(a_2=r_{12}q_1+r_{22}q_2\) — đọc ra ngay \(R\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(r_{11}=\|a_1\|,\ q_1=\dfrac{a_1}{r_{11}};\quad r_{12}=q_1\T a_2,\ v_2=a_2-r_{12}q_1,\ r_{22}=\|v_2\|,\ q_2=\dfrac{v_2}{r_{22}}\).</div>
+<p>Cột: \(a_1=(1,1,1)\T\), \(a_2=(0,1,2)\T\).</p>
+<p><b class="buoc">Bước 1.</b>  \(r_{11}=\sqrt{1+1+1}=\sqrt3\), \(q_1=\tfrac1{\sqrt3}(1,1,1)\T\).</p>
+<p><b class="buoc">Bước 2.</b>  \(r_{12}=q_1\T a_2=\tfrac{0+1+2}{\sqrt3}=\tfrac{3}{\sqrt3}=\sqrt3\).
+\(v_2=a_2-r_{12}q_1=(0,1,2)\T-\sqrt3\cdot\tfrac1{\sqrt3}(1,1,1)\T=(-1,0,1)\T\);
+\(r_{22}=\sqrt{1+0+1}=\sqrt2\); \(q_2=\tfrac1{\sqrt2}(-1,0,1)\T\).</p>
+<p><b class="buoc">Bước 3 — Kết quả.</b> 
+\[
+Q=\begin{pmatrix}\frac1{\sqrt3}&amp;-\frac1{\sqrt2}\\[2pt]\frac1{\sqrt3}&amp;0\\[2pt]\frac1{\sqrt3}&amp;\frac1{\sqrt2}\end{pmatrix},\qquad
+R=\begin{pmatrix}\sqrt3&amp;\sqrt3\\0&amp;\sqrt2\end{pmatrix}.
+\]</p>
+<p><b class="buoc">Bước 4 — Kiểm tra \(Q\T Q=I_2\).</b>  \(q_1\T q_1=\tfrac{3}{3}=1\), \(q_2\T q_2=\tfrac{1+0+1}{2}=1\), \(q_1\T q_2=\tfrac{-1+0+1}{\sqrt6}=0\).</p>
+<p><b class="buoc">Bước 5 — Kiểm tra \(QR=A\).</b>  Cột 1: \(\sqrt3\,q_1=(1,1,1)\T=a_1\). Cột 2: \(\sqrt3\,q_1+\sqrt2\,q_2=(1,1,1)\T+(-1,0,1)\T=(0,1,2)\T=a_2\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(Q=\begin{pmatrix}1/\sqrt3&amp;-1/\sqrt2\\1/\sqrt3&amp;0\\1/\sqrt3&amp;1/\sqrt2\end{pmatrix}\), \(R=\begin{pmatrix}\sqrt3&amp;\sqrt3\\0&amp;\sqrt2\end{pmatrix}\); \(Q\T Q=I_2\), \(QR=A\).</p></div>
+<h3 id="s27">Bài 1.19 — Bình phương tối thiểu bằng QR</h3>
+<div class="de"><b>ĐỀ.</b> <p>Cho \(b=(1,2,2)\T\). Sử dụng QR ở bài trước giải \(\min_x\|Ax-b\|_2^2\); tính phần dư và tổng bình phương phần dư.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>bài toán là gì</b></div><p>Hệ \(Ax=b\) có 3 phương trình, 2 ẩn: \(x_1=1,\ x_1+x_2=2,\ x_1+2x_2=2\) — không có nghiệm đúng. Ta tìm \(x\) làm <b>tổng bình phương sai lệch</b> \(\|Ax-b\|^2\) nhỏ nhất (như ``đường thẳng khớp nhất'' qua 3 điểm).
+Với \(A=QR\): thay vào phương trình chuẩn \(A\T A\hat x=A\T b\), được \(R\T R\hat x=R\T Q\T b\Rightarrow R\hat x=Q\T b\) — chỉ cần thế ngược.
+<b>Phần dư</b> \(r=b-A\hat x\): phần sai lệch còn lại.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(R\hat x=Q\T b\) (\(R\) khả nghịch vì hai cột của \(A\) độc lập, \(r_{11},r_{22}\ne0\));  \(r=b-A\hat x\);  tổng bình phương phần dư \(=\|r\|^2\).</div>
+<p><b class="buoc">Bước 1 — Tính \(Q\T b\).</b> 
+\(q_1\T b=\tfrac{1+2+2}{\sqrt3}=\tfrac5{\sqrt3}\);  \(q_2\T b=\tfrac{-1+0+2}{\sqrt2}=\tfrac1{\sqrt2}\).</p>
+<p><b class="buoc">Bước 2 — Thế ngược \(R\hat x=Q\T b\).</b> 
+\[
+\begin{pmatrix}\sqrt3&amp;\sqrt3\\0&amp;\sqrt2\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}\frac5{\sqrt3}\\\frac1{\sqrt2}\end{pmatrix}
+\Rightarrow\begin{cases}\sqrt2\,x_2=\frac1{\sqrt2}\Rightarrow x_2=\frac12\\[2pt]\sqrt3\,x_1+\sqrt3\cdot\frac12=\frac5{\sqrt3}\Rightarrow x_1=\frac53-\frac12=\frac76\end{cases}
+\]
+(Hàng 1 của \(R\): \(\sqrt3x_1+\sqrt3x_2=\tfrac5{\sqrt3}\); chia hai vế cho \(\sqrt3\): \(x_1+x_2=\tfrac53\).)</p>
+<p><b class="buoc">Bước 3 — Phần dư.</b>  \(A\hat x=\left(\tfrac76,\ \tfrac76+\tfrac12,\ \tfrac76+1\right)\T=\left(\tfrac76,\tfrac53,\tfrac{13}6\right)\T\);<br>
+\(r=b-A\hat x=\left(1-\tfrac76,\ 2-\tfrac53,\ 2-\tfrac{13}6\right)\T=\left(-\tfrac16,\ \tfrac13,\ -\tfrac16\right)\T\).</p>
+<p><b class="buoc">Bước 4 — Tổng bình phương phần dư.</b>  \(\|r\|^2=\tfrac1{36}+\tfrac4{36}+\tfrac1{36}=\tfrac6{36}=\tfrac16\approx0{,}1667\).</p>
+<p><b class="buoc">Bước 5 — Kiểm tra.</b>  \(A\T r=\left(-\tfrac16+\tfrac13-\tfrac16,\ 0+\tfrac13-\tfrac13\right)\T=(0,0)\T\). \(\checkmark\)</p>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>vì sao kiểm tra \(A\T r=0\)</b></div><p>Nghiệm tối ưu khi phần dư \(r\) vuông góc với mọi cột của \(A\) (không còn ``hướng nào'' trong \(\mathcal C(A)\) để giảm sai lệch nữa).
+Cách khác (không cần QR): phương trình chuẩn \(A\T A\hat x=A\T b\) với \(A\T A=\begin{pmatrix}3&amp;3\\3&amp;5\end{pmatrix}\), \(A\T b=(5,6)\T\) cho cùng \(\hat x=(\tfrac76,\tfrac12)\T\). Đề yêu cầu dùng QR nên trình bày theo QR.</p></div>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(\hat x=(7/6,\ 1/2)\T\); \(r=(-1/6,\ 1/3,\ -1/6)\T\); \(\|r\|_2^2=1/6\).</p></div>
+<h3 id="s28">Bài 1.20 — Nghiệm có chuẩn nhỏ nhất</h3>
+<div class="de"><b>ĐỀ.</b> <p>Cho \(A=(1\ \ 1)\) và \(b=2\). Tìm \(A^+\) bằng SVD hoặc công thức cho ma trận có hạng hàng đầy đủ. Chứng minh \(A^+b\) có chuẩn nhỏ nhất trong các nghiệm của \(Ax=b\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>khái niệm</b></div><p>\(Ax=b\) ở đây là một phương trình \(x_1+x_2=2\), hai ẩn: vô số nghiệm. <b>Giả nghịch đảo</b> \(A^+\) (Moore–Penrose) cho ra nghiệm \(x^+=A^+b\) ngắn nhất (gần gốc tọa độ nhất).
+<b>Hạng hàng đầy đủ</b>: hạng = số hàng (ở đây 1 hàng khác 0 nên hạng 1 = số hàng); khi đó \(A^+=A\T(AA\T)^{-1}\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Tính \(A^+\) bằng công thức.</b></p>
+<div class="ct"><b>Công thức:</b> \(A^+=A\T(AA\T)^{-1}\) (hạng hàng đầy đủ).</div>
+<p>\(AA\T=(1\ \ 1)\begin{pmatrix}1\\1\end{pmatrix}=2\Rightarrow A^+=\begin{pmatrix}1\\1\end{pmatrix}\cdot\dfrac12=\begin{pmatrix}1/2\\1/2\end{pmatrix}\).</p>
+<p><b class="buoc">(Cách 2 — SVD.)</b>  \(A\T A=\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\), \(\det(A\T A-\lambda I)=(1-\lambda)^2-1=\lambda(\lambda-2)=0\Rightarrow\lambda=2,0\Rightarrow\sigma_1=\sqrt2\);
+\(\lambda=2\): \(A\T A-2I=\begin{pmatrix}-1&amp;1\\1&amp;-1\end{pmatrix}\Rightarrow-p+q=0\) (với \(v=(p,q)\T\)) \(\Rightarrow v_1=\tfrac1{\sqrt2}(1,1)\T\); \(u_1=\dfrac{Av_1}{\sigma_1}=\dfrac{2/\sqrt2}{\sqrt2}=1\).</p>
+<div class="ct"><b>Công thức:</b> \(A^+=V\Sigma^+U\T=\sum_{\sigma_i&gt;0}\dfrac1{\sigma_i}v_iu_i\T\).</div>
+<p>\(A^+=\dfrac{1}{\sqrt2}\cdot\tfrac1{\sqrt2}(1,1)\T\cdot1=\tfrac12(1,1)\T\) (trùng cách 1).</p>
+<p><b class="buoc">Bước 2 — Nghiệm.</b>  \(x^+=A^+b=\tfrac12(1,1)\T\cdot2=(1,1)\T\), \(\|x^+\|=\sqrt2\).</p>
+<p><b class="buoc">Bước 3 — Chứng minh chuẩn nhỏ nhất.</b>  Mọi nghiệm của \(x_1+x_2=2\): đặt \(x_1=1+t\Rightarrow x_2=1-t\), tức \(x=(1+t,\ 1-t)\T\), \(t\in\mathbb R\).
+\[
+\|x\|^2=(1+t)^2+(1-t)^2=2+2t^2\ \ge\ 2=\|x^+\|^2,
+\]
+dấu bằng \(\iff t=0\iff x=x^+\). Vậy \(x^+=A^+b\) là nghiệm có chuẩn nhỏ nhất (duy nhất).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(A^+=(1/2,\ 1/2)\T\); \(x^+=(1,1)\T\), \(\|x^+\|=\sqrt2\) nhỏ nhất.</p></div>
+<h3 id="s29">Bài 1.21 — Điều kiện Moore–Penrose</h3>
+<div class="de"><b>ĐỀ.</b> <p>Với \(A=\diag(4,2,0)\), tính \(A^+\), \(AA^+\) và \(A^+A\). Kiểm tra bốn điều kiện Moore–Penrose.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>ghi nhớ</b></div><p>\(A^+\) của ma trận chéo: <b>nghịch đảo các số khác 0, giữ nguyên số 0</b>. \(A\) ở đây suy biến (\(\det A=0\)) nên không có \(A^{-1}\), nhưng vẫn có \(A^+\).
+Bốn điều kiện xác định duy nhất \(A^+\): \(AA^+A=A\); \(A^+AA^+=A^+\); \((AA^+)\T=AA^+\); \((A^+A)\T=A^+A\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1.</b>  \(A^+=\diag\left(\tfrac14,\tfrac12,0\right)\).</p>
+<p><b class="buoc">Bước 2.</b>  \(AA^+=\diag\left(4\cdot\tfrac14,\ 2\cdot\tfrac12,\ 0\cdot0\right)=\diag(1,1,0)\); \(A^+A=\diag(1,1,0)\).</p>
+<p><b class="buoc">Bước 3 — Bốn điều kiện.</b></p>
+<ol><li><p>\(AA^+A=\diag(1,1,0)\diag(4,2,0)=\diag(4,2,0)=A\). \(\checkmark\)</p></li><li><p>\(A^+AA^+=\diag(1,1,0)\diag(\tfrac14,\tfrac12,0)=\diag(\tfrac14,\tfrac12,0)=A^+\). \(\checkmark\)</p></li><li><p>\((AA^+)\T=\diag(1,1,0)\T=\diag(1,1,0)=AA^+\). \(\checkmark\)</p></li><li><p>\((A^+A)\T=\diag(1,1,0)=A^+A\). \(\checkmark\)</p></li></ol>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(A^+=\diag(\frac14,\frac12,0)\); \(AA^+=A^+A=\diag(1,1,0)\); cả 4 điều kiện thỏa.</p></div>
+<h2 id="s30">Phần II. Bài tập thêm Buổi 2 (T.1–T.4)</h2>
+<p><em>Giải thích cách làm: SVD xem Bài 1.9–1.10; Cholesky và giải hệ xem Bài 1.7–1.8; quy trình ở Phần 0B.</em></p>
+<h3 id="s31">Bài T.1 — SVD ma trận \(3\times2\)</h3>
+<div class="de"><b>ĐỀ.</b> <p>Phân tích SVD cho ma trận \(A=\begin{pmatrix}1&amp;0\\0&amp;1\\0&amp;0\end{pmatrix}\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1.</b>  \(A\T A=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix}\begin{pmatrix}1&amp;0\\0&amp;1\\0&amp;0\end{pmatrix}=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}\).</p>
+<p><b class="buoc">Bước 2.</b>  \(\det(A\T A-\lambda I)=\begin{vmatrix}1-\lambda&amp;0\\0&amp;1-\lambda\end{vmatrix}=(1-\lambda)^2=0\Rightarrow\lambda_1=\lambda_2=1\).</p>
+<div class="ct"><b>Công thức:</b> \(\sigma_i=\sqrt{\lambda_i}\).</div>
+<p>\(\sigma_1=\sigma_2=1\).</p>
+<p><b class="buoc">Bước 3.</b>  \((A\T A-I)v=\begin{pmatrix}0&amp;0\\0&amp;0\end{pmatrix}v=0\): mọi vectơ \(v\) đều thỏa. Chọn hai vectơ trực chuẩn \(v_1=(1,0)\T,\ v_2=(0,1)\T\Rightarrow V=I_2\).</p>
+<p><b class="buoc">Bước 4.</b></p>
+<div class="ct"><b>Công thức:</b> \(u_i=\dfrac{Av_i}{\sigma_i}\).</div>
+<p>\(u_1=\dfrac11A\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}1\\0\\0\end{pmatrix}\),  \(u_2=\dfrac11A\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}0\\1\\0\end{pmatrix}\).
+Cần thêm \(u_3=(a,b,c)\T\) vuông góc với \(u_1,u_2\) và dài 1: \(u_3\T u_1=a=0,\ u_3\T u_2=b=0,\ a^2+b^2+c^2=1\Rightarrow c=1\). Chọn \(u_3=(0,0,1)\T\).</p>
+<p><b class="buoc">Bước 5.</b> 
+\[
+A=U\Sigma V\T=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;0\\0&amp;1\\0&amp;0\end{pmatrix}\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}.
+\]</p>
+<p><b class="buoc">Thử lại.</b>  \(U\Sigma V\T=I_3\,\Sigma\,I_2=\Sigma=A\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(U=I_3\), \(\Sigma=\begin{pmatrix}1&amp;0\\0&amp;1\\0&amp;0\end{pmatrix}\), \(V=I_2\); \(\sigma_1=\sigma_2=1\).</p></div>
+<h3 id="s32">Bài T.2 — Compact SVD</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tìm Compact SVD cho ma trận \(A=\begin{pmatrix}4&amp;0&amp;0\\3&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;1\end{pmatrix}\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1.</b>  \(A\T A=\begin{pmatrix}4&amp;3&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}4&amp;0&amp;0\\3&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;1\end{pmatrix}=\begin{pmatrix}16+9&amp;0&amp;0\\0&amp;4&amp;0\\0&amp;0&amp;1\end{pmatrix}=\begin{pmatrix}25&amp;0&amp;0\\0&amp;4&amp;0\\0&amp;0&amp;1\end{pmatrix}\).</p>
+<p><b class="buoc">Bước 2.</b>  \(\det(A\T A-\lambda I)=(25-\lambda)(4-\lambda)(1-\lambda)=0\Rightarrow\lambda_1=25,\ \lambda_2=4,\ \lambda_3=1\).
+\(\sigma_1=5,\ \sigma_2=2,\ \sigma_3=1\). Cả 3 khác 0 \(\Rightarrow\rank A=3\), \(\Sigma_r=\diag(5,2,1)\).</p>
+<p><b class="buoc">Bước 3.</b>  Gọi \(v=(a,b,c)\T\).
+\(\lambda_1=25\): \((A\T A-25I)v=\diag(0,-21,-24)v=0\Rightarrow b=c=0\Rightarrow v_1=(1,0,0)\T\).<br>
+\(\lambda_2=4\): \(\diag(21,0,-3)v=0\Rightarrow a=c=0\Rightarrow v_2=(0,1,0)\T\).<br>
+\(\lambda_3=1\): \(\diag(24,3,0)v=0\Rightarrow a=b=0\Rightarrow v_3=(0,0,1)\T\).   \(V_r=I_3\).</p>
+<p><b class="buoc">Bước 4.</b></p>
+<div class="ct"><b>Công thức:</b> \(u_i=\dfrac{Av_i}{\sigma_i}\).</div>
+<p>\(u_1=\tfrac15(4,3,0,0)\T=(\tfrac45,\tfrac35,0,0)\T\);<br>
+\(u_2=\tfrac12(0,0,2,0)\T=(0,0,1,0)\T\); 
+\(u_3=\tfrac11(0,0,0,1)\T=(0,0,0,1)\T\).</p>
+<p><b class="buoc">Bước 5.</b> 
+\[
+A=U_r\Sigma_rV_r\T=\begin{pmatrix}4/5&amp;0&amp;0\\3/5&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}_{4\times3}
+\begin{pmatrix}5&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;1\end{pmatrix}_{3\times3}
+\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}_{3\times3}.
+\]</p>
+<p><b class="buoc">Thử lại.</b>  \(U_r\Sigma_r\): nhân cột 1 của \(U_r\) với 5 \(\to(4,3,0,0)\T\); cột 2 với 2 \(\to(0,0,2,0)\T\); cột 3 với 1 \(\to(0,0,0,1)\T\). Đúng bằng \(A\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(U_r=\begin{pmatrix}4/5&amp;0&amp;0\\3/5&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\ (4\times3)\), \(\Sigma_r=\diag(5,2,1)\ (3\times3)\), \(V_r=I_3\ (3\times3)\).</p></div>
+<h3 id="s33">Bài T.3 — Phân tích Cholesky cấp 3</h3>
+<div class="de"><b>ĐỀ.</b> <p>Phân tích Cholesky ma trận \(A=\begin{pmatrix}4&amp;12&amp;-16\\12&amp;37&amp;-43\\-16&amp;-43&amp;98\end{pmatrix}\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p>Tìm \(L=\begin{pmatrix}\ell_{11}&amp;0&amp;0\\\ell_{21}&amp;\ell_{22}&amp;0\\\ell_{31}&amp;\ell_{32}&amp;\ell_{33}\end{pmatrix}\) (\(\ell_{ii}&gt;0\)) sao cho \(A=LL\T\). Nhân ra:
+\[
+LL\T=\begin{pmatrix}
+\ell_{11}^2 &amp; \ell_{11}\ell_{21} &amp; \ell_{11}\ell_{31}\\
+\ell_{11}\ell_{21} &amp; \ell_{21}^2+\ell_{22}^2 &amp; \ell_{21}\ell_{31}+\ell_{22}\ell_{32}\\
+\ell_{11}\ell_{31} &amp; \ell_{21}\ell_{31}+\ell_{22}\ell_{32} &amp; \ell_{31}^2+\ell_{32}^2+\ell_{33}^2
+\end{pmatrix}.
+\]
+So sánh từng phần tử với \(A\):
+\begin{align*}
+\ell_{11}^2&amp;=4 &amp;&amp;\Rightarrow \ell_{11}=2\\
+\ell_{11}\ell_{21}&amp;=12 &amp;&amp;\Rightarrow \ell_{21}=\tfrac{12}{2}=6\\
+\ell_{11}\ell_{31}&amp;=-16 &amp;&amp;\Rightarrow \ell_{31}=\tfrac{-16}{2}=-8\\
+\ell_{21}^2+\ell_{22}^2&amp;=37 &amp;&amp;\Rightarrow \ell_{22}=\sqrt{37-36}=1\\
+\ell_{21}\ell_{31}+\ell_{22}\ell_{32}&amp;=-43 &amp;&amp;\Rightarrow \ell_{32}=\frac{-43-6\cdot(-8)}{1}=5\\
+\ell_{31}^2+\ell_{32}^2+\ell_{33}^2&amp;=98 &amp;&amp;\Rightarrow \ell_{33}=\sqrt{98-64-25}=\sqrt9=3
+\end{align*}</p>
+<p><b class="buoc">Thử lại.</b> 
+\(LL\T=\begin{pmatrix}2&amp;0&amp;0\\6&amp;1&amp;0\\-8&amp;5&amp;3\end{pmatrix}\begin{pmatrix}2&amp;6&amp;-8\\0&amp;1&amp;5\\0&amp;0&amp;3\end{pmatrix}=\begin{pmatrix}4&amp;12&amp;-16\\12&amp;37&amp;-43\\-16&amp;-43&amp;98\end{pmatrix}=A\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(L=\begin{pmatrix}2&amp;0&amp;0\\6&amp;1&amp;0\\-8&amp;5&amp;3\end{pmatrix}\), \(A=LL\T\).</p></div>
+<h3 id="s34">Bài T.4 — Giải hệ bằng Cholesky</h3>
+<div class="de"><b>ĐỀ.</b> <p>Áp dụng phân tích Cholesky, giải hệ \(Ax=b\) với \(A\) như Bài T.3 và \(b=(1,2,3)\T\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p>Theo Bài T.3: \(A=LL\T\), \(L=\begin{pmatrix}2&amp;0&amp;0\\6&amp;1&amp;0\\-8&amp;5&amp;3\end{pmatrix}\). Đặt \(y=L\T x\).</p>
+<p><b class="buoc">(1) Thế xuôi \(Ly=b\).</b> 
+\[
+\begin{cases}2y_1=1\\6y_1+y_2=2\\-8y_1+5y_2+3y_3=3\end{cases}
+\Rightarrow\ y_1=\tfrac12;\quad y_2=2-6\cdot\tfrac12=-1;\quad 3y_3=3+8\cdot\tfrac12-5\cdot(-1)=12\Rightarrow y_3=4.
+\]</p>
+<p><b class="buoc">(2) Thế ngược \(L\T x=y\).</b> 
+\[
+\begin{cases}2x_1+6x_2-8x_3=\tfrac12\\x_2+5x_3=-1\\3x_3=4\end{cases}
+\Rightarrow\ \begin{aligned}&amp;x_3=\tfrac43;\quad x_2=-1-5\cdot\tfrac43=-\tfrac{3+20}3=-\tfrac{23}3;\\ &amp;2x_1=\tfrac12-6\left(-\tfrac{23}{3}\right)+8\cdot\tfrac43=\tfrac12+46+\tfrac{32}3=\tfrac{3+276+64}{6}=\tfrac{343}6\\ &amp;\Rightarrow x_1=\tfrac{343}{12}.\end{aligned}
+\]</p>
+<p><b class="buoc">Thử lại</b>  (phương trình 1 của \(Ax=b\)): \(4\cdot\tfrac{343}{12}+12\cdot\left(-\tfrac{23}3\right)-16\cdot\tfrac43=\tfrac{343}3-92-\tfrac{64}3=93-92=1\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(x=\left(\frac{343}{12},\ -\frac{23}{3},\ \frac43\right)\T\approx(28{,}583;\ -7{,}667;\ 1{,}333)\T\).</p></div>
+<h2 id="s35">Phần III. Bài làm trên lớp Buổi 3</h2>
+<h3 id="s36">BT1 — Phân tích SVD ma trận \(3\times2\)</h3>
+<div class="de"><b>ĐỀ.</b> <p>Phân tích SVD ma trận \(A=\begin{bmatrix}3&amp;1\\1&amp;3\\1&amp;1\end{bmatrix}\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Tính \(A\T A\).</b> 
+\[
+A\T A=\begin{bmatrix}3&amp;1&amp;1\\1&amp;3&amp;1\end{bmatrix}\begin{bmatrix}3&amp;1\\1&amp;3\\1&amp;1\end{bmatrix}=\begin{bmatrix}9+1+1&amp;3+3+1\\3+3+1&amp;1+9+1\end{bmatrix}=\begin{bmatrix}11&amp;7\\7&amp;11\end{bmatrix}.
+\]</p>
+<p><b class="buoc">Bước 2 — Trị riêng, giá trị kỳ dị.</b></p>
+<div class="ct"><b>Công thức:</b> \(\det(A\T A-\lambda I)=0\); \(\sigma_i=\sqrt{\lambda_i}\).</div>
+<p>\(\det\begin{bmatrix}11-\lambda&amp;7\\7&amp;11-\lambda\end{bmatrix}=(11-\lambda)^2-49=\lambda^2-22\lambda+72=0\)<br> \(\Rightarrow\lambda=\dfrac{22\pm\sqrt{484-288}}{2}=\dfrac{22\pm14}{2}\).
+\(\lambda_1=18,\ \lambda_2=4\Rightarrow\sigma_1=\sqrt{18}=3\sqrt2,\ \sigma_2=2\).</p>
+<p><b class="buoc">Bước 3 — Vectơ riêng (cột của \(V\)).</b> 
+\(\lambda_1=18\): \(\begin{bmatrix}-7&amp;7\\7&amp;-7\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=0\Rightarrow a=b\Rightarrow\mathbf v_1=\tfrac1{\sqrt2}(1,1)\T\).<br>
+\(\lambda_2=4\): \(\begin{bmatrix}7&amp;7\\7&amp;7\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}=0\Rightarrow b=-a\Rightarrow\mathbf v_2=\tfrac1{\sqrt2}(1,-1)\T\). 
+\(V=\dfrac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\).</p>
+<p><b class="buoc">Bước 4 — Vectơ \(\mathbf u\).</b></p>
+<div class="ct"><b>Công thức:</b> \(\mathbf u_i=\dfrac{A\mathbf v_i}{\sigma_i}\).</div>
+<p>\[
+A\mathbf v_1=\tfrac1{\sqrt2}\begin{bmatrix}3+1\\1+3\\1+1\end{bmatrix}=\begin{bmatrix}2\sqrt2\\2\sqrt2\\\sqrt2\end{bmatrix},\quad \mathbf u_1=\frac{1}{3\sqrt2}\begin{bmatrix}2\sqrt2\\2\sqrt2\\\sqrt2\end{bmatrix}=\begin{bmatrix}2/3\\2/3\\1/3\end{bmatrix};
+\]
+\[
+A\mathbf v_2=\tfrac1{\sqrt2}\begin{bmatrix}3-1\\1-3\\1-1\end{bmatrix}=\begin{bmatrix}\sqrt2\\-\sqrt2\\0\end{bmatrix},\quad \mathbf u_2=\frac{1}{2}\begin{bmatrix}\sqrt2\\-\sqrt2\\0\end{bmatrix}=\begin{bmatrix}1/\sqrt2\\-1/\sqrt2\\0\end{bmatrix}.
+\]
+\(U\) cấp 3 nên cần thêm \(\mathbf u_3\) trực chuẩn với \(\mathbf u_1,\mathbf u_2\). Dùng tích có hướng:</p>
+<div class="ct"><b>Công thức:</b> \(u\times v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)\T\).</div>
+<p>\[
+\begin{aligned}\mathbf u_3=\mathbf u_1\times\mathbf u_2&amp;=\left(\tfrac23\cdot0-\tfrac13\cdot(-\tfrac1{\sqrt2}),\ \ \tfrac13\cdot\tfrac1{\sqrt2}-\tfrac23\cdot0,\ \ \tfrac23\cdot(-\tfrac1{\sqrt2})-\tfrac23\cdot\tfrac1{\sqrt2}\right)\T\\&amp;=\left(\tfrac{\sqrt2}6,\ \tfrac{\sqrt2}6,\ -\tfrac{2\sqrt2}3\right)\T.\end{aligned}
+\]
+Kiểm tra \(\|\mathbf u_3\|^2=\tfrac2{36}+\tfrac2{36}+\tfrac89=1\).</p>
+<p><b class="buoc">Bước 5 — Kết luận.</b> 
+\[
+A=U\Sigma V\T,\quad
+U=\begin{bmatrix}\frac23&amp;\frac1{\sqrt2}&amp;\frac{\sqrt2}6\\[2pt]\frac23&amp;-\frac1{\sqrt2}&amp;\frac{\sqrt2}6\\[2pt]\frac13&amp;0&amp;-\frac{2\sqrt2}3\end{bmatrix},\quad
+\Sigma=\begin{bmatrix}3\sqrt2&amp;0\\0&amp;2\\0&amp;0\end{bmatrix},\quad
+V=\frac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}.
+\]</p>
+<p><b class="buoc">Thử lại.</b>  \(U\Sigma V\T=\sigma_1\mathbf u_1\mathbf v_1\T+\sigma_2\mathbf u_2\mathbf v_2\T=\begin{bmatrix}2&amp;2\\2&amp;2\\1&amp;1\end{bmatrix}+\begin{bmatrix}1&amp;-1\\-1&amp;1\\0&amp;0\end{bmatrix}=\begin{bmatrix}3&amp;1\\1&amp;3\\1&amp;1\end{bmatrix}=A\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(\sigma_1=3\sqrt2,\ \sigma_2=2\); \(A=U\Sigma V\T\) với \(U=(\mathbf u_1\ \mathbf u_2\ \mathbf u_3)\), \(\mathbf u_1=(\frac23,\frac23,\frac13)\T\), \(\mathbf u_2=\frac1{\sqrt2}(1,-1,0)\T\), \(\mathbf u_3=(\frac{\sqrt2}6,\frac{\sqrt2}6,-\frac{2\sqrt2}3)\T\); \(\Sigma=\begin{bmatrix}3\sqrt2&amp;0\\0&amp;2\\0&amp;0\end{bmatrix}\); \(V=\frac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>cách khác tìm \(\mathbf u_3\) và cách thử lại</b></div><p>Không nhớ tích có hướng: gọi \(\mathbf u_3=(a,b,c)\T\), giải \(\mathbf u_3\T\mathbf u_1=0\Rightarrow 2a+2b+c=0\) và \(\mathbf u_3\T\mathbf u_2=0\Rightarrow a-b=0\). Chọn \(a=b=1\Rightarrow c=-4\): \((1,1,-4)\T\), độ dài \(\sqrt{18}\), chia ra được cùng kết quả.
+Thử lại theo dạng tổng: \(\sigma_1\mathbf u_1\mathbf v_1\T=3\sqrt2\cdot\frac{1}{\sqrt2}\mathbf u_1(1\ \ 1)=3\mathbf u_1(1\ \ 1)\), mỗi cột bằng \((2,2,1)\T\). Cột \(\mathbf u_3\) không ảnh hưởng vì nhân với hàng 0 của \(\Sigma\).</p></div>
+<h3 id="s37">BT2 — Xác định dương và phân rã Cholesky</h3>
+<div class="de"><b>ĐỀ.</b> <p>Cho \(A=\begin{bmatrix}4&amp;2&amp;2\\2&amp;5&amp;3\\2&amp;3&amp;6\end{bmatrix}\), \(b=\begin{bmatrix}14\\21\\26\end{bmatrix}\).
+a) Chứng minh \(A\) xác định dương. b) Tìm phân rã Cholesky \(A=LL\T\) (\(L\) tam giác dưới, đường chéo dương).
+c) Dùng Cholesky giải \(AX=b\). d) Dùng Cholesky tính \(\det(A)\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">a) Tiêu chuẩn Sylvester.</b>  \(A\T=A\) nên \(A\) đối xứng.</p>
+<div class="ct"><b>Công thức:</b> \(A\succ0\iff\Delta_1&gt;0,\ \Delta_2&gt;0,\ \Delta_3&gt;0\).</div>
+<p>\(\Delta_1=4&gt;0\);  \(\Delta_2=\begin{vmatrix}4&amp;2\\2&amp;5\end{vmatrix}=20-4=16&gt;0\);<br>
+\(\Delta_3=\det A=4(5\cdot6-3\cdot3)-2(2\cdot6-3\cdot2)+2(2\cdot3-5\cdot2)=84-12-8=64&gt;0\).
+Vậy \(A\) xác định dương.</p>
+<p><b class="buoc">b) Cholesky.</b></p>
+<div class="ct"><b>Công thức:</b> \(\ell_{11}=\sqrt{a_{11}},\ \ell_{i1}=\frac{a_{i1}}{\ell_{11}},\ \ell_{22}=\sqrt{a_{22}-\ell_{21}^2},\ \ell_{32}=\frac{a_{32}-\ell_{31}\ell_{21}}{\ell_{22}},\ \ell_{33}=\sqrt{a_{33}-\ell_{31}^2-\ell_{32}^2}\).</div>
+<p>\(\ell_{11}=\sqrt4=2\); \(\ell_{21}=\tfrac22=1\); \(\ell_{31}=\tfrac22=1\); \(\ell_{22}=\sqrt{5-1^2}=2\); \(\ell_{32}=\tfrac{3-1\cdot1}{2}=1\); \(\ell_{33}=\sqrt{6-1^2-1^2}=2\).
+\[
+L=\begin{bmatrix}2&amp;0&amp;0\\1&amp;2&amp;0\\1&amp;1&amp;2\end{bmatrix}.\quad\text{Nhân lại } LL\T=A.\ \checkmark
+\]</p>
+<p><b class="buoc">c) Giải \(AX=b\).</b>  \(AX=b\iff L(L\T X)=b\). Đặt \(Y=L\T X\).<br>
+Thế xuôi \(LY=b\): \(\begin{cases}2y_1=14\\y_1+2y_2=21\\y_1+y_2+2y_3=26\end{cases}\Rightarrow y_1=7,\ y_2=\tfrac{21-7}{2}=7,\ y_3=\tfrac{26-7-7}{2}=6.\)<br>
+Thế ngược \(L\T X=Y\): \(\begin{cases}2x_1+x_2+x_3=7\\2x_2+x_3=7\\2x_3=6\end{cases}\Rightarrow x_3=3,\ x_2=\tfrac{7-3}{2}=2,\ x_1=\tfrac{7-2-3}{2}=1.\)<br>
+Thử lại: \(AX=(4+4+6,\ 2+10+9,\ 2+6+18)\T=(14,21,26)\T=b\). \(\checkmark\)</p>
+<p><b class="buoc">d) Định thức.</b></p>
+<div class="ct"><b>Công thức:</b> \(\det A=\det L\cdot\det L\T=(\ell_{11}\ell_{22}\ell_{33})^2\).</div>
+<p>\(\det L=2\cdot2\cdot2=8\Rightarrow\det A=8^2=64\) (trùng câu a).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(A\succ0\); \(L=\begin{bmatrix}2&amp;0&amp;0\\1&amp;2&amp;0\\1&amp;1&amp;2\end{bmatrix}\); \(X=(1,2,3)\T\); \(\det A=64\).</p></div>
+<h2 id="s38">Phần IV. Bài tự xem thêm Buổi 3 (11 câu)</h2>
+<div class="de"><b>ĐỀ.</b> <p>Cho \(A=\begin{pmatrix}4&amp;2&amp;2\\2&amp;4&amp;2\\2&amp;2&amp;8\end{pmatrix}\), \(b=\begin{pmatrix}14\\16\\30\end{pmatrix}\). Thực hiện Câu 1–11 dưới đây.</p></div>
+<p><em>Câu 6 (trị riêng, \(A^n\), \(A^{1/2}\)) không bắt buộc nên không đưa vào; trị riêng và vectơ riêng của \(A\) (cần cho Câu 7 và Câu 10) được tính đầy đủ ở Câu 7.</em></p>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>bức tranh chung</b></div><p>Cả 11 câu dùng chung một ma trận đối xứng xác định dương. Các kết quả nối nhau: Câu 2 (LU) \(\to\) Câu 3 (\(LDL\T\)) \(\to\) Câu 4 (Cholesky) \(\to\) Câu 8 (giải hệ) \(\to\) Câu 9 (cực tiểu). Câu 7 (trị riêng, SVD) \(\to\) Câu 10 (PCA). Câu 4 \(\to\) Câu 11 (mô phỏng).</p></div>
+<h3 id="s39">Câu 1 — Định thức, hạng, nghịch đảo, xác định dương</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tính định thức, hạng, ma trận nghịch đảo và chứng minh \(A\) xác định dương.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Định thức</b>  (khai triển theo hàng 1):
+\(\det A=4\begin{vmatrix}4&amp;2\\2&amp;8\end{vmatrix}-2\begin{vmatrix}2&amp;2\\2&amp;8\end{vmatrix}+2\begin{vmatrix}2&amp;4\\2&amp;2\end{vmatrix}=4\cdot28-2\cdot12+2\cdot(-4)=112-24-8=80\).</p>
+<p><b class="buoc">Hạng.</b>  \(\det A=80\ne0\Rightarrow\rank A=3\).</p>
+<p><b class="buoc">Nghịch đảo.</b></p>
+<div class="ct"><b>Công thức:</b> \(A^{-1}=\dfrac{1}{\det A}\begin{pmatrix}C_{11}&amp;C_{21}&amp;C_{31}\\C_{12}&amp;C_{22}&amp;C_{32}\\C_{13}&amp;C_{23}&amp;C_{33}\end{pmatrix}\),  \(C_{ij}=(-1)^{i+j}\det M_{ij}\).</div>
+<p>\(C_{11}=+\begin{vmatrix}4&amp;2\\2&amp;8\end{vmatrix}=28,\ C_{12}=-\begin{vmatrix}2&amp;2\\2&amp;8\end{vmatrix}=-12,\ C_{13}=+\begin{vmatrix}2&amp;4\\2&amp;2\end{vmatrix}=-4,\)<br>
+\(C_{22}=+\begin{vmatrix}4&amp;2\\2&amp;8\end{vmatrix}=28,\ C_{23}=-\begin{vmatrix}4&amp;2\\2&amp;2\end{vmatrix}=-4,\ C_{33}=+\begin{vmatrix}4&amp;2\\2&amp;4\end{vmatrix}=12\); \(A\) đối xứng nên \(C_{21}=C_{12},\ C_{31}=C_{13},\ C_{32}=C_{23}\).
+\[
+A^{-1}=\frac{1}{80}\begin{pmatrix}28&amp;-12&amp;-4\\-12&amp;28&amp;-4\\-4&amp;-4&amp;12\end{pmatrix}=\frac1{20}\begin{pmatrix}7&amp;-3&amp;-1\\-3&amp;7&amp;-1\\-1&amp;-1&amp;3\end{pmatrix}.
+\]
+Kiểm tra: (hàng 1 của \(A\))\(\cdot\)(cột 1 của \(A^{-1}\)) \(=\tfrac{1}{20}(4\cdot7-2\cdot3-2\cdot1)=\tfrac{20}{20}=1\). \(\checkmark\)</p>
+<p><b class="buoc">Xác định dương (Sylvester).</b>  \(A\) đối xứng; \(\Delta_1=4&gt;0,\ \Delta_2=\begin{vmatrix}4&amp;2\\2&amp;4\end{vmatrix}=12&gt;0,\ \Delta_3=80&gt;0\) \(\Rightarrow A\succ0\).</p>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>nhắc cách tính \(C_{ij}\)</b></div><p>\(M_{12}\): xóa hàng 1, cột 2 của \(A\) còn \(\begin{pmatrix}2&amp;2\\2&amp;8\end{pmatrix}\), định thức \(16-4=12\); dấu \((-1)^{1+2}=-1\) nên \(C_{12}=-12\). Dấu theo bàn cờ \(\begin{smallmatrix}+&amp;-&amp;+\\-&amp;+&amp;-\\+&amp;-&amp;+\end{smallmatrix}\).</p></div>
+<h3 id="s40">Câu 2 — Phân rã LU (Doolittle)</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tìm phân rã LU của \(A\), với \(L\) tam giác dưới có đường chéo bằng 1.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>LU là gì</b></div><p>Khử Gauss đưa \(A\) về tam giác trên \(U\). Mỗi phép \(h_i\leftarrow h_i-m\,h_j\) có <b>hệ số nhân</b> \(m\); đặt \(m\) vào vị trí \((i,j)\) của \(L\), đường chéo \(L\) bằng 1. Khi đó \(A=LU\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(m_{ij}=\dfrac{\text{phần tử cần khử}}{\text{phần tử trụ}}\), \(h_i\leftarrow h_i-m_{ij}h_j\), \(\ell_{ij}=m_{ij}\).</div>
+<p><b class="buoc">Khử cột 1</b>  (trụ 4): \(m_{21}=\tfrac24=\tfrac12\): \(h_2-\tfrac12h_1=(0,3,1)\); \(m_{31}=\tfrac24=\tfrac12\): \(h_3-\tfrac12h_1=(0,1,7)\).</p>
+<p><b class="buoc">Khử cột 2</b>  (trụ 3): \(m_{32}=\tfrac13\): \(h_3-\tfrac13h_2=(0,0,7-\tfrac13)=(0,0,\tfrac{20}3)\).
+\[
+L=\begin{pmatrix}1&amp;0&amp;0\\\frac12&amp;1&amp;0\\\frac12&amp;\frac13&amp;1\end{pmatrix},\qquad U=\begin{pmatrix}4&amp;2&amp;2\\0&amp;3&amp;1\\0&amp;0&amp;\frac{20}3\end{pmatrix},\qquad A=LU.
+\]
+Kiểm tra: \(\det U=4\cdot3\cdot\tfrac{20}3=80=\det A\); hàng 3 của \(LU\): \(\tfrac12(4,2,2)+\tfrac13(0,3,1)+(0,0,\tfrac{20}3)=(2,2,8)\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(L=\begin{pmatrix}1&amp;0&amp;0\\\frac12&amp;1&amp;0\\\frac12&amp;\frac13&amp;1\end{pmatrix}\), \(U=\begin{pmatrix}4&amp;2&amp;2\\0&amp;3&amp;1\\0&amp;0&amp;\frac{20}3\end{pmatrix}\), \(A=LU\).</p></div>
+<h3 id="s41">Câu 3 — Phân rã \(LDL\T\)</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tìm phân rã \(LDL\T\) của \(A\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>ý tưởng</b></div><p>Rút đường chéo của \(U\) ra thành \(D\): \(U=DL\T\) (hàng \(i\) của \(U\) chia cho \(u_{ii}\)). Với \(A\) đối xứng, ma trận còn lại đúng bằng \(L\T\). \(D\) dương hết \(\iff A\) xác định dương.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(A=LDL\T\), \(D=\diag(u_{11},u_{22},u_{33})\), \(L\) như phân rã LU.</div>
+<p>Chia các hàng của \(U\): \((4,2,2)/4=(1,\tfrac12,\tfrac12)\); \((0,3,1)/3=(0,1,\tfrac13)\); \((0,0,\tfrac{20}3)/\tfrac{20}3=(0,0,1)\) — đúng là các hàng của \(L\T\).
+\[
+A=LDL\T,\quad L=\begin{pmatrix}1&amp;0&amp;0\\\frac12&amp;1&amp;0\\\frac12&amp;\frac13&amp;1\end{pmatrix},\quad D=\begin{pmatrix}4&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;\frac{20}3\end{pmatrix}.
+\]</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(A=LDL\T\), \(L\) như Câu 2, \(D=\diag(4,\ 3,\ \tfrac{20}3)\) (mọi phần tử \(&gt;0\), khớp \(A\succ0\)).</p></div>
+<h3 id="s42">Câu 4 — Phân rã Cholesky \(A=CC\T\)</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tìm phân rã Cholesky \(A=CC\T\).</p></div>
+<p><em>Cách làm như BT2 b) (giải thích ở Bài 1.7–1.8).</em></p>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p>\(A\) đối xứng và xác định dương (Câu 1) nên có phân rã Cholesky.</p>
+<div class="ct"><b>Công thức:</b> \(c_{11}=\sqrt{a_{11}},\ c_{i1}=\frac{a_{i1}}{c_{11}},\ c_{22}=\sqrt{a_{22}-c_{21}^2},\ c_{32}=\frac{a_{32}-c_{31}c_{21}}{c_{22}},\ c_{33}=\sqrt{a_{33}-c_{31}^2-c_{32}^2}\).</div>
+<p>\(c_{11}=\sqrt4=2;\ c_{21}=\tfrac22=1;\ c_{31}=\tfrac22=1;\ c_{22}=\sqrt{4-1}=\sqrt3;\ c_{32}=\dfrac{2-1\cdot1}{\sqrt3}=\dfrac1{\sqrt3}=\dfrac{\sqrt3}3;\)
+\(c_{32}^2=\tfrac13\Rightarrow c_{33}=\sqrt{8-c_{31}^2-c_{32}^2}=\sqrt{8-1-\tfrac13}=\sqrt{\tfrac{24-3-1}3}=\sqrt{\tfrac{20}3}=\dfrac{\sqrt{20}\cdot\sqrt3}{3}=\dfrac{\sqrt{60}}3=\dfrac{2\sqrt{15}}3\).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(C=\begin{pmatrix}2&amp;0&amp;0\\1&amp;\sqrt3&amp;0\\1&amp;\frac{\sqrt3}{3}&amp;\frac{2\sqrt{15}}{3}\end{pmatrix}\), \(A=CC\T\).</p></div>
+<h3 id="s43">Câu 5 — Phân rã QR bằng Gram–Schmidt</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tìm phân rã QR bằng phương pháp trực giao hóa Gram–Schmidt.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>như Bài 1.18, thêm một cột</b></div><p>Cột 3: trừ hình chiếu lên <em>cả</em> \(q_1\) và \(q_2\): \(v_3=a_3-r_{13}q_1-r_{23}q_2\). \(R\) là tam giác trên \(3\times3\) chứa \(r_{ij}=q_i\T a_j\) (\(i&lt;j\)) và \(r_{jj}=\|v_j\|\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(r_{ij}=q_i\T a_j\ (i&lt;j);\quad v_j=a_j-\sum_{i&lt;j}r_{ij}q_i;\quad r_{jj}=\|v_j\|;\quad q_j=v_j/r_{jj}\).</div>
+<p>Cột: \(a_1=(4,2,2)\T,\ a_2=(2,4,2)\T,\ a_3=(2,2,8)\T\).</p>
+<p><b class="buoc">Cột 1.</b>  \(r_{11}=\sqrt{16+4+4}=\sqrt{24}=2\sqrt6\); \(q_1=\tfrac{1}{2\sqrt6}(4,2,2)\T=\tfrac1{\sqrt6}(2,1,1)\T\).</p>
+<p><b class="buoc">Cột 2.</b>  \(r_{12}=q_1\T a_2=\tfrac{4+4+2}{\sqrt6}=\tfrac{10}{\sqrt6}=\tfrac{5\sqrt6}3\).
+\(v_2=a_2-r_{12}q_1=(2,4,2)\T-\tfrac{10}{\sqrt6}\cdot\tfrac1{\sqrt6}(2,1,1)\T=(2,4,2)\T-\tfrac{10}{6}(2,1,1)\T=\left(2-\tfrac{10}3,\ 4-\tfrac53,\ 2-\tfrac53\right)\T=\tfrac13(-4,7,1)\T\);
+\(r_{22}=\tfrac13\sqrt{16+49+1}=\tfrac{\sqrt{66}}3\); \(q_2=\tfrac1{\sqrt{66}}(-4,7,1)\T\).</p>
+<p><b class="buoc">Cột 3.</b>  \(r_{13}=q_1\T a_3=\tfrac{4+2+8}{\sqrt6}=\tfrac{14}{\sqrt6}=\tfrac{7\sqrt6}3\);  \(r_{23}=q_2\T a_3=\tfrac{-8+14+8}{\sqrt{66}}=\tfrac{14}{\sqrt{66}}=\tfrac{7\sqrt{66}}{33}\).
+\(r_{13}q_1=\tfrac{14}{\sqrt6}\cdot\tfrac1{\sqrt6}(2,1,1)\T=\tfrac73(2,1,1)\T=\left(\tfrac{154}{33},\tfrac{77}{33},\tfrac{77}{33}\right)\T\); 
+\(r_{23}q_2=\tfrac{14}{\sqrt{66}}\cdot\tfrac1{\sqrt{66}}(-4,7,1)\T=\tfrac{7}{33}(-4,7,1)\T=\left(-\tfrac{28}{33},\tfrac{49}{33},\tfrac{7}{33}\right)\T\).
+\[
+v_3=a_3-r_{13}q_1-r_{23}q_2=\left(\tfrac{66-154+28}{33},\ \tfrac{66-77-49}{33},\ \tfrac{264-77-7}{33}\right)\T=\tfrac{1}{33}(-60,-60,180)\T=\tfrac{20}{11}(-1,-1,3)\T;
+\]
+\(r_{33}=\tfrac{20}{11}\sqrt{1+1+9}=\tfrac{20}{\sqrt{11}}=\tfrac{20\sqrt{11}}{11}\); \(q_3=\tfrac1{\sqrt{11}}(-1,-1,3)\T\).
+\[
+Q=\begin{pmatrix}\frac2{\sqrt6}&amp;-\frac4{\sqrt{66}}&amp;-\frac1{\sqrt{11}}\\[2pt]\frac1{\sqrt6}&amp;\frac7{\sqrt{66}}&amp;-\frac1{\sqrt{11}}\\[2pt]\frac1{\sqrt6}&amp;\frac1{\sqrt{66}}&amp;\frac3{\sqrt{11}}\end{pmatrix},\qquad
+R=\begin{pmatrix}2\sqrt6&amp;\frac{5\sqrt6}3&amp;\frac{7\sqrt6}3\\[2pt]0&amp;\frac{\sqrt{66}}3&amp;\frac{7\sqrt{66}}{33}\\[2pt]0&amp;0&amp;\frac{20\sqrt{11}}{11}\end{pmatrix}.
+\]</p>
+<p><b class="buoc">Kiểm tra \(Q\T Q=I\).</b>  \(\|q_1\|^2=\tfrac{4+1+1}6=1\), \(\|q_2\|^2=\tfrac{16+49+1}{66}=1\), \(\|q_3\|^2=\tfrac{1+1+9}{11}=1\);
+\(q_1\T q_2=\tfrac{-8+7+1}{\sqrt{396}}=0\), \(q_1\T q_3=\tfrac{-2-1+3}{\sqrt{66}}=0\), \(q_2\T q_3=\tfrac{4-7+3}{\sqrt{726}}=0\). \(\checkmark\)</p>
+<p><b class="buoc">Kiểm tra \(QR=A\).</b>  Cột 1: \(2\sqrt6\,q_1=2(2,1,1)\T=a_1\). Cột 2: \(\tfrac{5\sqrt6}3q_1+\tfrac{\sqrt{66}}3q_2=\tfrac53(2,1,1)\T+\tfrac13(-4,7,1)\T=(2,4,2)\T=a_2\).
+Cột 3: \(r_{13}q_1+r_{23}q_2+r_{33}q_3=\tfrac{1}{33}(154-28-60,\ 77+49-60,\ 77+7+180)\T=(2,2,8)\T=a_3\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(Q=\begin{pmatrix}\frac2{\sqrt6}&amp;-\frac4{\sqrt{66}}&amp;-\frac1{\sqrt{11}}\\[2pt]\frac1{\sqrt6}&amp;\frac7{\sqrt{66}}&amp;-\frac1{\sqrt{11}}\\[2pt]\frac1{\sqrt6}&amp;\frac1{\sqrt{66}}&amp;\frac3{\sqrt{11}}\end{pmatrix}\), \(R=\begin{pmatrix}2\sqrt6&amp;\frac{5\sqrt6}3&amp;\frac{7\sqrt6}3\\[2pt]0&amp;\frac{\sqrt{66}}3&amp;\frac{7\sqrt{66}}{33}\\[2pt]0&amp;0&amp;\frac{20\sqrt{11}}{11}\end{pmatrix}\), \(A=QR\).</p></div>
+<h3 id="s44">Câu 7 — SVD và xấp xỉ hạng 2</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tìm phân rã giá trị kỳ dị (SVD) của \(A\). Xác định xấp xỉ hạng 2 bằng SVD và sai số theo chuẩn Frobenius.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>đường tắt</b></div><p>\(A\) đối xứng xác định dương nên SVD trùng phân rã trị riêng (0B(i), đường tắt): \(\sigma_i=\lambda_i\), \(u_i=v_i=q_i\). Không cần tính \(A\T A\) rồi khai căn như quy trình 5 bước. Cách tìm trị riêng cấp 3 xem A.10.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Trị riêng.</b></p>
+<div class="ct"><b>Công thức:</b> phương trình đặc trưng \(\lambda^3-(\tr A)\lambda^2+S_2\lambda-\det A=0\), \(S_2\) = tổng ba định thức con chính cấp 2.</div>
+<p>\(\tr A=4+4+8=16\);  \(S_2=\begin{vmatrix}4&amp;2\\2&amp;4\end{vmatrix}+\begin{vmatrix}4&amp;2\\2&amp;8\end{vmatrix}+\begin{vmatrix}4&amp;2\\2&amp;8\end{vmatrix}=12+28+28=68\)<br> (giữ hàng/cột \(\{1,2\},\{1,3\},\{2,3\}\));  \(\det A=80\) (Câu 1).
+\(\lambda^3-16\lambda^2+68\lambda-80=0\). Thử \(\lambda=2\): \(8-64+136-80=0\). Chia Horner cho \((\lambda-2)\): hệ số \(1;\ -16+2=-14;\ 68-28=40;\ -80+80=0\), nên
+\(\lambda^3-16\lambda^2+68\lambda-80=(\lambda-2)(\lambda^2-14\lambda+40)=(\lambda-2)(\lambda-4)(\lambda-10)\). Trị riêng \(10,4,2\) (kiểm tra: tổng \(16=\tr A\), tích \(80=\det A\)).</p>
+<p><b class="buoc">Bước 2 — Vectơ riêng trực chuẩn.</b></p>
+<div class="ct"><b>Công thức:</b> \((A-\lambda I)v=0\); lấy tích có hướng của hai hàng độc lập: \(v=r_1\times r_2\); \(q=v/\|v\|\).</div>
+<p>\(\lambda=10\): \(A-10I=\begin{pmatrix}-6&amp;2&amp;2\\2&amp;-6&amp;2\\2&amp;2&amp;-2\end{pmatrix}\); \((-6,2,2)\times(2,-6,2)=(4+12,\ 4+12,\ 36-4)=(16,16,32)\parallel(1,1,2)\Rightarrow q_1=\tfrac1{\sqrt6}(1,1,2)\T\).<br>
+\(\lambda=4\): \(A-4I=\begin{pmatrix}0&amp;2&amp;2\\2&amp;0&amp;2\\2&amp;2&amp;4\end{pmatrix}\); \((0,2,2)\times(2,0,2)=(4-0,\ 4-0,\ 0-4)=(4,4,-4)\parallel(1,1,-1)\Rightarrow q_2=\tfrac1{\sqrt3}(1,1,-1)\T\).<br>
+\(\lambda=2\): \(A-2I=\begin{pmatrix}2&amp;2&amp;2\\2&amp;2&amp;2\\2&amp;2&amp;6\end{pmatrix}\); \((2,2,2)\times(2,2,6)=(12-4,\ 4-12,\ 4-4)=(8,-8,0)\parallel(1,-1,0)\Rightarrow q_3=\tfrac1{\sqrt2}(1,-1,0)\T\).
+Thử: \(A(1,1,2)\T=(10,10,20)\T=10(1,1,2)\T\). \(\checkmark\)</p>
+<p><b class="buoc">Bước 3 — SVD.</b>  \(A\T A=A^2\) có trị riêng \(100,16,4\Rightarrow\sigma_1=10,\ \sigma_2=4,\ \sigma_3=2\); \(v_i=q_i\); \(u_i=\dfrac{Aq_i}{\sigma_i}=\dfrac{\lambda_iq_i}{\lambda_i}=q_i\).
+\(A=U\Sigma V\T\) với \(U=V=(q_1\ q_2\ q_3)\), \(\Sigma=\diag(10,4,2)\).</p>
+<p><b class="buoc">Bước 4 — Xấp xỉ hạng 2.</b></p>
+<div class="ct"><b>Công thức:</b> \(A_2=\sigma_1u_1v_1\T+\sigma_2u_2v_2\T\);  \(\|A-A_2\|_F=\sigma_3\).</div>
+<p>Vì \(A=10q_1q_1\T+4q_2q_2\T+2q_3q_3\T\) (phân rã phổ, 0B(f)) nên \(A_2=10q_1q_1\T+4q_2q_2\T=A-2q_3q_3\T\), với \(2q_3q_3\T=2\cdot\tfrac12\begin{pmatrix}1\\-1\\0\end{pmatrix}(1\ \ {-1}\ \ 0)\):
+\(A_2=\begin{pmatrix}4&amp;2&amp;2\\2&amp;4&amp;2\\2&amp;2&amp;8\end{pmatrix}-\begin{pmatrix}1&amp;-1&amp;0\\-1&amp;1&amp;0\\0&amp;0&amp;0\end{pmatrix}=\begin{pmatrix}3&amp;3&amp;2\\3&amp;3&amp;2\\2&amp;2&amp;8\end{pmatrix}\).</p>
+<p><b class="buoc">Bước 5 — Sai số.</b>  \(\|A-A_2\|_F=\sigma_3=2\). (\(\|A\|_F=\sqrt{100+16+4}=\sqrt{120}\); sai số tương đối \(2/\sqrt{120}\approx18{,}3\%\); năng lượng giữ \(116/120\approx96{,}7\%\).)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(A=U\Sigma V\T\), \(U=V=(q_1\ q_2\ q_3)\) với \(q_1=\frac1{\sqrt6}(1,1,2)\T,\ q_2=\frac1{\sqrt3}(1,1,-1)\T,\ q_3=\frac1{\sqrt2}(1,-1,0)\T\), \(\Sigma=\diag(10,4,2)\);
+\(A_2=\begin{pmatrix}3&amp;3&amp;2\\3&amp;3&amp;2\\2&amp;2&amp;8\end{pmatrix}\), \(\|A-A_2\|_F=2\).</p></div>
+<h3 id="s45">Câu 8 — Giải \(AX=b\) bằng Cholesky</h3>
+<div class="de"><b>ĐỀ.</b> <p>Sử dụng phân rã Cholesky để giải hệ \(AX=b\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p>Cách làm như BT2 c). \(A=CC\T\) (Câu 4). \(AX=b\iff C(C\T X)=b\). Đặt \(Y=C\T X\).</p>
+<p><b class="buoc">Thế xuôi \(CY=b\).</b> 
+\(2y_1=14\Rightarrow y_1=7\); 
+\(y_1+\sqrt3\,y_2=16\Rightarrow y_2=\tfrac{9}{\sqrt3}=3\sqrt3\);<br>
+\(y_1+\tfrac{\sqrt3}{3}y_2+\tfrac{2\sqrt{15}}3y_3=30\Rightarrow 7+3+\tfrac{2\sqrt{15}}3y_3=30\Rightarrow y_3=\tfrac{20\cdot3}{2\sqrt{15}}=\tfrac{30}{\sqrt{15}}=2\sqrt{15}\).</p>
+<p><b class="buoc">Thế ngược \(C\T X=Y\).</b> 
+\(\tfrac{2\sqrt{15}}3x_3=2\sqrt{15}\Rightarrow x_3=3\); 
+\(\sqrt3\,x_2+\tfrac{\sqrt3}{3}x_3=3\sqrt3\Rightarrow x_2+1=3\Rightarrow x_2=2\); 
+\(2x_1+x_2+x_3=7\Rightarrow x_1=1\).</p>
+<p><b class="buoc">Thử lại.</b>  \(AX=(4+4+6,\ 2+8+6,\ 2+4+24)\T=(14,16,30)\T=b\). \(\checkmark\)</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(X=(1,2,3)\T\).</p></div>
+<h3 id="s46">Câu 9 — Cực tiểu hàm bậc hai</h3>
+<div class="de"><b>ĐỀ.</b> <p>Tìm điểm cực tiểu và giá trị nhỏ nhất của \(f(X)=\frac12X\T AX-b\T X\), \(X\in\mathbb R^3\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>vì sao liên quan Câu 8</b></div><p>\(\nabla\left(\tfrac12X\T AX\right)=AX\) (khi \(A\) đối xứng) và \(\nabla(b\T X)=b\). Nên điểm dừng thỏa \(AX=b\) — chính là hệ ở Câu 8. Hessian là \(A\succ0\) nên đó là cực tiểu toàn cục. Đây là cầu nối Chương 1 \(\leftrightarrow\) Chương 2.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(\nabla f(X)=AX-b\);  \(H_f=A\);  \(f_{\min}=-\tfrac12b\T X^*\).</div>
+<p><b class="buoc">Bước 1.</b>  \(H_f=A\succ0\) (Câu 1) \(\Rightarrow f\) lồi nghiêm ngặt, có cực tiểu toàn cục duy nhất.</p>
+<p><b class="buoc">Bước 2.</b>  \(\nabla f=0\iff AX=b\iff X^*=(1,2,3)\T\) (Câu 8).</p>
+<p><b class="buoc">Bước 3.</b>  \(f(X^*)=\tfrac12X^{*T}AX^*-b\T X^*=\tfrac12b\T X^*-b\T X^*=-\tfrac12b\T X^*=-\tfrac12(14+32+90)=-68\).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(X^*=(1,2,3)\T\), \(f_{\min}=-68\).</p></div>
+<h3 id="s47">Câu 10 — PCA</h3>
+<div class="de"><b>ĐỀ.</b> <p>Giả sử \(A\) là ma trận hiệp phương sai của vectơ ngẫu nhiên ba chiều. Thực hiện PCA, tính tỷ lệ phương sai giải thích và số thành phần chính tối thiểu để giải thích ít nhất 85% tổng phương sai.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>PCA là gì</b></div><p><b>Ma trận hiệp phương sai</b>: đường chéo là phương sai từng biến, ngoài đường chéo là hiệp phương sai giữa hai biến. <b>PCA</b> tìm các hướng (thành phần chính) mà dữ liệu biến động nhiều nhất: đó là các vectơ riêng; phương sai theo hướng đó là trị riêng. Tổng phương sai \(=\tr A=\sum\lambda_i\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> tỷ lệ phương sai giải thích của TP \(k\): \(\dfrac{\lambda_k}{\lambda_1+\lambda_2+\lambda_3}\).</div>
+<p>Theo Câu 7: \(\lambda=10,4,2\) với vectơ riêng \(q_1,q_2,q_3\); tổng phương sai \(=\tr A=16\).
+Với \(X\) là vectơ ngẫu nhiên có hiệp phương sai \(A\), thành phần chính thứ \(k\): \(Y_k=q_k\T X\), có \(\operatorname{Var}(Y_k)=\lambda_k\).</p>
+<div class="center"><div class="tbl"><table><tr><th>TP</th><th>Hướng</th><th>\(\lambda_k\)</th><th>Tỷ lệ</th><th>Tích lũy</th></tr><tr><td>PC1</td><td>\(\frac1{\sqrt6}(1,1,2)\T\)</td><td>10</td><td>\(10/16=62{,}5\%\)</td><td>62,5%</td></tr><tr><td>PC2</td><td>\(\frac1{\sqrt3}(1,1,-1)\T\)</td><td>4</td><td>\(4/16=25\%\)</td><td>87,5%</td></tr><tr><td>PC3</td><td>\(\frac1{\sqrt2}(1,-1,0)\T\)</td><td>2</td><td>\(2/16=12{,}5\%\)</td><td>100%</td></tr></table></div></div>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>Cần tối thiểu <b>2 thành phần chính</b> (tích lũy 87,5% \(\ge\) 85%; một thành phần chỉ được 62,5%).</p></div>
+<h3 id="s48">Câu 11 — Mô phỏng \(N_3(0,A)\) bằng Cholesky</h3>
+<div class="de"><b>ĐỀ.</b> <p>Sử dụng phân rã Cholesky để xây dựng và mô phỏng vectơ ngẫu nhiên có phân phối \(N_3(0,A)\) từ ba biến chuẩn tắc độc lập.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>ý tưởng</b></div><p>\(Z_1,Z_2,Z_3\sim N(0,1)\) độc lập có hiệp phương sai \(I\) (không tương quan). Muốn tạo vectơ có hiệp phương sai \(A\), ``trộn'' chúng bằng ma trận \(C\) với \(CC\T=A\). Quy tắc: \(\operatorname{Cov}(CZ)=C\operatorname{Cov}(Z)C\T\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Xây dựng.</b>  Lấy \(Z=(Z_1,Z_2,Z_3)\T\), \(Z_i\sim N(0,1)\) độc lập. Đặt \(X=CZ\) với \(C\) ở Câu 4:
+\[
+X_1=2Z_1,\qquad X_2=Z_1+\sqrt3Z_2,\qquad X_3=Z_1+\tfrac{\sqrt3}{3}Z_2+\tfrac{2\sqrt{15}}3Z_3.
+\]</p>
+<p><b class="buoc">Chứng minh.</b>  Biến đổi tuyến tính của vectơ chuẩn là vectơ chuẩn; \(\mathbb E X=C\,\mathbb EZ=0\);
+\(\operatorname{Cov}X=C\operatorname{Cov}(Z)C\T=CIC\T=CC\T=A\). Vậy \(X\sim N_3(0,A)\).</p>
+<p><b class="buoc">Mô phỏng (Python).</b></p>
+<pre>import numpy as np
+A = np.array([[4,2,2],[2,4,2],[2,2,8.]])
+C = np.linalg.cholesky(A)          # tam giac duoi, A = C C^T
+Z = np.random.default_rng(0).standard_normal((3, 100000))
+X = C @ Z
+print(np.round(np.cov(X), 2))
+# [[4.00 2.01 2.00] [2.01 4.02 2.01] [2.00 2.01 8.01]]  ~ A
+</pre>
+<h2 id="s49">Phần V. Chương 2 — Tối ưu hóa</h2>
+<h3 id="s50">V.1 Các ví dụ giải trên lớp (Buổi 5) — mẫu trình bày</h3>
+<h4 id="s51">Ví dụ Lagrange 1 — ràng buộc tuyến tính</h4>
+<div class="de"><b>ĐỀ.</b> <p>Tìm cực trị của \(f(x,y)=x^2+y^2\) với \(x+y=2\).</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>phương pháp nhân tử Lagrange</b></div><p>Bài toán <b>có ràng buộc</b>: chỉ xét các điểm \((x,y)\) nằm trên đường \(g(x,y)=0\). Không thể chỉ giải \(\nabla f=0\): điểm đó (ở đây \((0,0)\)) thường không nằm trên đường ràng buộc. Cách làm: gộp \(f\) và \(g\) thành <b>hàm Lagrange</b> \(\mathcal L=f+\lambda g\) (\(\lambda\) là ẩn phụ gọi là <em>nhân tử Lagrange</em> — <b>không liên quan</b> trị riêng ở Chương 1), rồi cho mọi đạo hàm riêng của \(\mathcal L\) (theo \(x,y,\lambda\)) bằng 0. Đạo hàm theo \(\lambda\) bằng 0 chính là ràng buộc \(g=0\).
+Phân loại bằng <b>Hessian viền</b> (Hessian của \(\mathcal L\) theo \(x,y\), ``viền'' thêm hàng/cột \(g_x,g_y\)): hai biến, một ràng buộc: \(\det&gt;0\Rightarrow\) cực đại; \(\det&lt;0\Rightarrow\) cực tiểu. Số 0 ở góc là \(\mathcal L_{\lambda\lambda}\) (\(\mathcal L\) chỉ bậc nhất theo \(\lambda\) nên đạo hàm hai lần bằng 0).
+Đối chiếu kiểu lớp 12: thế \(y=2-x\): \(f=x^2+(2-x)^2=2x^2-4x+4\), parabol hướng lên, nhỏ nhất tại \(x=1\) (\(y=1\)), \(f=2\) — trùng kết quả.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Hàm Lagrange.</b>  \(g(x,y)=x+y-2\).</p>
+<div class="ct"><b>Công thức:</b> \(\mathcal L(x,y,\lambda)=f(x,y)+\lambda g(x,y)\).</div>
+<p>\(\mathcal L(x,y,\lambda)=x^2+y^2+\lambda(x+y-2)\).</p>
+<p><b class="buoc">Bước 2 — Hệ điều kiện dừng.</b></p>
+<div class="ct"><b>Công thức:</b> \(\mathcal L_x=0,\ \mathcal L_y=0,\ \mathcal L_\lambda=0\).</div>
+<p>\[
+\begin{cases}\mathcal L_x=2x+\lambda=0 &amp; (1)\\ \mathcal L_y=2y+\lambda=0 &amp; (2)\\ \mathcal L_\lambda=x+y-2=0 &amp; (3)\end{cases}
+\]
+Từ (1),(2): \(x=y=-\lambda/2\). Thay vào (3): \(-\lambda-2=0\Rightarrow\lambda=-2\Rightarrow x=y=1\). Điểm dừng \(M_0(1,1)\), \(\lambda_0=-2\).</p>
+<p><b class="buoc">Bước 3 — Hessian viền.</b></p>
+<div class="ct"><b>Công thức:</b> \(\det H_{\mathcal L}=\begin{vmatrix}0&amp;g_x&amp;g_y\\g_x&amp;\mathcal L_{xx}&amp;\mathcal L_{xy}\\g_y&amp;\mathcal L_{yx}&amp;\mathcal L_{yy}\end{vmatrix}\).</div>
+<p>\(g_x=g_y=1\); \(\mathcal L_{xx}=2,\ \mathcal L_{xy}=0,\ \mathcal L_{yy}=2\):
+\[
+\det H_{\mathcal L}=\begin{vmatrix}0&amp;1&amp;1\\1&amp;2&amp;0\\1&amp;0&amp;2\end{vmatrix}=0\cdot(4-0)-1\cdot(2-0)+1\cdot(0-2)=-4&lt;0.
+\]</p>
+<p><b class="buoc">Bước 4 — Kết luận.</b>  \(\det H_{\mathcal L}(M_0)&lt;0\Rightarrow f\) đạt cực tiểu có điều kiện tại \(M_0(1,1)\); \(f_{\min}=1^2+1^2=2\).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>Cực tiểu có điều kiện tại \(M_0(1,1)\), \(f_{\min}=2\).</p></div>
+<h4 id="s52">Ví dụ Lagrange 2 — ràng buộc đường tròn</h4>
+<div class="de"><b>ĐỀ.</b> <p>Tìm cực trị của \(f(x,y)=x^2+2y^2\) với \(x^2+y^2=1\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Hàm Lagrange.</b>  \(g=x^2+y^2-1\); \(\mathcal L=x^2+2y^2+\lambda(x^2+y^2-1)\).</p>
+<p><b class="buoc">Bước 2 — Hệ điều kiện dừng.</b> 
+\[
+\begin{cases}\mathcal L_x=2x+2\lambda x=2x(1+\lambda)=0&amp;(1)\\\mathcal L_y=4y+2\lambda y=2y(2+\lambda)=0&amp;(2)\\\mathcal L_\lambda=x^2+y^2-1=0&amp;(3)\end{cases}
+\]
+(1) cho \(x=0\) hoặc \(\lambda=-1\); (2) cho \(y=0\) hoặc \(\lambda=-2\). Không thể \(x=y=0\) (trái (3)) và không thể \(\lambda=-1\) và \(\lambda=-2\) cùng lúc. Còn hai trường hợp:</p>
+<ul><li><p>\(x=0\): (3) \(\Rightarrow y=\pm1\); (2) \(\Rightarrow\lambda=-2\). Điểm \(M_1(0,1),\ M_2(0,-1)\).</p></li><li><p>\(y=0\): (3) \(\Rightarrow x=\pm1\); (1) \(\Rightarrow\lambda=-1\). Điểm \(M_3(1,0),\ M_4(-1,0)\).</p></li></ul>
+<p><b class="buoc">Bước 3 — Hessian viền</b>  (đặt hàng/cột \(\lambda\) ở cuối):
+\[
+H_{\mathcal L}=\begin{pmatrix}\mathcal L_{xx}&amp;\mathcal L_{xy}&amp;g_x\\\mathcal L_{yx}&amp;\mathcal L_{yy}&amp;g_y\\g_x&amp;g_y&amp;0\end{pmatrix}=\begin{pmatrix}2+2\lambda&amp;0&amp;2x\\0&amp;4+2\lambda&amp;2y\\2x&amp;2y&amp;0\end{pmatrix}.
+\]</p>
+<ul><li><p>\(M_1(0,1),\ \lambda=-2\): \(\begin{vmatrix}-2&amp;0&amp;0\\0&amp;0&amp;2\\0&amp;2&amp;0\end{vmatrix}=-2\begin{vmatrix}0&amp;2\\2&amp;0\end{vmatrix}=-2(0-4)=8&gt;0\Rightarrow\) <b>cực đại</b>, \(f=2\).</p></li><li><p>\(M_2(0,-1),\ \lambda=-2\): \(\begin{vmatrix}-2&amp;0&amp;0\\0&amp;0&amp;-2\\0&amp;-2&amp;0\end{vmatrix}=-2\begin{vmatrix}0&amp;-2\\-2&amp;0\end{vmatrix}=-2(0-4)=8&gt;0\Rightarrow\) cực đại, \(f=2\).</p></li><li><p>\(M_3(1,0),\ \lambda=-1\): \(\begin{vmatrix}0&amp;0&amp;2\\0&amp;2&amp;0\\2&amp;0&amp;0\end{vmatrix}=2\begin{vmatrix}0&amp;2\\2&amp;0\end{vmatrix}=2(0-4)=-8&lt;0\Rightarrow\) <b>cực tiểu</b>, \(f=1\).</p></li><li><p>\(M_4(-1,0),\ \lambda=-1\): \(\begin{vmatrix}0&amp;0&amp;-2\\0&amp;2&amp;0\\-2&amp;0&amp;0\end{vmatrix}=-2\begin{vmatrix}0&amp;2\\-2&amp;0\end{vmatrix}=-2(0+4)=-8&lt;0\Rightarrow\) cực tiểu, \(f=1\).</p></li></ul>
+<p><b class="buoc">Bước 4 — Kết luận.</b>  Đường tròn \(x^2+y^2=1\) là tập đóng, bị chặn và \(f\) liên tục nên \(f\) đạt giá trị lớn nhất và nhỏ nhất trên đó, tại các điểm dừng của \(\mathcal L\). So sánh: \(f(0,\pm1)=2&gt;f(\pm1,0)=1\). Vậy \(f_{\max}=2\) tại \((0,\pm1)\), \(f_{\min}=1\) tại \((\pm1,0)\).</p>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>lưu ý quan trọng</b></div><p>Nhớ đúng chiều: <b>\(\det&gt;0\Rightarrow\) cực đại, \(\det&lt;0\Rightarrow\) cực tiểu</b> (ngược với trực giác ``dương là cực tiểu'' của bài không ràng buộc).
+Đặt hàng/cột viền ở đầu (Ví dụ 1) hay ở cuối (Ví dụ 2) cho cùng giá trị định thức.
+Khai triển định thức theo hàng có nhiều số 0 nhất cho nhanh (\(M_1\): hàng 1; \(M_3\): hàng 1, chỉ phần tử thứ 3 khác 0, dấu \(+\)).
+Hessian viền chỉ cho cực trị <em>địa phương</em>; Bước 4 (so sánh giá trị trên tập đóng, bị chặn) mới cho lớn nhất/nhỏ nhất.</p></div>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(f_{\max}=2\) tại \((0,\pm1)\); \(f_{\min}=1\) tại \((\pm1,0)\).</p></div>
+<h4 id="s53">Ví dụ giảm dốc một biến (VD 2.4.1)</h4>
+<div class="de"><b>ĐỀ.</b> <p>\(f(x)=x^2+4x+4=(x+2)^2\), \(x^{(0)}=2\), \(\alpha=1/4\). Thực hiện giảm dốc bước cố định.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>giảm dốc là gì</b></div><p>Muốn tìm điểm thấp nhất, từ điểm hiện tại bước một đoạn ngược hướng đạo hàm (hướng ``xuống dốc''): \(x^{(k+1)}=x^{(k)}-\alpha f'(x^{(k)})\). \(\alpha\) là <b>bước học</b>. \(x^{(k)}\) là giá trị ở vòng lặp thứ \(k\) (số mũ trong ngoặc là chỉ số, không phải lũy thừa).
+Để có công thức tổng quát \(x^{(k)}\), đặt <b>sai số</b> \(e^{(k)}=x^{(k)}-x^*\) (\(x^*\) là điểm cực tiểu đúng, nơi \(f'(x^*)=0\)): sai số nhân với một hằng số sau mỗi bước, nên \(e^{(k)}=(\text{hằng số})^k e^{(0)}\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(x^{(k+1)}=x^{(k)}-\alpha f'(x^{(k)})\).</div>
+<p><b class="buoc">Bước 1.</b>  \(f'(x)=2(x+2)\Rightarrow x^{(k+1)}=x^{(k)}-\tfrac14\cdot2(x^{(k)}+2)=\tfrac12x^{(k)}-1\).</p>
+<p><b class="buoc">Bước 2 — Vài vòng lặp.</b></p>
+<div class="center"><div class="tbl"><table><tr><th>\(k\)</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>\(x^{(k)}\)</td><td>2</td><td>\(\frac12\cdot2-1=0\)</td><td>\(-1\)</td><td>\(-3/2\)</td></tr><tr><td>\(f(x^{(k)})\)</td><td>16</td><td>4</td><td>1</td><td>\(1/4\)</td></tr></table></div></div>
+<p><b class="buoc">Bước 3 — Sai số.</b>  \(x^*=-2\); \(e^{(k)}=x^{(k)}+2\):
+\(e^{(k+1)}=\tfrac12x^{(k)}-1+2=\tfrac12(x^{(k)}+2)=\tfrac12e^{(k)}\), \(e^{(0)}=4\Rightarrow e^{(k)}=4\left(\tfrac12\right)^k\).</p>
+<p><b class="buoc">Bước 4 — Kết luận.</b>  \(x^{(k)}=-2+4\left(\tfrac12\right)^k\to-2\), \(f(x^{(k)})=\left(e^{(k)}\right)^2=16\left(\tfrac14\right)^k\to0\).</p>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>ảnh hưởng của \(\alpha\) (slide)</b></div><p>Với hàm này (\(f''=2\)): \(e^{(k+1)}=(1-2\alpha)e^{(k)}\). \(0&lt;\alpha&lt;1\): hội tụ; \(\alpha=\tfrac12\): tới nghiệm sau 1 bước; \(\alpha=1\): dao động mãi; \(\alpha&gt;1\): phân kỳ (sai số lớn dần).</p></div>
+<h4 id="s54">Ví dụ giảm dốc hai biến (VD 2.4.2)</h4>
+<div class="de"><b>ĐỀ.</b> <p>\(f(x,y)=x^2+y^2\), \((x^{(0)},y^{(0)})=(1,1)\), \(\alpha=0{,}1\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(X^{(k+1)}=X^{(k)}-\alpha\nabla f(X^{(k)})\), \(\nabla f=(f_x,f_y)\T\).</div>
+<p>\(\nabla f=(2x,2y)\T\Rightarrow x^{(k+1)}=x^{(k)}-0{,}1\cdot2x^{(k)}=0{,}8x^{(k)}\); \(y^{(k+1)}=0{,}8y^{(k)}\).
+\((x^{(k)},y^{(k)})=(0{,}8^k,\ 0{,}8^k)\), \(f=2(0{,}8)^{2k}\).</p>
+<div class="center"><div class="tbl"><table><tr><th>\(k\)</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>\(x^{(k)}=y^{(k)}\)</td><td>1</td><td>0,8</td><td>0,64</td><td>0,512</td></tr><tr><td>\(f\)</td><td>2</td><td>1,28</td><td>0,8192</td><td>0,524288</td></tr></table></div></div>
+<p>\(|0{,}8|&lt;1\) nên dãy hội tụ về \((0,0)\) — cực tiểu toàn cục duy nhất (vì \(f\ge0\), bằng 0 chỉ tại gốc).</p>
+<h3 id="s55">V.2 Bài tập Chương 2</h3>
+<h3 id="s56">Bài 2.9 — Hàm lồi</h3>
+<div class="de"><b>ĐỀ.</b> <p>Chứng minh \(f(x,y)=2x^2+xy+y^2\) lồi nghiêm ngặt trên \(\mathbb R^2\), và tìm cực tiểu toàn cục.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>khái niệm</b></div><p><b>Hàm lồi</b>: đồ thị ``hình bát'' — đoạn thẳng nối hai điểm bất kỳ của đồ thị luôn nằm phía trên (hoặc chạm) đồ thị, không bao giờ nằm dưới. <b>Lồi nghiêm ngặt</b>: bát ``cong thật sự'', không có đoạn phẳng.
+Tiêu chuẩn: nếu Hessian \(H_f\) <b>xác định dương tại mọi điểm</b> thì \(f\) lồi nghiêm ngặt. Hàm lồi nghiêm ngặt có điểm dừng thì điểm đó là <b>cực tiểu toàn cục duy nhất</b>.</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Gradien.</b>  \(f_x=4x+y,\quad f_y=x+2y\).</p>
+<p><b class="buoc">Bước 2 — Hessian.</b>  \(f_{xx}=4,\ f_{xy}=f_{yx}=1,\ f_{yy}=2\):
+\(H=\begin{pmatrix}4&amp;1\\1&amp;2\end{pmatrix}\) (hằng số, như nhau tại mọi điểm).</p>
+<p><b class="buoc">Bước 3 — Sylvester.</b></p>
+<div class="ct"><b>Công thức:</b> \(H\succ0\iff\Delta_1=f_{xx}&gt;0\) và \(\Delta_2=\det H&gt;0\).</div>
+<p>\(\Delta_1=4&gt;0\), \(\Delta_2=4\cdot2-1\cdot1=7&gt;0\Rightarrow H\succ0\) tại mọi \((x,y)\Rightarrow f\) lồi nghiêm ngặt trên \(\mathbb R^2\).</p>
+<p><b class="buoc">Bước 4 — Điểm dừng.</b>  \(\begin{cases}4x+y=0\\x+2y=0\end{cases}\): định thức hệ \(=7\ne0\) nên nghiệm duy nhất \((x,y)=(0,0)\).</p>
+<p><b class="buoc">Bước 5 — Kết luận.</b>  \(f\) lồi nghiêm ngặt có điểm dừng duy nhất \((0,0)\) nên đó là cực tiểu toàn cục: \(f_{\min}=f(0,0)=0\).</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(H=\begin{pmatrix}4&amp;1\\1&amp;2\end{pmatrix}\succ0\Rightarrow\) lồi nghiêm ngặt; cực tiểu toàn cục tại \((0,0)\), \(f_{\min}=0\).</p></div>
+<h3 id="s57">Bài 2.15 — Giảm dốc một biến</h3>
+<div class="de"><b>ĐỀ.</b> <p>Với \(f(x)=(x-3)^2\), \(x^{(0)}=0\) và \(\alpha=1/4\), tìm công thức \(x^{(k)}\), số bước tối thiểu để \(|x^{(k)}-3|&lt;10^{-3}\).</p></div>
+<p><em>Cách làm như VD 2.4.1 (đặt sai số \(e^{(k)}\)); công thức số bước ở 0B, Chương 2 (d).</em></p>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Công thức lặp.</b></p>
+<div class="ct"><b>Công thức:</b> \(x^{(k+1)}=x^{(k)}-\alpha f'(x^{(k)})\).</div>
+<p>\(f'(x)=2(x-3)\Rightarrow x^{(k+1)}=x^{(k)}-\tfrac14\cdot2(x^{(k)}-3)=\tfrac12x^{(k)}+\tfrac32\).
+Vài bước: \(x^{(1)}=1{,}5;\ x^{(2)}=2{,}25;\ x^{(3)}=2{,}625\).</p>
+<p><b class="buoc">Bước 2 — Sai số.</b>  \(e^{(k)}=x^{(k)}-3\):
+\(e^{(k+1)}=\tfrac12x^{(k)}+\tfrac32-3=\tfrac12\left(x^{(k)}-3\right)=\tfrac12e^{(k)}\); \(e^{(0)}=0-3=-3\).
+\(\Rightarrow e^{(k)}=-3\left(\tfrac12\right)^k\Rightarrow x^{(k)}=3-\dfrac{3}{2^k}\).</p>
+<p><b class="buoc">Bước 3 — Số bước tối thiểu.</b> 
+\(|x^{(k)}-3|=\dfrac{3}{2^k}&lt;10^{-3}\iff2^k&gt;3000\iff k&gt;\log_23000=\dfrac{\ln3000}{\ln2}\approx11{,}55\).
+\(k\) nguyên nhỏ nhất là \(12\). Kiểm tra: \(k=11\): \(3/2048\approx1{,}46\cdot10^{-3}\) (chưa đạt); \(k=12\): \(3/4096\approx7{,}3\cdot10^{-4}&lt;10^{-3}\) (đạt).</p>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>mẹo không cần máy tính</b></div><p>Nhớ \(2^{10}=1024\), \(2^{11}=2048\), \(2^{12}=4096\). Cần \(2^k&gt;3000\) nên \(k=12\).</p></div>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(x^{(k)}=3-3\cdot2^{-k}\); cần tối thiểu \(k=12\) bước.</p></div>
+<h3 id="s58">Bài 2.16 — Ổn định bước</h3>
+<div class="de"><b>ĐỀ.</b> <p>Xét \(f(x)=2x^2-4x+8\). Tìm điều kiện trên bước cố định \(\alpha\) để giảm dốc hội tụ từ mọi \(x^{(0)}\).</p></div>
+<p><em>Cách làm như VD 2.4.1: đặt sai số \(e^{(k)}\), tìm hệ số nhân sau mỗi bước.</em></p>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<p><b class="buoc">Bước 1 — Cực tiểu.</b>  \(f(x)=2(x^2-2x+1)+6=2(x-1)^2+6\); \(f'(x)=4x-4=4(x-1)\). Nghiệm \(x^*=1\), \(f_{\min}=6\).</p>
+<p><b class="buoc">Bước 2 — Công thức lặp và sai số.</b>  \(x^{(k+1)}=x^{(k)}-4\alpha(x^{(k)}-1)\). Đặt \(e^{(k)}=x^{(k)}-1\):
+\(e^{(k+1)}=(1-4\alpha)e^{(k)}\Rightarrow e^{(k)}=(1-4\alpha)^ke^{(0)}\).</p>
+<p><b class="buoc">Bước 3 — Điều kiện.</b></p>
+<div class="ct"><b>Công thức:</b> hội tụ từ mọi điểm đầu \(\iff|1-4\alpha|&lt;1\).</div>
+<p>\(-1&lt;1-4\alpha&lt;1\iff0&lt;4\alpha&lt;2\iff0&lt;\alpha&lt;\tfrac12\).</p>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>đối chiếu định lý và phân tích thêm</b></div><p>Định lý trong slide: hội tụ \(\iff0&lt;\alpha&lt;\frac2L\) với \(L=f''=4\) \(\Rightarrow\alpha&lt;\frac12\). Khớp.
+\(0&lt;\alpha&lt;\tfrac14\): giảm đều về 1; \(\alpha=\tfrac14\): đến nghiệm sau đúng 1 bước; \(\tfrac14&lt;\alpha&lt;\tfrac12\): nhảy qua lại quanh 1 nhưng vẫn hội tụ; \(\alpha=\tfrac12\): dao động mãi; \(\alpha&gt;\tfrac12\): phân kỳ.</p></div>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(0&lt;\alpha&lt;\frac12\).</p></div>
+<h3 id="s59">Bài 2.17 — Giảm dốc hai biến</h3>
+<div class="de"><b>ĐỀ.</b> <p>Với \(f\) trong (2.25), \(x^{(0)}=(5,-3)\T\), \(\alpha=0{,}2\), tính \(x^{(1)},x^{(2)}\) và nghiệm tối ưu chính xác.</p></div>
+<div class="hieu"><div class="hieu-h">• HIỂU THÊM <em>(không cần chép)</em>: <b>dữ liệu</b></div><p>(2.25) là hàm bậc hai trong slide (Ví dụ 2.16): \(f(x)=\tfrac12x\T Qx-c\T x\), \(Q=\begin{pmatrix}4&amp;1\\1&amp;3\end{pmatrix}\), \(c=\begin{pmatrix}1\\2\end{pmatrix}\), tức \(f(x_1,x_2)=2x_1^2+x_1x_2+\tfrac32x_2^2-x_1-2x_2\). Nghiệm tối ưu: \(\nabla f=0\iff Qx=c\).</p></div>
+<div class="lg"><b>LỜI GIẢI</b> <em>(phần trình bày trong bài làm)</em></div>
+<div class="ct"><b>Công thức:</b> \(x^{(k+1)}=x^{(k)}-\alpha\nabla f(x^{(k)})\),  \(\nabla f(x)=Qx-c\).</div>
+<p><b class="buoc">Bước 0 — Lập \(Q,c\).</b>  \(f=2x_1^2+x_1x_2+\tfrac32x_2^2-x_1-2x_2=\tfrac12x\T Qx-c\T x\) với
+\(Q=\begin{pmatrix}2\cdot2&amp;1\\1&amp;2\cdot\frac32\end{pmatrix}=\begin{pmatrix}4&amp;1\\1&amp;3\end{pmatrix}\) (đường chéo: 2 lần hệ số của \(x_i^2\); ngoài: hệ số của \(x_1x_2\)), \(c=(1,2)\T\).
+Kiểm: \(f_{x_1}=4x_1+x_2-1\), \(f_{x_2}=x_1+3x_2-2\), đúng bằng \(Qx-c\).</p>
+<p><b class="buoc">Bước 1.</b>  \(\nabla f(x^{(0)})=Qx^{(0)}-c=\begin{pmatrix}4\cdot5+1\cdot(-3)\\1\cdot5+3\cdot(-3)\end{pmatrix}-\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}17-1\\-4-2\end{pmatrix}=\begin{pmatrix}16\\-6\end{pmatrix}\);
+\[
+x^{(1)}=\begin{pmatrix}5\\-3\end{pmatrix}-0{,}2\begin{pmatrix}16\\-6\end{pmatrix}=\begin{pmatrix}5-3{,}2\\-3+1{,}2\end{pmatrix}=\begin{pmatrix}1{,}8\\-1{,}8\end{pmatrix}.
+\]</p>
+<p><b class="buoc">Bước 2.</b>  \(\nabla f(x^{(1)})=\begin{pmatrix}4\cdot1{,}8-1{,}8-1\\1{,}8-3\cdot1{,}8-2\end{pmatrix}=\begin{pmatrix}4{,}4\\-5{,}6\end{pmatrix}\);
+\[
+x^{(2)}=\begin{pmatrix}1{,}8\\-1{,}8\end{pmatrix}-0{,}2\begin{pmatrix}4{,}4\\-5{,}6\end{pmatrix}=\begin{pmatrix}1{,}8-0{,}88\\-1{,}8+1{,}12\end{pmatrix}=\begin{pmatrix}0{,}92\\-0{,}68\end{pmatrix}.
+\]</p>
+<p><b class="buoc">Bước 3 — Nghiệm chính xác.</b></p>
+<div class="ct"><b>Công thức:</b> \(Qx^*=c\Rightarrow x^*=Q^{-1}c\), \(\begin{pmatrix}p&amp;q\\r&amp;s\end{pmatrix}^{-1}=\dfrac{1}{ps-qr}\begin{pmatrix}s&amp;-q\\-r&amp;p\end{pmatrix}\).</div>
+<p>\(\det Q=12-1=11\), \(Q^{-1}=\tfrac1{11}\begin{pmatrix}3&amp;-1\\-1&amp;4\end{pmatrix}\Rightarrow x^*=\tfrac1{11}\begin{pmatrix}3\cdot1-1\cdot2\\-1\cdot1+4\cdot2\end{pmatrix}=\begin{pmatrix}1/11\\7/11\end{pmatrix}\approx\begin{pmatrix}0{,}0909\\0{,}6364\end{pmatrix}\).
+\(Q\succ0\) (\(\Delta_1=4&gt;0,\ \Delta_2=11&gt;0\)) nên \(x^*\) là cực tiểu toàn cục.</p>
+<div class="kq"><b>ĐÁP SỐ.</b> <p>\(x^{(1)}=(1{,}8;\ -1{,}8)\T\), \(x^{(2)}=(0{,}92;\ -0{,}68)\T\), \(x^*=(1/11;\ 7/11)\T\).</p></div>
+<div class="center"><p><em>— Hết —</em></p></div>
+<footer>Toán cho tin học · Ôn kiểm tra Chương 1 &amp; 2</footer>
+</main>
+<a class="btn top" href="#" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></a>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(!window.renderMathInElement)return;
+  renderMathInElement(document.querySelector("main"),{
+    delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},
+      {left:"\\begin{align*}",right:"\\end{align*}",display:true}],
+    macros:{"\\T":"^{T}","\\tr":"\\operatorname{tr}","\\rank":"\\operatorname{rank}","\\diag":"\\operatorname{diag}"},
+    strict:false,throwOnError:false,ignoredTags:["script","noscript","style","textarea","pre","code"]
+  });
+});
+</script>
+</body>
+</html>
