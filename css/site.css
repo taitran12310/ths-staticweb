@@ -1147,30 +1147,26 @@ html:not([data-theme]) .file-row a:hover { background: var(--shell); }
   html[data-nav="collapsed"] .side-nav a {
     flex-direction: column;
     justify-content: center;
-    padding: 6px 8px;
+    padding: 6px 4px;
   }
 
+  /* Không cho .side-nav cuộn: vùng cuộn (overflow) làm Safari iOS cắt mất bảng môn học nổi
+     phía trên thanh (.side-group__list). Thanh chỉ có 4 mục nên chia đều chiều rộng là đủ. */
   .side-nav {
     flex: 1;
     min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    overflow: visible;
   }
 
-  .side-nav::-webkit-scrollbar { display: none; }
-
-  .side-nav ul {
+  .side-nav > ul {
     display: flex;
     gap: 4px;
-    width: max-content;
-    min-width: 100%;
+    width: 100%;
   }
 
-  .side-nav li {
-    flex: 1 0 auto;
-    min-width: 64px;
+  .side-nav > ul > li {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .side-nav a {
@@ -1180,7 +1176,7 @@ html:not([data-theme]) .file-row a:hover { background: var(--shell); }
     align-items: center;
     gap: 4px;
     min-height: 56px;
-    padding: 6px 8px;
+    padding: 6px 4px;
     border-radius: 16px;
     font-size: .72rem;
     line-height: 1.15;
@@ -1198,7 +1194,7 @@ html:not([data-theme]) .file-row a:hover { background: var(--shell); }
 
   .side-nav__icon img { width: 28px; height: 28px; }
 
-  .side-nav__label { flex: none; }
+  .side-nav__label { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 
   .side-nav__badge {
     position: absolute;
@@ -1347,8 +1343,9 @@ html[data-theme="dark"] .side-group[data-current] > .side-group__btn { color: va
     justify-content: center;
     align-items: center;
     gap: 4px;
+    width: 100%;
     min-height: 56px;
-    padding: 6px 8px;
+    padding: 6px 4px;
     font-weight: 700;
     font-size: .72rem;
     line-height: 1.15;

@@ -72,7 +72,7 @@ Trang tổng hợp tài liệu học tập. Mỗi môn có một trang danh sác
 
 ## Toán cho tin học
 
-- [Toán cho tin học — Ôn kiểm tra Chương 1 & 2](https://taitran12310.github.io/ths-staticweb/toan-cho-tin-hoc/OnTap_KiemTra.html): OnTap_KiemTra.html, cập nhật 17/12/2026, 4.4 MB
+- [Toán cho tin học — Ôn kiểm tra Chương 1 & 2](https://taitran12310.github.io/ths-staticweb/toan-cho-tin-hoc/OnTap_KiemTra.html): OnTap_KiemTra.html, cập nhật 18/12/2026, 4.5 MB
 
 ## Thông tin
 
